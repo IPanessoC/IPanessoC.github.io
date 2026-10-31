@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source "../../cuestionario.html";
+@source "../js/cuestionario.js";
+
+@theme {
+    --color-brand-50: #f9f1fc;
+    --color-brand-100: #f2dff7;
+    --color-brand-200: #e6c0ef;
+    --color-brand-300: #d596e4;
+    --color-brand-400: #bf63d4;
+    --color-brand-500: #a339c1;
+    --color-brand-600: #8523a1;
+    --color-brand-700: #6c0cb0;
+    --color-brand-800: #5c0b96;
+    --color-brand-900: #4e0a7d;
+    --color-brand-950: #340356;
+
+    --font-inter: "Inter", sans-serif;
+    --font-playfair: "Playfair Display", serif;
+    --font-poppins: "Poppins", sans-serif;
+    --font-lora: "Lora", serif;
+    --font-space: "Space Grotesk", sans-serif;
+    --font-roboto: "Roboto Mono", monospace;
+}
+
+body {
+    font-family: var(--font-inter);
+}
+
+.skip-link {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1000;
+    padding: 0.75rem 1rem;
+    color: #fff;
+    background: #6c0cb0;
+    border-radius: 0.5rem;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+#previewContainer,
+#previewContainer * {
+    transition: all 0.4s ease-in-out;
+}
+
+.form-checkbox:checked,
+.form-radio:checked {
+    background-color: #6c0cb0;
+    border-color: #6c0cb0;
+}
+
+.form-radio:checked {
+    background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='8' cy='8' r='3'/%3e%3c/svg%3e");
+}
+
+.objective-card-input:checked + .objective-card {
+    background-color: var(--color-brand-50);
+    border-color: var(--color-brand-600);
+}
+
+.dark .objective-card-input:checked + .objective-card {
+    background-color: color-mix(in oklab, var(--color-brand-950) 40%, transparent);
+    border-color: var(--color-brand-500);
+}
+
+.objective-card-input:focus-visible + .objective-card {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    #previewContainer,
+    #previewContainer * {
+        transition: none;
+    }
+}

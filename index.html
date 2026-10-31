@@ -3,36 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IPanessoC | Portafolio Inti Panesso - Analista en Ciberseguridad & Desarrollador Web</title>
+    <title>IPanessoC | Portafolio Inti Panesso - Analista en Ciberseguridad &amp; Desarrollador Web</title>
     <link rel="icon" href="assets/logo-svg.svg" type="image/svg+xml">
     <meta name="description" content="Sitio web personal y portafolio de IPanessoC (Inti Panesso C.). Analista en ciberseguridad, desarrollador, proyectos y contacto.">
     <meta name="robots" content="index, follow">
-    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
     <!-- Canvas de Fondo Global -->
-    <canvas id="cyber-canvas"></canvas>
+    <canvas id="cyber-canvas" aria-hidden="true"></canvas>
 
     <header class="header">
-        <nav class="nav-container">
+        <nav class="nav-container" aria-label="Navegación principal">
             <a href="#hero" class="logo"><span>I</span>Panesso<span>C</span></a>
 
             <!-- NUEVO: Contenedor agrupador para los botones de acción -->
             <div class="nav-actions">
-                <button id="theme-toggle" class="theme-btn" aria-label="Alternar modo día/noche">
+                <button id="theme-toggle" class="theme-btn" type="button" aria-label="Cambiar al tema claro" aria-pressed="false">
                     <!-- Icono de Sol -->
                     <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
                     <!-- Icono de Luna -->
                     <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
                 </button>
-                <ul class="nav-links">
+                <ul class="nav-links" id="site-navigation">
                     <li><a href="#services">Servicios</a></li>
                     <li><a href="#about">Sobre Mí</a></li>
                     <li><a href="#certificates">Certificados</a></li>
                     <li><a href="#contact">Contacto</a></li>
                 </ul>
                 <!-- Botón Hamburguesa -->
-                <button class="mobile-menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+                <button class="mobile-menu-toggle" type="button" aria-label="Abrir menú" aria-controls="site-navigation" aria-expanded="false">
                     <span class="bar top"></span>
                     <span class="bar middle"></span>
                     <span class="bar bottom"></span>
@@ -41,7 +41,7 @@
         </nav>
     </header>
 
-    <main class="main-content">
+    <main class="main-content" id="main-content">
         <section id="hero" class="hero-section">
             <div class="hero-content">
                 <!-- Carrusel terminal -->
@@ -51,11 +51,11 @@
                     <span class="prompt">impulso</span>
                     <span class="static-text"> que necesita</span> 
                     <span class="typing-container">
-                        <span id="typewriter-target"></span><span class="cursor">█</span>
+                        <span id="typewriter-target"></span><span class="cursor" aria-hidden="true">█</span>
                     </span>
                 </div>
                 <h1>Hola, soy <span>Inti Panesso</span></h1>
-                <h2>Analista en Ciberseguridad & Desarrollador Web</h2>
+                <h2>Analista en Ciberseguridad &amp; Desarrollador Web</h2>
                 <p class="hero-description">
                     Ayudo a personas a entender su seguridad digital mientras construyo experiencias web modernas y optimizadas.
                 </p>
@@ -89,14 +89,14 @@
             
             <div class="carousel-wrapper">
                 <!-- Botón Anterior -->
-                <button class="carousel-btn prev-btn" aria-label="Servicio anterior">
+                <button class="carousel-btn prev-btn" type="button" aria-label="Servicio anterior">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="15 18 9 12 15 6"></polyline>
                     </svg>
                 </button>
 
                 <!-- Área visible del carrusel -->
-                <div class="carousel-viewport" tabindex="0" aria-label="Carrusel de servicios">
+                <div class="carousel-viewport" tabindex="0" role="region" aria-label="Carrusel de servicios">
                     <div class="carousel-track">
                         <!-- Tarjeta 1 -->
                         <div class="carousel-slide">
@@ -162,7 +162,7 @@
                 </div>
 
                 <!-- Botón Siguiente -->
-                <button class="carousel-btn next-btn" aria-label="Servicio siguiente">
+                <button class="carousel-btn next-btn" type="button" aria-label="Servicio siguiente">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
@@ -170,7 +170,7 @@
             </div>
 
             <!-- Indicadores (Dots) de navegación -->
-            <div class="carousel-dots" id="carousel-dots" aria-label="Indicadores de diapositiva"></div>
+            <div class="carousel-dots" id="carousel-dots" role="group" aria-label="Indicadores de diapositiva"></div>
         </section>
         <!-- Seccion sobre mi -->
         <section id="about" class="section">
@@ -184,7 +184,7 @@
                     </div>
                     <div class="about-image-container">
                         <div class="image-placeholder">
-                            <img src="assets/fotoProfesional2.jpg" alt="Foto-Profesional" class="profile-image">
+                            <img src="assets/fotoProfesional2.jpg" alt="Retrato profesional de Inti Panesso" class="profile-image">
                         </div>
                         <!-- Botón de descarga de CV con diseño -->
                         <a href="assets/CV/CV_Inti_Panesso.pdf" download="CV_Inti_Panesso.pdf" class="btn-cv-float" aria-label="Descarga mi CV">
@@ -209,11 +209,11 @@
                 <div class="carousel-wrapper">
                     
                     <!-- Controles -->
-                    <button class="carousel-btn prev-btn" aria-label="Certificado anterior">
+                    <button class="carousel-btn prev-btn" type="button" aria-label="Certificado anterior">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
                     </button>
 
-                    <div class="carousel-viewport" tabindex="0" aria-label="Carrusel de certificaciones">
+                    <div class="carousel-viewport" tabindex="0" role="region" aria-label="Carrusel de certificaciones">
                         <div class="carousel-track">
                             
                             <!-- Tarjeta de Certificado 1 -->
@@ -309,20 +309,20 @@
                         </div>
                     </div>
 
-                    <button class="carousel-btn next-btn" aria-label="Certificado siguiente">
+                    <button class="carousel-btn next-btn" type="button" aria-label="Certificado siguiente">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                     </button>
                 </div>    
                 
                 <!-- Puntos dinámicos -->
-                <div class="carousel-dots" aria-label="Indicadores de diapositiva"></div>
+                <div class="carousel-dots" role="group" aria-label="Indicadores de diapositiva"></div>
             </div>
         </section>
 
         <section id="contact" class="section">
             <div class="container text-center">
                 <h2 class="section-title">Contacto</h2>
-                <h3>¿Listo para asegurar tus datos & llevar tu plataforma al siguiente nivel?</h3>
+                <h3>¿Listo para asegurar tus datos y llevar tu plataforma al siguiente nivel?</h3>
                 <p>Contáctame para consultas sobre seguridad o proyectos de desarrollo web.
                 <br>
                 Estoy a un mensaje de distancia para ayudarte.</p>
@@ -365,6 +365,6 @@
 
     <!-- Dependencias de GSAP -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="script.js"></script>
+    <script type="module" src="/script.js"></script>
 </body>
 </html>
