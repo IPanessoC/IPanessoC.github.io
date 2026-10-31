@@ -1,4 +1,5 @@
 import '../css/cuestionario.css';
+import { t } from './i18n.js';
 import './theme.js';
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -35,18 +36,18 @@ document.addEventListener("DOMContentLoaded", () => {
             card.className = "bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl p-5 hover:shadow-xl hover:border-brand-200 dark:hover:border-brand-500 transition-all duration-300 flex flex-col h-full";
             
             card.innerHTML = `
-                <h3 class="font-bold text-lg text-gray-900 dark:text-white mb-1">${style.name}</h3>
-                <p class="text-xs text-gray-500 dark:text-slate-400 mb-4 h-8 overflow-hidden">${style.description}</p>
+                <h3 class="font-bold text-lg text-gray-900 dark:text-white mb-1">${t(style.name)}</h3>
+                <p class="text-xs text-gray-500 dark:text-slate-400 mb-4 h-8 overflow-hidden">${t(style.description)}</p>
                 
                 <div class="mb-4 bg-gray-50 dark:bg-slate-900/60 p-2 rounded-lg border border-gray-100 dark:border-slate-700/60">
                     <div class="flex justify-between items-center mb-2">
-                        <span class="text-[10px] font-bold text-gray-400 dark:text-slate-400 uppercase tracking-wider">Principales</span>
+                        <span class="text-[10px] font-bold text-gray-400 dark:text-slate-400 uppercase tracking-wider">${t('Principales')}</span>
                         <div class="flex gap-1">
                             ${style.colors.primary.map(c => `<div class="w-6 h-6 rounded border border-gray-200 dark:border-slate-600 shadow-sm" style="background-color: ${c};" title="${c}"></div>`).join('')}
                         </div>
                     </div>
                     <div class="flex justify-between items-center">
-                        <span class="text-[10px] font-bold text-gray-400 dark:text-slate-400 uppercase tracking-wider">Secundarios</span>
+                        <span class="text-[10px] font-bold text-gray-400 dark:text-slate-400 uppercase tracking-wider">${t('Secundarios')}</span>
                         <div class="flex gap-1">
                             ${style.colors.secondary.map(c => `<div class="w-6 h-6 rounded border border-gray-200 dark:border-slate-600 shadow-sm" style="background-color: ${c};" title="${c}"></div>`).join('')}
                         </div>
@@ -55,10 +56,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 <div class="mb-5 p-3 flex flex-col items-center justify-center relative overflow-hidden transition-all duration-300 shadow-inner" style="min-height: 100px; background-color: ${style.colors.primary[0]}; border: 1px solid ${style.colors.primary[2]}; border-radius: 8px;">
                     <div class="${style.fontClass} w-full text-center transition-all" style="color: ${style.colors.secondary[0]};">
-                        <span class="text-sm font-bold mb-1">Tipografía</span>
+                        <span class="text-sm font-bold mb-1">${t('Tipografía')}</span>
                         <div class="flex justify-center gap-2 mt-2">
-                            <div class="${style.shapeClasses} w-14 h-5 flex items-center justify-center text-[9px] font-bold transition-all" style="background-color: ${style.colors.secondary[0]}; color: ${style.colors.primary[0]}; border: 1px solid ${style.colors.secondary[0]};">Botón</div>
-                            <div class="${style.shapeClasses} w-14 h-5 flex items-center justify-center text-[9px] font-bold transition-all opacity-80" style="background-color: ${style.colors.primary[1]}; color: ${style.colors.secondary[0]}; border: 1px solid ${style.colors.secondary[1]};">Forma</div>
+                            <div class="${style.shapeClasses} w-14 h-5 flex items-center justify-center text-[9px] font-bold transition-all" style="background-color: ${style.colors.secondary[0]}; color: ${style.colors.primary[0]}; border: 1px solid ${style.colors.secondary[0]};">${t('Botón')}</div>
+                            <div class="${style.shapeClasses} w-14 h-5 flex items-center justify-center text-[9px] font-bold transition-all opacity-80" style="background-color: ${style.colors.primary[1]}; color: ${style.colors.secondary[0]}; border: 1px solid ${style.colors.secondary[1]};">${t('Forma')}</div>
                         </div>
                     </div>
                 </div>
@@ -66,15 +67,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div class="space-y-2 pt-3 border-t border-gray-100 dark:border-slate-700/60 mt-auto">
                     <label class="flex items-center space-x-2 cursor-pointer group">
                         <input type="radio" name="selected_typography" value="${style.name}" class="form-radio text-brand-600 focus:ring-brand-500 h-4 w-4" ${index === 0 ? 'checked' : ''}>
-                        <span class="text-xs font-medium text-gray-600 dark:text-slate-300 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Usar tipografía</span>
+                        <span class="text-xs font-medium text-gray-600 dark:text-slate-300 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">${t('Usar tipografía')}</span>
                     </label>
                     <label class="flex items-center space-x-2 cursor-pointer group">
                         <input type="radio" name="selected_colors" value="${style.name}" data-palette="Principales: ${style.colors.primary.join(' ')}; secundarios: ${style.colors.secondary.join(' ')}" class="form-radio text-brand-600 focus:ring-brand-500 h-4 w-4" ${index === 0 ? 'checked' : ''}>
-                        <span class="text-xs font-medium text-gray-600 dark:text-slate-300 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Usar colores</span>
+                        <span class="text-xs font-medium text-gray-600 dark:text-slate-300 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">${t('Usar colores')}</span>
                     </label>
                     <label class="flex items-center space-x-2 cursor-pointer group">
                         <input type="radio" name="selected_shapes" value="${style.name}" class="form-radio text-brand-600 focus:ring-brand-500 h-4 w-4" ${index === 0 ? 'checked' : ''}>
-                        <span class="text-xs font-medium text-gray-600 dark:text-slate-300 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">Usar formas</span>
+                        <span class="text-xs font-medium text-gray-600 dark:text-slate-300 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">${t('Usar formas')}</span>
                     </label>
                 </div>
             `;
@@ -240,15 +241,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
 
                 if (response.ok) {
-                    alert('¡Tus requerimientos han sido enviados con éxito! Nos pondremos en contacto pronto.');
+                    alert(t('¡Tus requerimientos han sido enviados con éxito! Nos pondremos en contacto pronto.'));
                     document.getElementById('webForm').reset();
                     if(typeof window.updatePreview === 'function') window.updatePreview(); 
                 } else {
-                    alert('Hubo un problema al enviar el formulario. Por favor intenta nuevamente.');
+                    alert(t('Hubo un problema al enviar el formulario. Por favor intenta nuevamente.'));
                 }
             } catch (error) {
                 console.error('Error durante el envío:', error);
-                alert('Ocurrió un error de red. Verifica tu conexión a internet e inténtalo de nuevo.');
+                alert(t('Ocurrió un error de red. Verifica tu conexión a internet e inténtalo de nuevo.'));
             } finally {
                 btnSpinner.classList.add('hidden');
                 btnText.classList.remove('opacity-0');

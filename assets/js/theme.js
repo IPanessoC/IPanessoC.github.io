@@ -1,3 +1,5 @@
+import { t } from './i18n.js';
+
 const themeBtn = document.getElementById('theme-toggle');
 const sunIcon = themeBtn?.querySelector('.sun-icon');
 const moonIcon = themeBtn?.querySelector('.moon-icon');
@@ -13,7 +15,7 @@ function applyThemeUI(isLight) {
     if (moonIcon) moonIcon.style.display = isLight ? 'block' : 'none';
     if (themeBtn) {
         themeBtn.setAttribute('aria-pressed', String(isLight));
-        themeBtn.setAttribute('aria-label', isLight ? 'Cambiar al tema oscuro' : 'Cambiar al tema claro');
+        themeBtn.setAttribute('aria-label', t(isLight ? 'Cambiar al tema oscuro' : 'Cambiar al tema claro'));
     }
 }
 

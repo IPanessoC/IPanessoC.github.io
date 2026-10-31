@@ -1,4 +1,6 @@
 import './styles.css';
+import { initPortfolioAnimations } from './assets/js/animations.js';
+import { getLanguage, t } from './assets/js/i18n.js';
 import { isLightMode } from './assets/js/theme.js';
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -164,415 +166,69 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // ==========================================
-    // 2. GSAP: ANIMACIÓN HERO & CONFIG GLOBAL
-    // ==========================================
-    const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const typeTarget = document.getElementById("typewriter-target");
-    
+    const typeTarget = document.getElementById('typewriter-target');
     if (typeTarget) {
-        const words = ["tu proyecto", "tu plataforma", "tu presencia", "tu alcance"];
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const wordsByLanguage = {
+            es: ['tu proyecto', 'tu plataforma', 'tu presencia', 'tu alcance'],
+            en: ['your project', 'your platform', 'your presence', 'your reach'],
+        };
         let wordIndex = 0;
         let charIndex = 0;
         let isDeleting = false;
-        let typeSpeed = 100;
+        let timeout;
 
         function typeWriterEffect() {
-            if (isReducedMotion) {
+            const words = wordsByLanguage[getLanguage()];
+            if (reducedMotion.matches) {
                 typeTarget.textContent = words[0];
                 return;
             }
 
             const currentWord = words[wordIndex];
-            
+            let typeSpeed;
+
             if (isDeleting) {
                 typeTarget.textContent = currentWord.substring(0, charIndex - 1);
                 charIndex--;
-                typeSpeed = 40; 
+                typeSpeed = 40;
             } else {
                 typeTarget.textContent = currentWord.substring(0, charIndex + 1);
                 charIndex++;
-                typeSpeed = 100 + Math.random() * 50; 
+                typeSpeed = 100 + Math.random() * 50;
             }
 
             if (!isDeleting && charIndex === currentWord.length) {
                 isDeleting = true;
-                typeSpeed = 2000; 
+                typeSpeed = 2000;
             } else if (isDeleting && charIndex === 0) {
                 isDeleting = false;
                 wordIndex = (wordIndex + 1) % words.length;
-                typeSpeed = 500; 
+                typeSpeed = 500;
             }
 
-            setTimeout(typeWriterEffect, typeSpeed);
+            timeout = window.setTimeout(typeWriterEffect, typeSpeed);
         }
+
+        function resetTypewriter() {
+            window.clearTimeout(timeout);
+            wordIndex = 0;
+            charIndex = 0;
+            isDeleting = false;
+            typeTarget.textContent = '';
+            typeWriterEffect();
+        }
+
+        window.addEventListener('languagechange', resetTypewriter);
+        reducedMotion.addEventListener('change', resetTypewriter);
         typeWriterEffect();
     }
 
-    // Verificamos si GSAP está cargado y si la clase .tagline existe antes de ejecutar la animación
-    if (typeof gsap !== 'undefined' && document.querySelector('.tagline')) {
-        if (!isReducedMotion) {
-            gsap.timeline()
-                .from(".tagline", { y: 20, opacity: 0, duration: 0.8, ease: "power3.out", delay: 0.2 })
-                .from("h1", { y: 20, opacity: 0, duration: 0.8, ease: "power3.out" }, "-=0.6")
-                .from("h2", { y: 20, opacity: 0, duration: 0.8, ease: "power3.out" }, "-=0.6")
-                .from(".hero-description", { y: 20, opacity: 0, duration: 0.8, ease: "power3.out" }, "-=0.6")
-                .from(".cta-group", { y: 20, opacity: 0, duration: 0.8, ease: "power3.out" }, "-=0.6");
-        }
-    }
-
-    // ==========================================
-    // 3. LÓGICA DE CARRUSELES MULTIPLES (3D Flip & Slide)
-    // ==========================================
-    const carousels = document.querySelectorAll('.carousel-module, #services');
-    if (carousels.length > 0 && typeof gsap !== 'undefined') {
-        function initCarousel(module) {
-            const track = module.querySelector('.carousel-track');
-            const slides = module.querySelectorAll('.carousel-slide');
-            const prevBtn = module.querySelector('.prev-btn');
-            const nextBtn = module.querySelector('.next-btn');
-            const viewport = module.querySelector('.carousel-viewport');
-            const dotsContainer = module.querySelector('.carousel-dots') || module.querySelector('#carousel-dots');
-            
-            const numSlides = slides.length;
-            if (!track || numSlides === 0) return;
-
-            let currentIndex = 0;
-            let isAnimating = false;
-            let autoPlayInterval = null;
-            const delay = 4500;
-
-            if (viewport) {
-                viewport.addEventListener('mouseenter', stopAutoPlay);
-                viewport.addEventListener('mouseleave', startAutoPlay);
-                viewport.addEventListener('focusin', stopAutoPlay);
-                viewport.addEventListener('focusout', startAutoPlay);
-
-                viewport.addEventListener('keydown', (e) => {
-                    if (e.key === 'ArrowRight') { nextSlide(); resetAutoPlay(); }
-                    if (e.key === 'ArrowLeft') { prevSlide(); resetAutoPlay(); }
-                });
-
-                let touchStartX = 0;
-                viewport.addEventListener('touchstart', (e) => {
-                    touchStartX = e.changedTouches[0].screenX;
-                    stopAutoPlay();
-                }, { passive: true });
-
-                viewport.addEventListener('touchend', (e) => {
-                    const touchEndX = e.changedTouches[0].screenX;
-                    if (touchStartX - touchEndX > 50) nextSlide();
-                    else if (touchEndX - touchStartX > 50) prevSlide();
-                    startAutoPlay();
-                }, { passive: true });
-                
-                const isTouchDevice = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
-                const tutorial = module.querySelector('#swipe-tutorial');
-                
-                if (!isTouchDevice && tutorial && !sessionStorage.getItem('tutorialSeen')) {
-                    const tutTl = gsap.timeline();
-                    tutTl.to(tutorial, { autoAlpha: 1, duration: 0.5, ease: "power2.out", delay: 1 })
-                         .to(tutorial.querySelector('.tutorial-content'), { y: 0, duration: 0.5, ease: "power2.out" }, "-=0.5")
-                         .to(tutorial, { autoAlpha: 0, duration: 0.5, ease: "power2.in", delay: 3 })
-                         .call(() => sessionStorage.setItem('tutorialSeen', 'true'));
-                }
-
-                let wheelAccumulatorX = 0;
-                let isWheelCooldown = false;
-
-                viewport.addEventListener('wheel', (e) => {
-                    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) return;
-                    e.preventDefault();
-                    if (isWheelCooldown || isAnimating) return;
-
-                    wheelAccumulatorX += e.deltaX;
-                    const swipeThreshold = 60; 
-
-                    if (Math.abs(wheelAccumulatorX) > swipeThreshold) {
-                        if (wheelAccumulatorX > 0) nextSlide(); 
-                        else prevSlide(); 
-                        
-                        resetAutoPlay();
-                        wheelAccumulatorX = 0;
-                        isWheelCooldown = true;
-                        setTimeout(() => { isWheelCooldown = false; }, 600); 
-                    }
-                }, { passive: false });
-
-                let isDragging = false;
-                let startDragX = 0;
-
-                viewport.addEventListener('mousedown', (e) => {
-                    isDragging = true;
-                    startDragX = e.clientX;
-                    stopAutoPlay();
-                });
-
-                window.addEventListener('mouseup', () => {
-                    isDragging = false;
-                    startAutoPlay();
-                });
-
-                viewport.addEventListener('mousemove', (e) => {
-                    if (!isDragging || isAnimating) return;
-                    
-                    const currentDragX = e.clientX;
-                    const diff = startDragX - currentDragX;
-
-                    if (Math.abs(diff) > 60) {
-                        isDragging = false;
-                        if (diff > 0) nextSlide();
-                        else prevSlide();
-                        resetAutoPlay();
-                    }
-                });
-            }
-
-            function setupLayout() {
-                if (viewport) {
-                    gsap.set(viewport, { overflow: "hidden", perspective: 1200 }); 
-                }
-
-                const slideHeight = slides[0].offsetHeight || 440;
-                gsap.set(track, { height: slideHeight, position: "relative" });
-
-                slides.forEach((slide, i) => {
-                    gsap.set(slide, { clearProps: "transform,rotationY,z" });
-
-                    gsap.set(slide, {
-                        position: "absolute",
-                        top: 0,
-                        left: 0,
-                        width: "100%",
-                        opacity: i === 0 ? 1 : 0,           
-                        xPercent: i === 0 ? 0 : 100,        
-                        rotationY: i === 0 ? 0 : 45, 
-                        z: i === 0 ? 0 : -400, 
-                        zIndex: i === 0 ? 2 : 1,         
-                        pointerEvents: i === 0 ? "auto" : "none" 
-                    });
-                    
-                    const card = slide.querySelector('.service-card-content');
-                    if (card) gsap.set(card, { clearProps: "scale,opacity" });
-                });
-
-                track.classList.add('is-ready');
-            }
-
-            window.addEventListener('resize', () => {
-                clearTimeout(module.resizeCarouselTimeout);
-                module.resizeCarouselTimeout = setTimeout(() => {
-                    if (slides[currentIndex]) {
-                        gsap.to(track, { height: slides[currentIndex].offsetHeight, duration: 0.3 });
-                    }
-                }, 200);
-            });
-
-            function updateDots(index) {
-                if (!dotsContainer) return;
-                const dots = dotsContainer.querySelectorAll('.dot');
-                dots.forEach((dot, i) => {
-                    dot.classList.toggle('active', i === index);
-                });
-            }
-
-            if (dotsContainer) {
-                dotsContainer.innerHTML = ''; 
-                slides.forEach((_, i) => {
-                    const dot = document.createElement('button');
-                    dot.type = 'button';
-                    dot.classList.add('dot');
-                    if (i === 0) dot.classList.add('active');
-                    dot.setAttribute('aria-label', `Ir a diapositiva ${i + 1}`);
-                    dot.addEventListener('click', () => {
-                        if (currentIndex !== i) {
-                            goToSlide(i, i > currentIndex ? 1 : -1);
-                            resetAutoPlay();
-                        }
-                    });
-                    dotsContainer.appendChild(dot);
-                });
-            }
-
-            function goToSlide(targetIndex, direction) {
-                if (isAnimating || targetIndex === currentIndex) return;
-                isAnimating = true;
-
-                const currentSlide = slides[currentIndex];
-                const nextSlide = slides[targetIndex];
-                updateDots(targetIndex);
-
-                if (isReducedMotion) {
-                    gsap.set(currentSlide, { opacity: 0, pointerEvents: "none" });
-                    gsap.set(nextSlide, { opacity: 1, pointerEvents: "auto", xPercent: 0, rotationY: 0, z: 0 });
-                    currentIndex = targetIndex;
-                    isAnimating = false;
-                    return;
-                }
-
-                gsap.set(currentSlide, { zIndex: 1 });
-                gsap.set(nextSlide, { zIndex: 2 });
-
-                const tl = gsap.timeline({
-                    onComplete: () => {
-                        gsap.set(currentSlide, { pointerEvents: "none" });
-                        gsap.set(nextSlide, { pointerEvents: "auto" });
-                        currentIndex = targetIndex;
-                        isAnimating = false;
-                    }
-                });
-
-                tl.to(currentSlide, {
-                    xPercent: -60 * direction, 
-                    rotationY: -55 * direction, 
-                    z: -400, 
-                    opacity: 0,
-                    duration: 0.9,
-                    ease: "power3.inOut"
-                }, 0); 
-
-                tl.fromTo(nextSlide, 
-                    { xPercent: 60 * direction, rotationY: 55 * direction, z: -400, opacity: 0 },
-                    { xPercent: 0, rotationY: 0, z: 0, opacity: 1, duration: 0.9, ease: "power3.inOut" },
-                    0 
-                );
-                
-                tl.to(track, { height: nextSlide.offsetHeight, duration: 0.9, ease: "power3.inOut" }, 0);
-            }
-
-            function nextSlide() { goToSlide((currentIndex + 1) % numSlides, 1); }
-            function prevSlide() { goToSlide((currentIndex - 1 + numSlides) % numSlides, -1); }
-
-            function startAutoPlay() {
-                if (autoPlayInterval || isReducedMotion) return;
-                autoPlayInterval = setInterval(nextSlide, delay);
-            }
-
-            function stopAutoPlay() {
-                if (autoPlayInterval) {
-                    clearInterval(autoPlayInterval);
-                    autoPlayInterval = null;
-                }
-            }
-
-            function resetAutoPlay() {
-                stopAutoPlay();
-                startAutoPlay();
-            }
-
-            if (nextBtn && prevBtn) {
-                nextBtn.addEventListener('click', () => { nextSlide(); resetAutoPlay(); });
-                prevBtn.addEventListener('click', () => { prevSlide(); resetAutoPlay(); });
-            }
-
-            setupLayout();
-            startAutoPlay();
-        }
-
-        carousels.forEach(carousel => {
-            initCarousel(carousel);
+    window.addEventListener('languagechange', () => {
+        document.querySelectorAll('.carousel-dots .dot, #carousel-dots .dot').forEach((dot, index) => {
+            dot.setAttribute('aria-label', `${t('Ir a diapositiva')} ${index + 1}`);
         });
-    }
+    });
 
-    // ==========================================
-    // GSAP: MENÚ HAMBURGUESA MULTI-DISPOSITIVO
-    // ==========================================
-    const menuToggle = document.querySelector('.mobile-menu-toggle');
-    if (menuToggle && typeof gsap !== 'undefined') {
-        const navLinks = document.querySelector('.nav-links');
-        const links = document.querySelectorAll('.nav-links li');
-        let isMenuOpen = false;
-
-        let mm = gsap.matchMedia();
-
-        mm.add({
-            isMobile: "(max-width: 768px)",
-            isDesktop: "(min-width: 769px)"
-        }, (context) => {
-            let { isMobile } = context.conditions;
-            const tl = gsap.timeline({ paused: true });
-
-            if (isMobile) {
-                tl.to(navLinks, {
-                    autoAlpha: 1,
-                    clipPath: "circle(150% at calc(100% - 40px) 40px)",
-                    duration: 0.6,
-                    ease: "power3.inOut"
-                }).from(links, {
-                    y: 30,
-                    opacity: 0,
-                    duration: 0.4,
-                    stagger: 0.1,
-                    ease: "power2.out"
-                }, "-=0.3");
-            } else {
-                tl.to(navLinks, {
-                    autoAlpha: 1,
-                    x: 0, 
-                    duration: 0.6,
-                    ease: "power3.inOut"
-                }).from(links, {
-                    x: 30, 
-                    opacity: 0,
-                    duration: 0.4,
-                    stagger: 0.1,
-                    ease: "power2.out"
-                }, "-=0.4");
-            }
-
-            const toggleMenu = () => {
-                isMenuOpen = !isMenuOpen;
-                menuToggle.classList.toggle('is-active');
-                menuToggle.setAttribute('aria-expanded', isMenuOpen);
-                menuToggle.setAttribute('aria-label', isMenuOpen ? 'Cerrar menú' : 'Abrir menú');
-                
-                if (isMenuOpen) {
-                    tl.play();
-                    document.body.style.overflow = 'hidden'; 
-                } else {
-                    tl.reverse();
-                    document.body.style.overflow = '';
-                }
-            };
-
-            menuToggle.addEventListener('click', toggleMenu);
-
-            const navAnchors = document.querySelectorAll('.nav-links a');
-
-            const handleLinkClick = (e) => {
-                if (!isMenuOpen) return;
-                e.preventDefault(); 
-                
-                const targetId = e.currentTarget.getAttribute('href');
-                const targetSection = document.querySelector(targetId);
-
-                toggleMenu(); 
-
-                if (targetSection) {
-                    setTimeout(() => {
-                        targetSection.scrollIntoView({ behavior: 'smooth' });
-                    }, isMobile ? 300 : 500); 
-                }
-            };
-
-            navAnchors.forEach(anchor => {
-                anchor.addEventListener('click', handleLinkClick);
-            });
-
-            return () => {
-                tl.kill();
-                isMenuOpen = false;
-                menuToggle.classList.remove('is-active');
-                menuToggle.setAttribute('aria-expanded', 'false');
-                menuToggle.setAttribute('aria-label', 'Abrir menú');
-                document.body.style.overflow = '';
-                menuToggle.removeEventListener('click', toggleMenu);
-                navAnchors.forEach(anchor => {
-                    anchor.removeEventListener('click', handleLinkClick);
-                });
-                gsap.set(navLinks, { clearProps: "all" });
-                gsap.set(links, { clearProps: "all" });
-            };
-        });
-    }
+    initPortfolioAnimations();
 });

@@ -8,17 +8,17 @@ Sitio personal y portafolio profesional de Inti Panesso Chávez, enfocado en cib
 
 - **Portafolio** (`index.html`): presentación, servicios, certificaciones, hoja de vida y canales de contacto.
 - **Cuestionario web** (`cuestionario.html`): formulario de requerimientos con una vista previa personalizable de estilos.
-- **Diseño adaptable** para dispositivos móviles y escritorio, con temas claro y oscuro.
+- **Diseño adaptable** para dispositivos móviles y escritorio, con temas claro y oscuro e interfaz en español e inglés.
 
 ## Tecnologías
 
 - HTML semántico, CSS y JavaScript nativo.
 - [Vite](https://vite.dev/) como servidor de desarrollo y empaquetador.
 - [Tailwind CSS v4](https://tailwindcss.com/) procesado durante el build: solo se generan las utilidades que el cuestionario utiliza.
+- [GSAP](https://gsap.com/) instalado como dependencia para animaciones compiladas por Vite.
 
 Recursos externos utilizados por las páginas:
 
-- [GSAP](https://gsap.com/) para animaciones del portafolio.
 - [Google Fonts](https://fonts.google.com/) para la interfaz del cuestionario.
 - [Formspree](https://formspree.io/) para recibir las respuestas del formulario.
 
@@ -41,7 +41,9 @@ Recursos externos utilizados por las páginas:
 │   ├── css/
 │   │   └── cuestionario.css
 │   ├── js/
+│   │   ├── animations.js
 │   │   ├── cuestionario.js
+│   │   ├── i18n.js
 │   │   └── theme.js
 │   ├── CV/
 │   ├── certificadosEditados/
@@ -51,7 +53,7 @@ Recursos externos utilizados por las páginas:
 └── README.md
 ```
 
-Los estilos y scripts del portafolio están en `styles.css` y `script.js`. El cuestionario usa Tailwind desde `assets/css/cuestionario.css`, la lógica está en `assets/js/cuestionario.js` y ambas páginas comparten el conmutador de tema de `assets/js/theme.js`. Vite compila las dos páginas y conserva el archivo de verificación de Google en el directorio de salida.
+Los estilos y la lógica de entrada del portafolio están en `styles.css` y `script.js`; `assets/js/animations.js` concentra las animaciones GSAP con contextos reutilizables, limpieza al cambiar de breakpoint y respeto por `prefers-reduced-motion`. El cuestionario usa Tailwind desde `assets/css/cuestionario.css` y su lógica está en `assets/js/cuestionario.js`. Ambas páginas comparten los módulos `assets/js/theme.js` e `assets/js/i18n.js`; el idioma elegido se conserva en `localStorage`. Vite compila las dos páginas y conserva el archivo de verificación de Google en el directorio de salida.
 
 ## Ejecución local
 
