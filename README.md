@@ -29,17 +29,27 @@ Recursos externos utilizados por las páginas:
 ├── index.html
 ├── cuestionario.html
 ├── googleca4ee28c05cbd6a7.html
-├── styles.css
 ├── script.js
 ├── package.json
 ├── package-lock.json
 ├── vite.config.js
+├── css/
+│   ├── main.css
+│   ├── base.css
+│   ├── theme.css
+│   ├── terminal.css
+│   ├── certificates.css
+│   ├── about.css
+│   ├── carousel.css
+│   ├── contact.css
+│   ├── navigation.css
+│   ├── interactions.css
+│   ├── responsive.css
+│   └── cuestionario.css
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml
 ├── assets/
-│   ├── css/
-│   │   └── cuestionario.css
 │   ├── js/
 │   │   ├── animations.js
 │   │   ├── cuestionario.js
@@ -53,7 +63,7 @@ Recursos externos utilizados por las páginas:
 └── README.md
 ```
 
-Los estilos y la lógica de entrada del portafolio están en `styles.css` y `script.js`; `assets/js/animations.js` concentra las animaciones GSAP con contextos reutilizables, limpieza al cambiar de breakpoint y respeto por `prefers-reduced-motion`. El cuestionario usa Tailwind desde `assets/css/cuestionario.css` y su lógica está en `assets/js/cuestionario.js`. Ambas páginas comparten los módulos `assets/js/theme.js` e `assets/js/i18n.js`; el idioma elegido se conserva en `localStorage`. Vite compila las dos páginas y conserva el archivo de verificación de Google en el directorio de salida.
+Los estilos del portafolio están organizados en módulos dentro de `css/` y se cargan desde `css/main.css`; `script.js` es su punto de entrada. `assets/js/animations.js` concentra las animaciones GSAP con contextos reutilizables, limpieza al cambiar de breakpoint y respeto por `prefers-reduced-motion`. El cuestionario usa Tailwind desde `css/cuestionario.css` y su lógica está en `assets/js/cuestionario.js`. Ambas páginas comparten los módulos `assets/js/theme.js` e `assets/js/i18n.js`; el idioma elegido se conserva en `localStorage`. Vite compila las dos páginas y conserva el archivo de verificación de Google en el directorio de salida.
 
 ## Ejecución local
 

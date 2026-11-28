@@ -1,4 +1,4 @@
-import '../css/cuestionario.css';
+import '../../css/cuestionario.css';
 import { t } from './i18n.js';
 import './theme.js';
 

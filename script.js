@@ -1,4 +1,4 @@
-import './styles.css';
+import './css/main.css';
 import { initPortfolioAnimations } from './assets/js/animations.js';
 import { getLanguage, t } from './assets/js/i18n.js';
 import { isLightMode } from './assets/js/theme.js';

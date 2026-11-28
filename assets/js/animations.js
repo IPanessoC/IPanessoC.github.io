@@ -91,7 +91,7 @@ function initCarousel(module) {
     const dotsContainer = module.querySelector('.carousel-dots, #carousel-dots');
     if (!track || !slides.length) return () => {};
 
-    return createResponsiveContext(module, ({ reduceMotion, isTouch }, context) => {
+    return createResponsiveContext(module, ({ reduceMotion }, context) => {
         const listeners = new AbortController();
         const { signal } = listeners;
         const previousButton = module.querySelector('.prev-btn');
@@ -101,6 +101,8 @@ function initCarousel(module) {
         let autoPlayInterval;
         let resizeTimeout;
         let wheelTimeout;
+        let tutorialObserver;
+        let tutorialTimeline;
 
         function updateDots(index) {
             dotsContainer?.querySelectorAll('.dot').forEach((dot, dotIndex) => {
@@ -262,30 +264,32 @@ function initCarousel(module) {
                 startAutoPlay();
             }, { passive: true, signal });
 
-            if (!isTouch && !reduceMotion) {
-                const tutorial = module.id === 'services'
-                    ? document.querySelector('#swipe-tutorial')
-                    : null;
-                const tutorialContent = tutorial?.querySelector('.tutorial-content');
-                if (tutorial && tutorialContent && !sessionStorage.getItem('tutorialSeen')) {
+            const tutorial = module.querySelector('.swipe-tutorial-overlay');
+            const tutorialContent = tutorial?.querySelector('.tutorial-content');
+            if (tutorial && tutorialContent && viewport) {
+                tutorialObserver = new IntersectionObserver(([entry]) => {
+                    if (!entry.isIntersecting) return;
+                    tutorialObserver.disconnect();
                     context.add(() => {
-                        gsap.timeline()
+                        tutorialTimeline = gsap.timeline()
                             .to(tutorial, {
                                 autoAlpha: 1,
-                                duration: 0.5,
+                                duration: reduceMotion ? 0 : 0.3,
                                 ease: 'power2.out',
-                                delay: 1,
                             })
-                            .to(tutorialContent, { y: 0, duration: 0.5, ease: 'power2.out' }, '-=0.5')
+                            .to(tutorialContent, {
+                                y: 0,
+                                duration: reduceMotion ? 0 : 0.3,
+                                ease: 'power2.out',
+                            }, '<')
                             .to(tutorial, {
                                 autoAlpha: 0,
-                                duration: 0.5,
-                                ease: 'power2.in',
-                                delay: 3,
-                            })
-                            .call(() => sessionStorage.setItem('tutorialSeen', 'true'));
+                                duration: reduceMotion ? 0 : 0.3,
+                                delay: 1.5,
+                            });
                     });
-                }
+                }, { threshold: 0.25 });
+                tutorialObserver.observe(viewport);
             }
 
             let wheelAccumulatorX = 0;
@@ -361,6 +365,8 @@ function initCarousel(module) {
         return () => {
             listeners.abort();
             stopAutoPlay();
+            tutorialObserver?.disconnect();
+            tutorialTimeline?.kill();
             clearTimeout(resizeTimeout);
             clearTimeout(wheelTimeout);
             track.classList.remove('is-ready');

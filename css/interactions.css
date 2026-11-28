@@ -1,0 +1,109 @@
+/* Oculta las flechas si el dispositivo principal es táctil (celulares/tablets) */
+@media (hover: none) and (pointer: coarse) {
+    .prev-btn,
+    .next-btn {
+        display: none !important;
+    }
+}
+
+/* Cambiamos el cursor para indicar que el área se puede arrastrar en PC */
+.carousel-viewport {
+    cursor: grab;
+}
+.carousel-viewport:active {
+    cursor: grabbing;
+}
+
+.swipe-tutorial-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 9;
+    background: rgba(10, 10, 15, 0.72);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--accent-primary, #A855F7);
+    pointer-events: none; /* Deja pasar los clics */
+    opacity: 0;
+    visibility: hidden;
+}
+
+.tutorial-content {
+    text-align: center;
+    transform: translateY(20px);
+}
+
+.tutorial-content p {
+    color: inherit;
+    font-weight: 700;
+    margin: 0;
+}
+
+.tutorial-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 1rem;
+    animation: swipeLeftRight 2s ease-in-out infinite;
+}
+
+@keyframes swipeLeftRight {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-15px); }
+    75% { transform: translateX(15px); }
+}
+
+/* =========================================
+   AJUSTES DE ESPACIADO - SECCIÓN CONTACTO
+   ========================================= */
+
+/* 1. Espacio debajo del título (h2) */
+#contact .section-title {
+    margin-top: 1rem; /*Respiro arriba*/
+    margin-bottom: 5rem; /* Ajustamos para que el párrafo no quede tan desconectado del título */
+}
+
+#contact h3 {
+    margin-bottom: 3.5rem; /* Respiro entre subtítulo y párrafo */
+}
+
+/* 2. Espacio entre el párrafo y las burbujas sociales */
+#contact p {
+    margin-bottom: 4.5rem; /* Aumentamos drásticamente el respiro antes de los botones */
+    
+    /* Opcional: Centramos y limitamos el ancho para mejorar la legibilidad (Longitud de línea óptima) */
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 1.1rem; /* Subimos un poco el tamaño para mantener jerarquía visual */
+    color: var(--text-main); /* Lo iluminamos levemente para invitar a la acción */
+}
+
+/* 3. Refinamiento del contenedor de burbujas */
+#contact .social-bubbles {
+    /* Como ya le dimos mucho espacio al párrafo, podemos resetear el margen superior 
+       que aplicaba la clase .mt-2 en el HTML para tener el control absoluto desde aquí */
+    margin-top: 0; 
+}
+
+/* =========================================
+   PREVENCIÓN DE FOUC (Parpadeo de carga)
+   ========================================= */
+.carousel-slide {
+    /* Nos aseguramos de que no sean interactivas antes de que cargue GSAP */
+    visibility: hidden;
+    opacity: 0;
+}
+
+/* Solo mostramos la primera tarjeta por defecto mientras JS carga */
+.carousel-slide:first-child {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Clase que GSAP añadirá cuando esté listo para tomar el control */
+.carousel-track.is-ready .carousel-slide {
+    visibility: visible;
+    /* La opacidad ahora será controlada 100% por GSAP */
+}
+

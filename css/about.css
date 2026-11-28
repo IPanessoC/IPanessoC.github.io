@@ -1,0 +1,117 @@
+/* =========================================
+   CONTENEDOR DE IMAGEN Y COMPORTAMIENTO FLUIDO
+   ========================================= */
+
+.image-placeholder {
+    width: 100%;
+    /* Mantenemos una altura mínima para que no colapse antes de cargar la imagen */
+    min-height: 300px; 
+    /* Si quieres que la imagen ocupe exactamente la altura del texto de al lado en desktop, puedes usar height: 100% */
+    
+    border-radius: var(--border-radius); /* Mantiene la coherencia de tu UI */
+    
+    /* CRÍTICO: Esto recorta cualquier parte de la imagen que se salga de los bordes redondeados */
+    overflow: hidden; 
+    
+    position: relative;
+
+    border-radius: 50%;
+    
+    /* Un toque de integración con tu tema oscuro/cyberpunk */
+    border: 1px solid rgba(168, 85, 247, 0.2); 
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(168, 85, 247, 0.05);
+}
+
+.profile-image {
+    width: 100%;
+    height: 100%;
+    
+    /* LA MAGIA: Asegura que la imagen llene el contenedor sin deformarse, recortando los bordes si es necesario */
+    object-fit: cover; 
+    
+    /* Asegura que el centro de la imagen (usualmente tu rostro) sea el punto de anclaje al recortar */
+    object-position: center; 
+    
+    /* Elimina el pequeño espacio fantasma que los navegadores dejan debajo de las imágenes por defecto */
+    display: block; 
+    
+    /* Preparamos la imagen para una transición suave de hardware (GPU) */
+    transition: transform 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+    
+    /* Opcional: Si tu foto es muy brillante, puedes bajarle un poco el brillo en estado normal para que encaje con el modo oscuro */
+    filter: brightness(0.9) contrast(1.1);
+}
+
+/* Efecto Hover: Pequeño zoom (Scale) para dar profundidad */
+.image-placeholder:hover .profile-image {
+    transform: scale(1.05);
+    filter: brightness(1) contrast(1.1); /* Ilumina la imagen al pasar el mouse */
+}
+
+/* =========================================
+   ESTILOS DE CONTORNILLO: BOTÓN DE CV FLOTANTE
+   ========================================= */
+.about-image-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 350px; /* Limita el tamaño del contenedor en desktop */
+    margin: 0 auto;
+}
+
+/* Botón flotante amoldado al contorno de la foto circular */
+.btn-cv-float {
+    position: absolute;
+    bottom: 10px;
+    right: 0px;
+    background: rgba(9, 9, 14, 0.9);
+    border: 1px solid var(--accent-primary);
+    color: var(--text-main);
+    padding: 0.6rem 1.1rem;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(168, 85, 247, 0.3);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 5;
+}
+
+.btn-cv-float svg {
+    color: var(--accent-primary);
+    transition: transform 0.3s ease;
+}
+
+.btn-cv-float:hover {
+    background: var(--accent-primary);
+    color: #fff;
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 6px 25px rgba(168, 85, 247, 0.6);
+}
+
+.btn-cv-float:hover svg {
+    color: #fff;
+    transform: translateY(2px);
+}
+
+/* Ajuste responsivo para celulares */
+@media (max-width: 768px) {
+    .about-image-container {
+        max-width: 260px;
+        margin-top: 2rem;
+    }
+    .btn-cv-float {
+        bottom: -5px;
+        right: 50%;
+        transform: translateX(50%); /* Lo centra elegantemente abajo de la foto en pantallas pequeñas */
+    }
+    .btn-cv-float:hover {
+        transform: translateX(50%) translateY(-4px) scale(1.05);
+    }
+}
+

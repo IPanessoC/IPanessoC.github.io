@@ -1,0 +1,119 @@
+/* =========================================
+   MODO DÍA (LIGHT THEME - CYBERSECURITY)
+   ========================================= */
+body.light-theme {
+    /* Nueva Paleta Orgánica/Tech */
+    --bg-main: #FAFCF3; /* Amarillo Claro (Cream) */
+    --bg-alt: #EFF4D9;  /* Amarillo verdoso muy sutil */
+    --text-main: #142E16; /* Verde Oscuro para contraste */
+    --text-muted: #4B6349; /* Verde Musgo */
+    
+    /* Acentos Verde Eléctrico/Lima */
+    --accent-primary: #EAB308; /* ForestGreen */
+    --accent-secondary: #52B72E; /* LimeGreen */
+    --accent-dark-yellow: #C27803;
+}
+
+/* Botón Toggle */
+.theme-btn {
+    background: transparent;
+    border: 1px solid var(--accent-primary);
+    color: var(--accent-primary);
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.theme-btn:hover {
+    background: var(--accent-primary);
+    color: #fff;
+}
+
+.light-theme .btn-primary {
+    color: var(--text-main);
+    box-shadow: 0 0 15px rgba(234, 179, 8, 0.4);
+}
+.light-theme .btn-primary:hover {
+    box-shadow: 0 0 25px rgba(234, 179, 8, 0.7);
+}
+
+/* 
+  OVERRIDE DE COMPONENTES:
+  Como tenías muchos colores fijos (rgba) para el modo oscuro, 
+  necesitamos actualizarlos cuando .light-theme esté activo.
+*/
+.light-theme .header {
+    background: rgba(250, 252, 243, 0.85);
+    border-bottom: 1px solid rgba(82, 183, 46, 0.15);
+}
+
+.light-theme .logo span,
+.light-theme .terminal-tagline .prompt {
+    color: var(--accent-dark-yellow);
+}
+
+.light-theme h1 span {
+    color: var(--accent-secondary); /* Este es tu verde (#52B72E) */
+    text-shadow: 0 0 20px rgba(82, 183, 46, 0.3);
+}
+
+.light-theme .logo span {
+    text-shadow: 0 0 12px rgba(194, 120, 3, 0.25);
+}
+
+.light-theme .section {
+    background: rgba(250, 252, 243, 0.5);
+}
+
+.light-theme .terminal-tagline {
+    background: #FFFFFF;
+    border-color: rgba(82, 183, 46, 0.3);
+    box-shadow: 0 4px 15px rgba(82, 183, 46, 0.08);
+}
+
+/* Tarjetas de Servicio (Look corporativo y limpio) */
+.light-theme .service-card-content {
+    background: linear-gradient(145deg, #FFFFFF, #F1F5F9);
+    border: 1px solid rgba(37, 99, 235, 0.2);
+    border-top: 1px solid rgba(6, 182, 212, 0.4);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+.light-theme .service-card-content:hover {
+    box-shadow: 0 15px 40px rgba(37, 99, 235, 0.15);
+}
+.light-theme .card-icon {
+    background: rgba(37, 99, 235, 0.1);
+    box-shadow: none;
+}
+
+/* Controles de Carrusel y Redes Sociales */
+.light-theme .carousel-btn, 
+.light-theme .social-bubble,
+.light-theme .btn-cv-float {
+    background: #FFFFFF;
+    border-color: rgba(37, 99, 235, 0.3);
+    color: var(--text-main);
+}
+
+/* Certificados */
+.light-theme .cert-overlay {
+    background: rgba(255, 255, 255, 0.95);
+    border-top: 2px solid var(--accent-primary);
+}
+.light-theme .cert-overlay p { color: var(--text-main); text-shadow: none; }
+
+/* =========================================
+   FIX: CONTRASTE DEL MENÚ EN MODO CLARO
+   ========================================= */
+/* Forzamos que las opciones del menú sean blancas porque el fondo del panel sigue siendo oscuro */
+body.light-theme .nav-links a {
+    color: #FFFFFF; 
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* Opcional: Pequeña sombra para extra legibilidad */
+}
+
+/* Mantenemos tu color de acento (verde eléctrico/amarillo) al pasar el mouse */
+body.light-theme .nav-links a:hover {
+    color: var(--accent-primary); 
+}
+

@@ -1,0 +1,202 @@
+/* =========================================
+   CARRUSEL DE SERVICIOS
+   ========================================= */
+.services-carousel-section {
+    position: relative;
+    padding: var(--spacing-xl) 0;
+}
+
+.carousel-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4rem;
+}
+
+.carousel-viewport {
+    width: 100%;
+    max-width: 720px;
+    overflow: visible;
+    border-radius: var(--border-radius);
+    outline: none;
+    perspective: 1200px;
+    perspective-origin: center center;
+}
+
+.carousel-viewport:focus-visible {
+    box-shadow: 0 0 0 2px var(--accent-primary);
+}
+
+.carousel-track {
+    display: flex;
+    width: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    will-change: transform, height;
+}
+
+.carousel-slide {
+    flex: 0 0 100%;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    padding: 0.5rem 0.75rem;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    will-change: transform, opacity;
+}
+
+.service-card-content {
+    background: linear-gradient(145deg, rgba(15, 15, 24, 0.9), rgba(8, 8, 14, 0.95));
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    border-top: 1px solid rgba(236, 72, 153, 0.4);
+    padding: 2.5rem 2rem;
+    border-radius: var(--border-radius);
+    width: 100%;
+    min-height: var(--card-min-height); /* ALTURA MAYOR CONFIGURADA */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(168, 85, 247, 0.05);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.service-card-content:hover {
+    transform: translateY(-4px);
+    border-color: rgba(236, 72, 153, 0.6);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8), 0 0 25px rgba(168, 85, 247, 0.25);
+}
+
+/* Elementos gráficos dentro de la tarjeta */
+.card-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent-secondary);
+    background: rgba(236, 72, 153, 0.1);
+    padding: 0.35rem 0.85rem;
+    border-radius: 20px;
+    border: 1px solid rgba(236, 72, 153, 0.2);
+}
+
+.card-icon {
+    margin: 1.25rem 0;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(168, 85, 247, 0.12);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    color: var(--accent-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+}
+
+.service-card-content h3 {
+    color: var(--text-main);
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.service-card-content p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin-bottom: 1.5rem;
+}
+
+.card-link {
+    color: var(--accent-primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.card-link:hover {
+    color: var(--accent-secondary);
+    transform: translateX(3px);
+}
+
+/* Controles (Flechas) */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(9, 9, 14, 0.9);
+    border: 1px solid var(--accent-primary);
+    color: var(--accent-primary);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.15);
+}
+
+.carousel-btn:hover {
+    background: var(--accent-primary);
+    color: #fff;
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.prev-btn { left: 2%; }
+.next-btn { right: 2%; }
+
+/* Indicadores de Puntos (Dots) */
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot:hover {
+    background: rgba(168, 85, 247, 0.5);
+}
+
+.dot.active {
+    background: var(--accent-primary);
+    width: 28px;
+    border-radius: 10px;
+    box-shadow: 0 0 12px var(--accent-primary);
+}
+
+@media (max-width: 768px) {
+    :root {
+        --card-min-height: 380px;
+    }
+    .carousel-wrapper { padding: 0 1rem; }
+    .prev-btn { left: 0.5rem; width: 42px; height: 42px; }
+    .next-btn { right: 0.5rem; width: 42px; height: 42px; }
+    .service-card-content { padding: 1.75rem 1.25rem; }
+}
+
+.mt-2 { margin-top: var(--spacing-lg); }
+.text-center { text-align: center; }
+.footer { text-align: center; padding: var(--spacing-md); background: var(--bg-main); border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-muted); font-size: 0.875rem; position: relative; z-index: 2; }
+
