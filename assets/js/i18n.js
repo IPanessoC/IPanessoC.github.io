@@ -15,7 +15,33 @@ const translations = {
     'Servicios': 'Services',
     'Sobre Mí': 'About Me',
     'Certificados': 'Certificates',
+    'Proyectos': 'Projects',
+    'Explora mis proyectos de desarrollo web y abre cada uno para ver más detalles.':
+        'Explore my web development projects and open each one to learn more.',
     'Contacto': 'Contact',
+    'Proyecto A': 'Project A',
+    'Proyecto B': 'Project B',
+    'Descripción breve editable para presentar el Proyecto A.':
+        'Editable short description to introduce Project A.',
+    'Descripción breve editable para presentar el Proyecto B.':
+        'Editable short description to introduce Project B.',
+    'Descripción detallada editable del Proyecto A. Sustituye este texto por el objetivo, las funcionalidades principales y las tecnologías utilizadas.':
+        'Editable detailed description for Project A. Replace this text with its goal, main features, and technologies.',
+    'Descripción detallada editable del Proyecto B. Sustituye este texto por el objetivo, las funcionalidades principales y las tecnologías utilizadas.':
+        'Editable detailed description for Project B. Replace this text with its goal, main features, and technologies.',
+    'Próximamente': 'Coming soon',
+    'Un nuevo proyecto estará disponible pronto.': 'A new project will be available soon.',
+    'Ver detalles': 'View details',
+    'Vista de escritorio': 'Desktop view',
+    'Vista móvil': 'Mobile view',
+    'Marcador de posición para captura de pantalla del proyecto':
+        'Placeholder for project screenshot',
+    'Cerrar': 'Close',
+    'Imagen anterior': 'Previous image',
+    'Imagen siguiente': 'Next image',
+    'Indicadores de imagen': 'Image indicators',
+    'Galería del proyecto': 'Project gallery',
+    'Ir a imagen': 'Go to image',
     'Seguridad': 'Security',
     'para tus datos, el': 'for your data, the',
     'impulso': 'momentum',

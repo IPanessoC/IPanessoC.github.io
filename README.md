@@ -40,6 +40,7 @@ Recursos externos utilizados por las páginas:
 │   ├── terminal.css
 │   ├── certificates.css
 │   ├── about.css
+│   ├── projects.css
 │   ├── carousel.css
 │   ├── contact.css
 │   ├── navigation.css
@@ -54,7 +55,11 @@ Recursos externos utilizados por las páginas:
 │   │   ├── animations.js
 │   │   ├── cuestionario.js
 │   │   ├── i18n.js
+│   │   ├── projects.js
 │   │   └── theme.js
+│   ├── projects/
+│   │   ├── project-desktop-placeholder.svg
+│   │   └── project-mobile-placeholder.svg
 │   ├── CV/
 │   ├── certificadosEditados/
 │   ├── fotoProfesional1.jpg
@@ -63,7 +68,7 @@ Recursos externos utilizados por las páginas:
 └── README.md
 ```
 
-Los estilos del portafolio están organizados en módulos dentro de `css/` y se cargan desde `css/main.css`; `script.js` es su punto de entrada. `assets/js/animations.js` concentra las animaciones GSAP con contextos reutilizables, limpieza al cambiar de breakpoint y respeto por `prefers-reduced-motion`. El cuestionario usa Tailwind desde `css/cuestionario.css` y su lógica está en `assets/js/cuestionario.js`. Ambas páginas comparten los módulos `assets/js/theme.js` e `assets/js/i18n.js`; el idioma elegido se conserva en `localStorage`. Vite compila las dos páginas y conserva el archivo de verificación de Google en el directorio de salida.
+Los estilos del portafolio están organizados en módulos dentro de `css/` y se cargan desde `css/main.css`; `script.js` es su punto de entrada. `assets/js/animations.js` concentra las animaciones GSAP con contextos reutilizables, limpieza al cambiar de breakpoint y respeto por `prefers-reduced-motion`. Los proyectos y sus imágenes se editan en `assets/js/projects.js`; las imágenes SVG incluidas son marcadores temporales para reemplazar por capturas reales. El cuestionario usa Tailwind desde `css/cuestionario.css` y su lógica está en `assets/js/cuestionario.js`. Ambas páginas comparten los módulos `assets/js/theme.js` e `assets/js/i18n.js`; el idioma elegido se conserva en `localStorage`. Vite compila las dos páginas y conserva el archivo de verificación de Google en el directorio de salida.
 
 ## Ejecución local
 

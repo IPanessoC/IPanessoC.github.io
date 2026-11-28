@@ -1,6 +1,7 @@
 import './css/main.css';
 import { initPortfolioAnimations } from './assets/js/animations.js';
 import { getLanguage, t } from './assets/js/i18n.js';
+import { initProjects } from './assets/js/projects.js';
 import { isLightMode } from './assets/js/theme.js';
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -231,4 +232,5 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     initPortfolioAnimations();
+    initProjects();
 });

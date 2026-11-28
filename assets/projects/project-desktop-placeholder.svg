@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#18122a"/>
+      <stop offset="1" stop-color="#09090e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a855f7"/>
+      <stop offset="1" stop-color="#ec4899"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#background)"/>
+  <rect x="110" y="58" width="580" height="310" rx="18" fill="#11111a" stroke="#a855f7" stroke-opacity=".55" stroke-width="3"/>
+  <path d="M110 90h580" stroke="#a855f7" stroke-opacity=".35" stroke-width="2"/>
+  <circle cx="137" cy="74" r="5" fill="#ec4899"/>
+  <circle cx="157" cy="74" r="5" fill="#a855f7"/>
+  <circle cx="177" cy="74" r="5" fill="#52b72e"/>
+  <rect x="158" y="125" width="484" height="164" rx="12" fill="url(#accent)" opacity=".15"/>
+  <path d="M211 166h378M211 190h266" stroke="#e9d5ff" stroke-opacity=".55" stroke-width="8" stroke-linecap="round"/>
+  <rect x="211" y="222" width="130" height="34" rx="17" fill="url(#accent)"/>
+  <path d="M345 368v28m-52 0h104" stroke="#a855f7" stroke-opacity=".55" stroke-width="8" stroke-linecap="round"/>
+  <text x="400" y="334" fill="#f3f4f6" font-family="system-ui,sans-serif" font-size="17" font-weight="700" text-anchor="middle" letter-spacing="3">REEMPLAZAR POR CAPTURA</text>
+</svg>

@@ -32,6 +32,7 @@
                     <li><a href="#services">Servicios</a></li>
                     <li><a href="#about">Sobre Mí</a></li>
                     <li><a href="#certificates">Certificados</a></li>
+                    <li><a href="#projects">Proyectos</a></li>
                     <li><a href="#contact">Contacto</a></li>
                 </ul>
                 <!-- Botón Hamburguesa -->
@@ -335,6 +336,14 @@
             </div>
         </section>
 
+        <section id="projects" class="section projects-section">
+            <div class="container">
+                <h2 class="section-title">Proyectos</h2>
+                <p class="projects-intro">Explora mis proyectos de desarrollo web y abre cada uno para ver más detalles.</p>
+                <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
+            </div>
+        </section>
+
         <section id="contact" class="section">
             <div class="container text-center">
                 <h2 class="section-title">Contacto</h2>
@@ -374,6 +383,35 @@
             </div>
         </section>
     </main>
+
+    <dialog class="project-modal" id="project-modal" aria-labelledby="project-modal-title">
+        <div class="project-modal-panel">
+            <button class="project-modal-close" id="project-modal-close" type="button" aria-label="Cerrar" autofocus>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+            </button>
+            <h2 class="project-modal-title" id="project-modal-title"></h2>
+            <p class="project-modal-description" id="project-modal-description"></p>
+            <div class="project-gallery" aria-label="Galería del proyecto">
+                <button class="project-gallery-button" id="project-gallery-previous" type="button" aria-label="Imagen anterior">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <figure class="project-gallery-slide">
+                    <img id="project-modal-image" alt="">
+                    <figcaption id="project-modal-caption"></figcaption>
+                </figure>
+                <button class="project-gallery-button" id="project-gallery-next" type="button" aria-label="Imagen siguiente">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+            <div class="project-gallery-indicators" id="project-gallery-indicators" role="group" aria-label="Indicadores de imagen"></div>
+        </div>
+    </dialog>
 
     <footer class="footer">
         <p>&copy; 2026 Inti Panesso Chávez. Todos los derechos reservados.</p>
