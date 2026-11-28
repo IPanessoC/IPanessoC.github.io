@@ -3,7 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @source "../cuestionario.html";
-@source "../assets/js/cuestionario.js";
+@source "../js/cuestionario.js";
 
 @theme {
     --color-brand-50: #f9f1fc;

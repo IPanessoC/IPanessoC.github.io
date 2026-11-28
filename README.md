@@ -47,16 +47,22 @@ Recursos externos utilizados por las páginas:
 │   ├── interactions.css
 │   ├── responsive.css
 │   └── cuestionario.css
+├── js/
+│   ├── animations/
+│   │   ├── index.js
+│   │   ├── config.js
+│   │   ├── context.js
+│   │   ├── hero.js
+│   │   ├── carousel.js
+│   │   └── navigation.js
+│   ├── cuestionario.js
+│   ├── i18n.js
+│   ├── projects.js
+│   └── theme.js
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml
 ├── assets/
-│   ├── js/
-│   │   ├── animations.js
-│   │   ├── cuestionario.js
-│   │   ├── i18n.js
-│   │   ├── projects.js
-│   │   └── theme.js
 │   ├── projects/
 │   │   ├── project-desktop-placeholder.svg
 │   │   └── project-mobile-placeholder.svg
@@ -68,7 +74,7 @@ Recursos externos utilizados por las páginas:
 └── README.md
 ```
 
-Los estilos del portafolio están organizados en módulos dentro de `css/` y se cargan desde `css/main.css`; `script.js` es su punto de entrada. `assets/js/animations.js` concentra las animaciones GSAP con contextos reutilizables, limpieza al cambiar de breakpoint y respeto por `prefers-reduced-motion`. Los proyectos y sus imágenes se editan en `assets/js/projects.js`; las imágenes SVG incluidas son marcadores temporales para reemplazar por capturas reales. El cuestionario usa Tailwind desde `css/cuestionario.css` y su lógica está en `assets/js/cuestionario.js`. Ambas páginas comparten los módulos `assets/js/theme.js` e `assets/js/i18n.js`; el idioma elegido se conserva en `localStorage`. Vite compila las dos páginas y conserva el archivo de verificación de Google en el directorio de salida.
+Los estilos del portafolio están organizados en módulos dentro de `css/` y se cargan desde `css/main.css`; `script.js` es su punto de entrada. La lógica vive en `js/`, y las animaciones GSAP se organizan por componente en `js/animations/`, con contextos reutilizables, limpieza al cambiar de breakpoint y respeto por `prefers-reduced-motion`. Los proyectos y sus imágenes se editan en `js/projects.js`; las imágenes SVG incluidas son marcadores temporales para reemplazar por capturas reales. El cuestionario usa Tailwind desde `css/cuestionario.css` y su lógica está en `js/cuestionario.js`. Ambas páginas comparten los módulos `js/theme.js` e `js/i18n.js`; el idioma elegido se conserva en `localStorage`. Vite compila las dos páginas y conserva el archivo de verificación de Google en el directorio de salida.
 
 ## Ejecución local
 
@@ -90,7 +96,7 @@ Los archivos listos para publicar se generan en `dist/`.
 
 ## Formulario de requerimientos
 
-El envío del cuestionario se realiza mediante Formspree. La lógica y el endpoint configurado se encuentran en `assets/js/cuestionario.js`; para cambiar el destino, actualiza allí la constante `ENDPOINT_FORMSPREE` con el endpoint de tu formulario.
+El envío del cuestionario se realiza mediante Formspree. La lógica y el endpoint configurado se encuentran en `js/cuestionario.js`; para cambiar el destino, actualiza allí la constante `ENDPOINT_FORMSPREE` con el endpoint de tu formulario.
 
 ## Publicación en GitHub Pages
 

@@ -393,23 +393,37 @@
             </button>
             <h2 class="project-modal-title" id="project-modal-title"></h2>
             <p class="project-modal-description" id="project-modal-description"></p>
-            <div class="project-gallery" aria-label="Galería del proyecto">
-                <button class="project-gallery-button" id="project-gallery-previous" type="button" aria-label="Imagen anterior">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="15 18 9 12 15 6"></polyline>
-                    </svg>
-                </button>
-                <figure class="project-gallery-slide">
-                    <img id="project-modal-image" alt="">
-                    <figcaption id="project-modal-caption"></figcaption>
-                </figure>
-                <button class="project-gallery-button" id="project-gallery-next" type="button" aria-label="Imagen siguiente">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="9 18 15 12 9 6"></polyline>
-                    </svg>
-                </button>
+            <div class="carousel-module project-carousel-module">
+                <div class="carousel-wrapper">
+                    <button class="carousel-btn prev-btn" type="button" aria-label="Imagen anterior">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                    <div class="carousel-viewport" tabindex="0" role="region" aria-label="Carrusel de imágenes del proyecto">
+                        <div class="carousel-track" id="project-carousel-track"></div>
+                    </div>
+                    <div class="swipe-tutorial-overlay" aria-hidden="true">
+                        <div class="tutorial-content">
+                            <div class="tutorial-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                    <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                                    <path d="M9 16h6"></path>
+                                    <path d="M2 12h2m16 0h2"></path>
+                                </svg>
+                            </div>
+                            <p>Desliza para explorar</p>
+                        </div>
+                    </div>
+                    <button class="carousel-btn next-btn" type="button" aria-label="Imagen siguiente">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+                <div class="carousel-dots" id="project-carousel-dots" role="group" aria-label="Indicadores de imagen"></div>
             </div>
-            <div class="project-gallery-indicators" id="project-gallery-indicators" role="group" aria-label="Indicadores de imagen"></div>
         </div>
     </dialog>
 

@@ -42,6 +42,7 @@ const translations = {
     'Indicadores de imagen': 'Image indicators',
     'Galería del proyecto': 'Project gallery',
     'Ir a imagen': 'Go to image',
+    'Carrusel de imágenes del proyecto': 'Project image carousel',
     'Seguridad': 'Security',
     'para tus datos, el': 'for your data, the',
     'impulso': 'momentum',

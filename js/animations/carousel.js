@@ -1,90 +1,9 @@
 import { gsap } from 'gsap';
-import { t } from './i18n.js';
+import { t } from '../i18n.js';
+import { MOTION } from './config.js';
+import { createResponsiveContext } from './context.js';
 
-const MOTION = {
-    ease: {
-        entrance: 'power3.out',
-        transition: 'power3.inOut',
-        menu: 'power2.out',
-    },
-    duration: {
-        entrance: 0.8,
-        carousel: 0.9,
-        menu: 0.6,
-        menuItem: 0.4,
-    },
-    carouselInterval: 4500,
-};
-
-function createResponsiveContext(scope, setup) {
-    const media = gsap.matchMedia();
-
-    media.add({
-        isMobile: '(max-width: 768px)',
-        isDesktop: '(min-width: 769px)',
-        isTouch: '(hover: none) and (pointer: coarse)',
-        reduceMotion: '(prefers-reduced-motion: reduce)',
-    }, ({ conditions }) => {
-        const context = gsap.context(() => {}, scope);
-        let cleanup;
-
-        context.add(() => {
-            cleanup = setup(conditions, context);
-        });
-
-        return () => {
-            cleanup?.();
-            context.revert();
-        };
-    }, scope);
-
-    return () => media.revert();
-}
-
-function initHeroAnimation() {
-    const hero = document.querySelector('.hero-section');
-    if (!hero) return () => {};
-
-    return createResponsiveContext(hero, ({ reduceMotion }) => {
-        if (reduceMotion) return;
-
-        const timeline = gsap.timeline();
-        timeline
-            .from(hero.querySelector('.tagline'), {
-                y: 20,
-                opacity: 0,
-                duration: MOTION.duration.entrance,
-                ease: MOTION.ease.entrance,
-                delay: 0.2,
-            })
-            .from(hero.querySelector('h1'), {
-                y: 20,
-                opacity: 0,
-                duration: MOTION.duration.entrance,
-                ease: MOTION.ease.entrance,
-            }, '-=0.6')
-            .from(hero.querySelector('h2'), {
-                y: 20,
-                opacity: 0,
-                duration: MOTION.duration.entrance,
-                ease: MOTION.ease.entrance,
-            }, '-=0.6')
-            .from(hero.querySelector('.hero-description'), {
-                y: 20,
-                opacity: 0,
-                duration: MOTION.duration.entrance,
-                ease: MOTION.ease.entrance,
-            }, '-=0.6')
-            .from(hero.querySelector('.cta-group'), {
-                y: 20,
-                opacity: 0,
-                duration: MOTION.duration.entrance,
-                ease: MOTION.ease.entrance,
-            }, '-=0.6');
-    });
-}
-
-function initCarousel(module) {
+export function initCarousel(module, { autoPlay = true } = {}) {
     const track = module.querySelector('.carousel-track');
     const slides = [...module.querySelectorAll('.carousel-slide')];
     const viewport = module.querySelector('.carousel-viewport');
@@ -119,7 +38,7 @@ function initCarousel(module) {
         }
 
         function startAutoPlay() {
-            if (autoPlayInterval || reduceMotion || slides.length < 2) return;
+            if (!autoPlay || autoPlayInterval || reduceMotion || slides.length < 2) return;
             autoPlayInterval = window.setInterval(nextSlide, MOTION.carouselInterval);
         }
 
@@ -372,116 +291,4 @@ function initCarousel(module) {
             track.classList.remove('is-ready');
         };
     });
-}
-
-function initNavigationAnimation() {
-    const menuToggle = document.querySelector('.mobile-menu-toggle');
-    const navLinks = document.querySelector('.nav-links');
-    if (!menuToggle || !navLinks) return () => {};
-
-    const links = [...navLinks.querySelectorAll('li')];
-    const anchors = [...navLinks.querySelectorAll('a')];
-    let isMenuOpen = false;
-    let scrollTimeout;
-
-    return createResponsiveContext(menuToggle.closest('.header') ?? document.body, (conditions, context) => {
-        const { isMobile, reduceMotion } = conditions;
-        const listeners = new AbortController();
-        const timeline = gsap.timeline({ paused: true });
-        const duration = reduceMotion ? 0 : MOTION.duration.menu;
-        const itemDuration = reduceMotion ? 0 : MOTION.duration.menuItem;
-        const stagger = reduceMotion ? 0 : 0.1;
-
-        if (isMobile) {
-            timeline.to(navLinks, {
-                autoAlpha: 1,
-                clipPath: 'circle(150% at calc(100% - 40px) 40px)',
-                duration,
-                ease: MOTION.ease.transition,
-            }).from(links, {
-                y: reduceMotion ? 0 : 30,
-                opacity: 0,
-                duration: itemDuration,
-                stagger,
-                ease: MOTION.ease.menu,
-            }, reduceMotion ? 0 : '-=0.3');
-        } else {
-            timeline.to(navLinks, {
-                autoAlpha: 1,
-                x: 0,
-                duration,
-                ease: MOTION.ease.transition,
-            }).from(links, {
-                x: reduceMotion ? 0 : 30,
-                opacity: 0,
-                duration: itemDuration,
-                stagger,
-                ease: MOTION.ease.menu,
-            }, reduceMotion ? 0 : '-=0.4');
-        }
-
-        const toggleMenu = () => {
-            isMenuOpen = !isMenuOpen;
-            menuToggle.classList.toggle('is-active', isMenuOpen);
-            menuToggle.setAttribute('aria-expanded', String(isMenuOpen));
-            menuToggle.setAttribute('aria-label', t(isMenuOpen ? 'Cerrar menú' : 'Abrir menú'));
-
-            if (isMenuOpen) {
-                timeline.play();
-                document.body.style.overflow = 'hidden';
-            } else {
-                timeline.reverse();
-                document.body.style.overflow = '';
-            }
-        };
-
-        menuToggle.addEventListener('click', toggleMenu, { signal: listeners.signal });
-        window.addEventListener('languagechange', () => {
-            menuToggle.setAttribute('aria-label', t(isMenuOpen ? 'Cerrar menú' : 'Abrir menú'));
-        }, { signal: listeners.signal });
-        anchors.forEach((anchor) => {
-            anchor.addEventListener('click', (event) => {
-                if (!isMenuOpen) return;
-                const targetId = anchor.getAttribute('href');
-                if (!targetId?.startsWith('#')) return;
-                event.preventDefault();
-                const targetSection = document.querySelector(targetId);
-                toggleMenu();
-
-                if (targetSection) {
-                    clearTimeout(scrollTimeout);
-                    scrollTimeout = window.setTimeout(() => {
-                        targetSection.scrollIntoView({
-                            behavior: reduceMotion ? 'instant' : 'smooth',
-                        });
-                    }, isMobile && !reduceMotion ? 300 : 0);
-                }
-            }, { signal: listeners.signal });
-        });
-
-        return () => {
-            listeners.abort();
-            clearTimeout(scrollTimeout);
-            timeline.kill();
-            isMenuOpen = false;
-            menuToggle.classList.remove('is-active');
-            menuToggle.setAttribute('aria-expanded', 'false');
-            menuToggle.setAttribute('aria-label', t('Abrir menú'));
-            document.body.style.overflow = '';
-            context.add(() => {
-                gsap.set(navLinks, { clearProps: 'all' });
-                gsap.set(links, { clearProps: 'all' });
-            });
-        };
-    });
-}
-
-export function initPortfolioAnimations() {
-    const cleanups = [
-        initHeroAnimation(),
-        ...[...document.querySelectorAll('.carousel-module, #services')].map(initCarousel),
-        initNavigationAnimation(),
-    ];
-
-    return () => cleanups.forEach((cleanup) => cleanup());
 }

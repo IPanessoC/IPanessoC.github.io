@@ -1,5 +1,6 @@
-import desktopPlaceholder from '../projects/project-desktop-placeholder.svg';
-import mobilePlaceholder from '../projects/project-mobile-placeholder.svg';
+import desktopPlaceholder from '../assets/projects/project-desktop-placeholder.svg';
+import mobilePlaceholder from '../assets/projects/project-mobile-placeholder.svg';
+import { initCarousel } from './animations/carousel.js';
 import { t } from './i18n.js';
 
 const getPlaceholderImages = () => [
@@ -29,52 +30,43 @@ export function initProjects() {
 
     const title = dialog.querySelector('#project-modal-title');
     const description = dialog.querySelector('#project-modal-description');
-    const image = dialog.querySelector('#project-modal-image');
-    const caption = dialog.querySelector('#project-modal-caption');
-    const indicators = dialog.querySelector('#project-gallery-indicators');
+    const carousel = dialog.querySelector('.project-carousel-module');
+    const track = carousel?.querySelector('.carousel-track');
     const closeButton = dialog.querySelector('#project-modal-close');
-    const previousButton = dialog.querySelector('#project-gallery-previous');
-    const nextButton = dialog.querySelector('#project-gallery-next');
-    if (!title || !description || !image || !caption || !indicators || !closeButton || !previousButton || !nextButton) {
-        return;
-    }
+    const dots = carousel?.querySelector('.carousel-dots');
+    if (!title || !description || !carousel || !track || !dots || !closeButton) return;
 
-    let activeProject;
-    let activeIndex = 0;
     let opener;
-
-    function renderImage() {
-        const currentImage = activeProject.images[activeIndex];
-        image.src = currentImage.src;
-        image.alt = t('Marcador de posición para captura de pantalla del proyecto');
-        caption.textContent = t(currentImage.caption);
-
-        indicators.replaceChildren();
-        activeProject.images.forEach((_, index) => {
-            const indicator = document.createElement('button');
-            indicator.type = 'button';
-            indicator.className = 'project-gallery-indicator';
-            indicator.setAttribute('aria-label', `${t('Ir a imagen')} ${index + 1}`);
-            if (index === activeIndex) indicator.setAttribute('aria-current', 'true');
-            indicator.addEventListener('click', () => {
-                activeIndex = index;
-                renderImage();
-            });
-            indicators.append(indicator);
-        });
-
-        previousButton.hidden = activeProject.images.length < 2;
-        nextButton.hidden = activeProject.images.length < 2;
-    }
+    let cleanupCarousel;
 
     function openProject(project, trigger) {
-        activeProject = project;
-        activeIndex = 0;
+        cleanupCarousel?.();
+        cleanupCarousel = undefined;
         opener = trigger;
         title.textContent = t(project.title);
         description.textContent = t(project.description);
-        renderImage();
+
+        const slides = project.images.map((projectImage) => {
+            const slide = document.createElement('div');
+            slide.className = 'carousel-slide';
+
+            const figure = document.createElement('figure');
+            figure.className = 'project-gallery-slide';
+            const image = document.createElement('img');
+            image.src = projectImage.src;
+            image.alt = t('Marcador de posición para captura de pantalla del proyecto');
+            image.loading = 'lazy';
+            const caption = document.createElement('figcaption');
+            caption.textContent = t(projectImage.caption);
+
+            figure.append(image, caption);
+            slide.append(figure);
+            return slide;
+        });
+        track.replaceChildren(...slides);
+        dots.replaceChildren();
         dialog.showModal();
+        cleanupCarousel = initCarousel(carousel, { autoPlay: false });
     }
 
     projects.forEach((project) => {
@@ -125,14 +117,6 @@ export function initProjects() {
     comingSoon.append(comingSoonContent);
     grid.append(comingSoon);
 
-    previousButton.addEventListener('click', () => {
-        activeIndex = (activeIndex - 1 + activeProject.images.length) % activeProject.images.length;
-        renderImage();
-    });
-    nextButton.addEventListener('click', () => {
-        activeIndex = (activeIndex + 1) % activeProject.images.length;
-        renderImage();
-    });
     closeButton.addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', (event) => {
         if (event.target === dialog) dialog.close();
@@ -141,16 +125,13 @@ export function initProjects() {
         if (event.key === 'Escape') {
             event.preventDefault();
             dialog.close();
-            return;
-        }
-        if (event.key === 'ArrowLeft' && activeProject.images.length > 1) {
-            event.preventDefault();
-            previousButton.click();
-        }
-        if (event.key === 'ArrowRight' && activeProject.images.length > 1) {
-            event.preventDefault();
-            nextButton.click();
         }
     });
-    dialog.addEventListener('close', () => opener?.focus());
+    dialog.addEventListener('close', () => {
+        cleanupCarousel?.();
+        cleanupCarousel = undefined;
+        track.replaceChildren();
+        dots.replaceChildren();
+        opener?.focus();
+    });
 }
