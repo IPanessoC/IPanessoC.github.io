@@ -1,0 +1,15 @@
+EchoT · Juego de mecanografía espacial
+
+DESCRIPCIÓN BREVE
+
+EchoT es un juego web de mecanografía ambientado en la Estación Senda. Transcribe mensajes de la tripulación, valida órdenes de mantenimiento, corrige frases y mantén la señal con vida en una consola retrofuturista.
+
+DESCRIPCIÓN DETALLADA
+
+EchoT convierte la práctica de mecanografía en una misión a bordo de la Estación Senda. La consola Senda Pixel combina la estética de un monitor CRT con retratos de la tripulación, música y efectos sonoros. Cada partida pone a prueba tu velocidad, tu precisión o tu capacidad para corregir un mensaje bajo presión.
+
+En Última Señal, transcribes las despedidas de la tripulación antes de perder el enlace con Tierra. Turno Orbital te encarga validar órdenes y diagnósticos con un plazo por ronda. En Infinito, los aciertos recuperan tiempo y los errores lo descuentan. Gramática te pide corregir mensajes con faltas, abreviaturas y errores de tipeo.
+
+Cada modo ofrece un reto diario con clasificación personal y una opción de práctica con asistencia de escritura. En Última Señal y Turno Orbital puedes gastar los créditos que ganas al escribir para equipar mejoras de tiempo, puntuación o señal. La guía incluye ejercicios sin reloj y un teclado visual que indica qué tecla pulsar y con qué dedo. Puedes configurar por separado el idioma de la interfaz, el idioma de los textos y la distribución del teclado.
+
+El juego está desarrollado con TypeScript, Vite y GSAP. La consola se adapta a pantallas de escritorio y móviles.

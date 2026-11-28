@@ -177,6 +177,7 @@ button.project-card:hover {
 .project-modal-description {
     max-width: 760px;
     margin-bottom: 1.5rem;
+    white-space: pre-line;
 }
 
 .project-carousel-module .carousel-wrapper {

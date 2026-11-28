@@ -1,5 +1,21 @@
 import desktopPlaceholder from '../assets/projects/project-desktop-placeholder.svg';
 import mobilePlaceholder from '../assets/projects/project-mobile-placeholder.svg';
+import desktopStart from '../assets/projects/portafolio-echot/escritorio/01-inicio.png';
+import mobileStart from '../assets/projects/portafolio-echot/movil/01-inicio.png';
+import desktopModes from '../assets/projects/portafolio-echot/escritorio/02-selector-de-modos.png';
+import mobileModes from '../assets/projects/portafolio-echot/movil/02-selector-de-modos.png';
+import desktopLastSignal from '../assets/projects/portafolio-echot/escritorio/03-ultima-senal.png';
+import mobileLastSignal from '../assets/projects/portafolio-echot/movil/03-ultima-senal.png';
+import desktopOrbitalShift from '../assets/projects/portafolio-echot/escritorio/04-turno-orbital.png';
+import mobileOrbitalShift from '../assets/projects/portafolio-echot/movil/04-turno-orbital.png';
+import desktopInfinite from '../assets/projects/portafolio-echot/escritorio/05-infinito.png';
+import mobileInfinite from '../assets/projects/portafolio-echot/movil/05-infinito.png';
+import desktopGrammar from '../assets/projects/portafolio-echot/escritorio/06-gramatica.png';
+import mobileGrammar from '../assets/projects/portafolio-echot/movil/06-gramatica.png';
+import desktopUpgrades from '../assets/projects/portafolio-echot/escritorio/07-tienda-de-mejoras.png';
+import mobileUpgrades from '../assets/projects/portafolio-echot/movil/07-tienda-de-mejoras.png';
+import desktopGuide from '../assets/projects/portafolio-echot/escritorio/08-guia-y-teclado.png';
+import mobileGuide from '../assets/projects/portafolio-echot/movil/08-guia-y-teclado.png';
 import { initCarousel } from './animations/carousel.js';
 import { t } from './i18n.js';
 
@@ -10,16 +26,39 @@ const getPlaceholderImages = () => [
 
 const projects = [
     {
-        title: 'Proyecto A',
-        summary: 'Descripción breve editable para presentar el Proyecto A.',
-        description: 'Descripción detallada editable del Proyecto A. Sustituye este texto por el objetivo, las funcionalidades principales y las tecnologías utilizadas.',
-        images: getPlaceholderImages(),
+        title: 'EchoT · Juego de mecanografía espacial',
+        summary: 'EchoT es un juego web de mecanografía ambientado en la Estación Senda. Transcribe mensajes de la tripulación, valida órdenes de mantenimiento, corrige frases y mantén la señal con vida en una consola retrofuturista.',
+        description: [
+            'EchoT convierte la práctica de mecanografía en una misión a bordo de la Estación Senda. La consola Senda Pixel combina la estética de un monitor CRT con retratos de la tripulación, música y efectos sonoros. Cada partida pone a prueba tu velocidad, tu precisión o tu capacidad para corregir un mensaje bajo presión.',
+            'En Última Señal, transcribes las despedidas de la tripulación antes de perder el enlace con Tierra. Turno Orbital te encarga validar órdenes y diagnósticos con un plazo por ronda. En Infinito, los aciertos recuperan tiempo y los errores lo descuentan. Gramática te pide corregir mensajes con faltas, abreviaturas y errores de tipeo.',
+            'Cada modo ofrece un reto diario con clasificación personal y una opción de práctica con asistencia de escritura. En Última Señal y Turno Orbital puedes gastar los créditos que ganas al escribir para equipar mejoras de tiempo, puntuación o señal. La guía incluye ejercicios sin reloj y un teclado visual que indica qué tecla pulsar y con qué dedo. Puedes configurar por separado el idioma de la interfaz, el idioma de los textos y la distribución del teclado.',
+            'El juego está desarrollado con TypeScript, Vite y GSAP. La consola se adapta a pantallas de escritorio y móviles.',
+        ].join('\n\n'),
+        images: [
+            { src: desktopStart, caption: 'Escritorio · Inicio' },
+            { src: mobileStart, caption: 'Móvil · Inicio' },
+            { src: desktopModes, caption: 'Escritorio · Selector de modos' },
+            { src: mobileModes, caption: 'Móvil · Selector de modos' },
+            { src: desktopLastSignal, caption: 'Escritorio · Última Señal' },
+            { src: mobileLastSignal, caption: 'Móvil · Última Señal' },
+            { src: desktopOrbitalShift, caption: 'Escritorio · Turno Orbital' },
+            { src: mobileOrbitalShift, caption: 'Móvil · Turno Orbital' },
+            { src: desktopInfinite, caption: 'Escritorio · Infinito' },
+            { src: mobileInfinite, caption: 'Móvil · Infinito' },
+            { src: desktopGrammar, caption: 'Escritorio · Gramática' },
+            { src: mobileGrammar, caption: 'Móvil · Gramática' },
+            { src: desktopUpgrades, caption: 'Escritorio · Tienda de mejoras' },
+            { src: mobileUpgrades, caption: 'Móvil · Tienda de mejoras' },
+            { src: desktopGuide, caption: 'Escritorio · Guía y teclado' },
+            { src: mobileGuide, caption: 'Móvil · Guía y teclado' },
+        ],
     },
     {
         title: 'Proyecto B',
         summary: 'Descripción breve editable para presentar el Proyecto B.',
         description: 'Descripción detallada editable del Proyecto B. Sustituye este texto por el objetivo, las funcionalidades principales y las tecnologías utilizadas.',
         images: getPlaceholderImages(),
+        published: false,
     },
 ];
 
@@ -54,7 +93,7 @@ export function initProjects() {
             figure.className = 'project-gallery-slide';
             const image = document.createElement('img');
             image.src = projectImage.src;
-            image.alt = t('Marcador de posición para captura de pantalla del proyecto');
+            image.alt = t(projectImage.caption);
             image.loading = 'lazy';
             const caption = document.createElement('figcaption');
             caption.textContent = t(projectImage.caption);
@@ -69,7 +108,7 @@ export function initProjects() {
         cleanupCarousel = initCarousel(carousel, { autoPlay: false });
     }
 
-    projects.forEach((project) => {
+    projects.filter((project) => project.published !== false).forEach((project) => {
         const card = document.createElement('button');
         card.type = 'button';
         card.className = 'project-card';

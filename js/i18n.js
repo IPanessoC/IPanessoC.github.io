@@ -21,6 +21,27 @@ const translations = {
     'Contacto': 'Contact',
     'Proyecto A': 'Project A',
     'Proyecto B': 'Project B',
+    'EchoT · Juego de mecanografía espacial': 'EchoT · Space Typing Game',
+    'EchoT es un juego web de mecanografía ambientado en la Estación Senda. Transcribe mensajes de la tripulación, valida órdenes de mantenimiento, corrige frases y mantén la señal con vida en una consola retrofuturista.':
+        'EchoT is a typing game set aboard Estación Senda. Transcribe crew messages, validate maintenance orders, correct sentences, and keep the signal alive on a retro-futuristic console.',
+    'EchoT convierte la práctica de mecanografía en una misión a bordo de la Estación Senda. La consola Senda Pixel combina la estética de un monitor CRT con retratos de la tripulación, música y efectos sonoros. Cada partida pone a prueba tu velocidad, tu precisión o tu capacidad para corregir un mensaje bajo presión.\n\nEn Última Señal, transcribes las despedidas de la tripulación antes de perder el enlace con Tierra. Turno Orbital te encarga validar órdenes y diagnósticos con un plazo por ronda. En Infinito, los aciertos recuperan tiempo y los errores lo descuentan. Gramática te pide corregir mensajes con faltas, abreviaturas y errores de tipeo.\n\nCada modo ofrece un reto diario con clasificación personal y una opción de práctica con asistencia de escritura. En Última Señal y Turno Orbital puedes gastar los créditos que ganas al escribir para equipar mejoras de tiempo, puntuación o señal. La guía incluye ejercicios sin reloj y un teclado visual que indica qué tecla pulsar y con qué dedo. Puedes configurar por separado el idioma de la interfaz, el idioma de los textos y la distribución del teclado.\n\nEl juego está desarrollado con TypeScript, Vite y GSAP. La consola se adapta a pantallas de escritorio y móviles.':
+        'EchoT turns typing practice into a mission aboard Estación Senda. The Senda Pixel console combines a CRT monitor aesthetic with crew portraits, music, and sound effects. Each game tests your speed, accuracy, or ability to correct a message under pressure.\n\nIn Última Señal, transcribe the crew’s farewells before losing contact with Earth. Turno Orbital tasks you with validating orders and diagnostics against a per-round deadline. In Infinito, correct entries restore time while mistakes take it away. Gramática challenges you to correct messages containing misspellings, abbreviations, and typos.\n\nEach mode offers a daily challenge with a personal leaderboard and a practice option with typing assistance. In Última Señal and Turno Orbital, spend credits earned by typing on upgrades for time, score, or signal. The guide includes untimed exercises and a visual keyboard that shows which key to press and which finger to use. You can configure the interface language, text language, and keyboard layout separately.\n\nThe game is built with TypeScript, Vite, and GSAP. The console adapts to desktop and mobile screens.',
+    'Escritorio · Inicio': 'Desktop · Home',
+    'Móvil · Inicio': 'Mobile · Home',
+    'Escritorio · Selector de modos': 'Desktop · Mode selector',
+    'Móvil · Selector de modos': 'Mobile · Mode selector',
+    'Escritorio · Última Señal': 'Desktop · Última Señal',
+    'Móvil · Última Señal': 'Mobile · Última Señal',
+    'Escritorio · Turno Orbital': 'Desktop · Turno Orbital',
+    'Móvil · Turno Orbital': 'Mobile · Turno Orbital',
+    'Escritorio · Infinito': 'Desktop · Infinito',
+    'Móvil · Infinito': 'Mobile · Infinito',
+    'Escritorio · Gramática': 'Desktop · Gramática',
+    'Móvil · Gramática': 'Mobile · Gramática',
+    'Escritorio · Tienda de mejoras': 'Desktop · Upgrade shop',
+    'Móvil · Tienda de mejoras': 'Mobile · Upgrade shop',
+    'Escritorio · Guía y teclado': 'Desktop · Guide and keyboard',
+    'Móvil · Guía y teclado': 'Mobile · Guide and keyboard',
     'Descripción breve editable para presentar el Proyecto A.':
         'Editable short description to introduce Project A.',
     'Descripción breve editable para presentar el Proyecto B.':
