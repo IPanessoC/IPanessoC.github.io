@@ -21,6 +21,13 @@ const translations = {
     'Contacto': 'Contact',
     'Proyecto A': 'Project A',
     'Proyecto B': 'Project B',
+    'Healthy-Focus · Bienestar digital': 'Healthy-Focus · Digital Wellbeing',
+    'Healthy-Focus es una aplicación web en desarrollo para acompañar sesiones de concentración con recordatorios de pausas y herramientas de seguimiento personal.':
+        'Healthy-Focus is a web app in development that supports focus sessions with break reminders and personal progress-tracking tools.',
+    'Healthy-Focus es un proyecto en etapa inicial que busca apoyar hábitos de enfoque y descanso frente a la pantalla. Actualmente integra un cronómetro, recordatorios de pausas, ejercicios de movimiento y seguimiento del progreso personal. Los ejercicios y textos disponibles hoy son genéricos y no sustituyen una valoración ni recomendaciones clínicas. Estoy en diálogo con profesionales de la salud para orientar futuras actualizaciones y mejorar el contenido con su experiencia. El proyecto continúa en desarrollo.':
+        'Healthy-Focus is an early-stage project that aims to support healthy focus and rest habits while using screens. It currently includes a timer, break reminders, movement exercises, and personal progress tracking. The available exercises and text are generic and do not replace a clinical assessment or recommendations. I am consulting with health professionals to guide future updates and improve the content with their expertise. The project is still in development.',
+    'Healthy-Focus · Vista de escritorio': 'Healthy-Focus · Desktop view',
+    'Healthy-Focus · Vista móvil': 'Healthy-Focus · Mobile view',
     'EchoT · Juego de mecanografía espacial': 'EchoT · Space Typing Game',
     'EchoT es un juego web de mecanografía ambientado en la Estación Senda. Transcribe mensajes de la tripulación, valida órdenes de mantenimiento, corrige frases y mantén la señal con vida en una consola retrofuturista.':
         'EchoT is a typing game set aboard Estación Senda. Transcribe crew messages, validate maintenance orders, correct sentences, and keep the signal alive on a retro-futuristic console.',

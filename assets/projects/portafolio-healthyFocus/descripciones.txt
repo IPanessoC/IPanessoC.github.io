@@ -1,0 +1,7 @@
+DESCRIPCION BREVE
+
+Healthy-Focus es una aplicación web en desarrollo para acompañar sesiones de concentración con recordatorios de pausas y herramientas de seguimiento personal.
+
+DESCRIPCION DETALLADA
+
+Healthy-Focus es un proyecto en etapa inicial que busca apoyar hábitos de enfoque y descanso frente a la pantalla. Actualmente integra un cronómetro, recordatorios de pausas, ejercicios de movimiento y seguimiento del progreso personal. Los ejercicios y textos disponibles hoy son genéricos y no sustituyen una valoración ni recomendaciones clínicas. Estoy en diálogo con profesionales de la salud para orientar futuras actualizaciones y mejorar el contenido con su experiencia. El proyecto continúa en desarrollo.

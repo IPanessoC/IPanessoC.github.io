@@ -1,5 +1,3 @@
-import desktopPlaceholder from '../assets/projects/project-desktop-placeholder.svg';
-import mobilePlaceholder from '../assets/projects/project-mobile-placeholder.svg';
 import desktopStart from '../assets/projects/portafolio-echot/escritorio/01-inicio.png';
 import mobileStart from '../assets/projects/portafolio-echot/movil/01-inicio.png';
 import desktopModes from '../assets/projects/portafolio-echot/escritorio/02-selector-de-modos.png';
@@ -16,13 +14,10 @@ import desktopUpgrades from '../assets/projects/portafolio-echot/escritorio/07-t
 import mobileUpgrades from '../assets/projects/portafolio-echot/movil/07-tienda-de-mejoras.png';
 import desktopGuide from '../assets/projects/portafolio-echot/escritorio/08-guia-y-teclado.png';
 import mobileGuide from '../assets/projects/portafolio-echot/movil/08-guia-y-teclado.png';
+import healthyFocusDesktop from '../assets/projects/portafolio-healthyFocus/healthyfocus-desktop.png';
+import healthyFocusMobile from '../assets/projects/portafolio-healthyFocus/healthyfocus-movil.png';
 import { initCarousel } from './animations/carousel.js';
 import { t } from './i18n.js';
-
-const getPlaceholderImages = () => [
-    { src: desktopPlaceholder, caption: 'Vista de escritorio' },
-    { src: mobilePlaceholder, caption: 'Vista móvil' },
-];
 
 const projects = [
     {
@@ -54,11 +49,13 @@ const projects = [
         ],
     },
     {
-        title: 'Proyecto B',
-        summary: 'Descripción breve editable para presentar el Proyecto B.',
-        description: 'Descripción detallada editable del Proyecto B. Sustituye este texto por el objetivo, las funcionalidades principales y las tecnologías utilizadas.',
-        images: getPlaceholderImages(),
-        published: false,
+        title: 'Healthy-Focus · Bienestar digital',
+        summary: 'Healthy-Focus es una aplicación web en desarrollo para acompañar sesiones de concentración con recordatorios de pausas y herramientas de seguimiento personal.',
+        description: 'Healthy-Focus es un proyecto en etapa inicial que busca apoyar hábitos de enfoque y descanso frente a la pantalla. Actualmente integra un cronómetro, recordatorios de pausas, ejercicios de movimiento y seguimiento del progreso personal. Los ejercicios y textos disponibles hoy son genéricos y no sustituyen una valoración ni recomendaciones clínicas. Estoy en diálogo con profesionales de la salud para orientar futuras actualizaciones y mejorar el contenido con su experiencia. El proyecto continúa en desarrollo.',
+        images: [
+            { src: healthyFocusDesktop, caption: 'Healthy-Focus · Vista de escritorio' },
+            { src: healthyFocusMobile, caption: 'Healthy-Focus · Vista móvil' },
+        ],
     },
 ];
 
