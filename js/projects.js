@@ -28,6 +28,7 @@ import { t } from './i18n.js';
 const projects = [
     {
         title: 'EchoT · Juego de mecanografía espacial',
+        url: 'https://www.echot.day/',
         summary: 'EchoT es un juego web de mecanografía ambientado en la Estación Senda. Transcribe mensajes de la tripulación, valida órdenes de mantenimiento, corrige frases y mantén la señal con vida en una consola retrofuturista.',
         description: [
             'EchoT convierte la práctica de mecanografía en una misión a bordo de la Estación Senda. La consola Senda Pixel combina la estética de un monitor CRT con retratos de la tripulación, música y efectos sonoros. Cada partida pone a prueba tu velocidad, tu precisión o tu capacidad para corregir un mensaje bajo presión.',
@@ -56,6 +57,7 @@ const projects = [
     },
     {
         title: 'Healthy-Focus · Bienestar digital',
+        url: 'https://ipanessoc.github.io/HealthyFocus/',
         summary: 'Healthy-Focus es una aplicación web en desarrollo para acompañar sesiones de concentración con recordatorios de pausas y herramientas de seguimiento personal.',
         description: 'Healthy-Focus es un proyecto en etapa inicial que busca apoyar hábitos de enfoque y descanso frente a la pantalla. Actualmente integra un cronómetro, recordatorios de pausas, ejercicios de movimiento y seguimiento del progreso personal. Los ejercicios y textos disponibles hoy son genéricos y no sustituyen una valoración ni recomendaciones clínicas. Estoy en diálogo con profesionales de la salud para orientar futuras actualizaciones y mejorar el contenido con su experiencia. El proyecto continúa en desarrollo.',
         images: [
@@ -118,11 +120,8 @@ export function initProjects() {
     }
 
     projects.filter((project) => project.published !== false).forEach((project) => {
-        const card = document.createElement('button');
-        card.type = 'button';
+        const card = document.createElement('article');
         card.className = 'project-card';
-        card.setAttribute('aria-haspopup', 'dialog');
-        card.setAttribute('aria-controls', 'project-modal');
 
         const preview = document.createElement('img');
         preview.className = 'project-card-preview';
@@ -130,24 +129,38 @@ export function initProjects() {
         preview.alt = '';
         preview.loading = 'lazy';
 
-        const content = document.createElement('span');
+        const content = document.createElement('div');
         content.className = 'project-card-content';
 
-        const heading = document.createElement('span');
+        const heading = document.createElement('h3');
         heading.className = 'project-card-title';
         heading.textContent = t(project.title);
 
-        const summary = document.createElement('span');
+        const summary = document.createElement('p');
         summary.className = 'project-card-summary';
         summary.textContent = t(project.summary);
 
-        const action = document.createElement('span');
-        action.className = 'project-card-action';
-        action.textContent = t('Ver detalles');
+        const actions = document.createElement('div');
+        actions.className = 'project-card-actions';
 
-        content.append(heading, summary, action);
+        const detailsButton = document.createElement('button');
+        detailsButton.type = 'button';
+        detailsButton.className = 'project-card-action';
+        detailsButton.setAttribute('aria-haspopup', 'dialog');
+        detailsButton.setAttribute('aria-controls', 'project-modal');
+        detailsButton.textContent = t('Ver detalles');
+        detailsButton.addEventListener('click', () => openProject(project, detailsButton));
+
+        const visitLink = document.createElement('a');
+        visitLink.className = 'project-card-visit';
+        visitLink.href = project.url;
+        visitLink.target = '_blank';
+        visitLink.rel = 'noopener noreferrer';
+        visitLink.textContent = t('Visitar proyecto');
+
+        actions.append(detailsButton, visitLink);
+        content.append(heading, summary, actions);
         card.append(preview, content);
-        card.addEventListener('click', () => openProject(project, card));
         grid.append(card);
     });
 

@@ -60,6 +60,7 @@ const translations = {
     'Próximamente': 'Coming soon',
     'Un nuevo proyecto estará disponible pronto.': 'A new project will be available soon.',
     'Ver detalles': 'View details',
+    'Visitar proyecto': 'Visit project',
     'Vista de escritorio': 'Desktop view',
     'Vista móvil': 'Mobile view',
     'Marcador de posición para captura de pantalla del proyecto':

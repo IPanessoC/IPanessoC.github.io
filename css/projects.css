@@ -34,18 +34,13 @@
     transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-button.project-card {
-    cursor: pointer;
-    font: inherit;
-}
-
-button.project-card:hover {
+.project-card:hover {
     transform: translateY(-5px);
     border-color: var(--accent-primary);
     box-shadow: 0 16px 36px rgba(168, 85, 247, 0.2);
 }
 
-.project-card:focus-visible {
+.project-card:focus-within {
     outline: 2px solid var(--accent-primary);
     outline-offset: 4px;
 }
@@ -82,11 +77,48 @@ button.project-card:hover {
     line-height: 1.6;
 }
 
-.project-card-action {
-    display: block;
+.project-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
     margin-top: auto;
+}
+
+.project-card-action {
+    padding: 0;
+    border: 0;
+    background: none;
     color: var(--accent-primary);
+    cursor: pointer;
+    font: inherit;
     font-weight: 700;
+}
+
+.project-card-visit {
+    display: inline-flex;
+    min-height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--accent-primary);
+    border-radius: 999px;
+    background: var(--accent-primary);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.project-card-visit:hover {
+    background: transparent;
+    color: var(--accent-primary);
+}
+
+.project-card-action:focus-visible,
+.project-card-visit:focus-visible {
+    outline: 2px solid var(--accent-secondary);
+    outline-offset: 3px;
 }
 
 .project-card-coming-soon {
@@ -224,7 +256,7 @@ button.project-card:hover {
     box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
 }
 
-.light-theme button.project-card:hover {
+.light-theme .project-card:hover {
     border-color: var(--accent-secondary);
     box-shadow: 0 16px 36px rgba(82, 183, 46, 0.16);
 }
