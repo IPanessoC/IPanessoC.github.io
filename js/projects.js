@@ -14,8 +14,14 @@ import desktopUpgrades from '../assets/projects/portafolio-echot/escritorio/07-t
 import mobileUpgrades from '../assets/projects/portafolio-echot/movil/07-tienda-de-mejoras.png';
 import desktopGuide from '../assets/projects/portafolio-echot/escritorio/08-guia-y-teclado.png';
 import mobileGuide from '../assets/projects/portafolio-echot/movil/08-guia-y-teclado.png';
-import healthyFocusDesktop from '../assets/projects/portafolio-healthyFocus/healthyfocus-desktop.png';
-import healthyFocusMobile from '../assets/projects/portafolio-healthyFocus/healthyfocus-movil.png';
+import healthyFocusDesktopBalance from '../assets/projects/portafolio-healthyFocus/escritorio/desktop-balance.png';
+import healthyFocusDesktopCalendar from '../assets/projects/portafolio-healthyFocus/escritorio/desktop-calendario.png';
+import healthyFocusDesktopTimer from '../assets/projects/portafolio-healthyFocus/escritorio/desktop-cronometro.png';
+import healthyFocusDesktopInfo from '../assets/projects/portafolio-healthyFocus/escritorio/desktop-info.png';
+import healthyFocusMobileBalance from '../assets/projects/portafolio-healthyFocus/movil/mobile-balance.png';
+import healthyFocusMobileCalendar from '../assets/projects/portafolio-healthyFocus/movil/mobile-calendario.png';
+import healthyFocusMobileTimer from '../assets/projects/portafolio-healthyFocus/movil/mobile-cronometro.png';
+import healthyFocusMobileInfo from '../assets/projects/portafolio-healthyFocus/movil/mobile-info.png';
 import { initCarousel } from './animations/carousel.js';
 import { t } from './i18n.js';
 
@@ -53,8 +59,14 @@ const projects = [
         summary: 'Healthy-Focus es una aplicación web en desarrollo para acompañar sesiones de concentración con recordatorios de pausas y herramientas de seguimiento personal.',
         description: 'Healthy-Focus es un proyecto en etapa inicial que busca apoyar hábitos de enfoque y descanso frente a la pantalla. Actualmente integra un cronómetro, recordatorios de pausas, ejercicios de movimiento y seguimiento del progreso personal. Los ejercicios y textos disponibles hoy son genéricos y no sustituyen una valoración ni recomendaciones clínicas. Estoy en diálogo con profesionales de la salud para orientar futuras actualizaciones y mejorar el contenido con su experiencia. El proyecto continúa en desarrollo.',
         images: [
-            { src: healthyFocusDesktop, caption: 'Healthy-Focus · Vista de escritorio' },
-            { src: healthyFocusMobile, caption: 'Healthy-Focus · Vista móvil' },
+            { src: healthyFocusDesktopTimer, caption: 'Healthy-Focus · Cronómetro · Escritorio' },
+            { src: healthyFocusMobileTimer, caption: 'Healthy-Focus · Cronómetro · Móvil' },
+            { src: healthyFocusDesktopBalance, caption: 'Healthy-Focus · Balance · Escritorio' },
+            { src: healthyFocusMobileBalance, caption: 'Healthy-Focus · Balance · Móvil' },
+            { src: healthyFocusDesktopCalendar, caption: 'Healthy-Focus · Calendario · Escritorio' },
+            { src: healthyFocusMobileCalendar, caption: 'Healthy-Focus · Calendario · Móvil' },
+            { src: healthyFocusDesktopInfo, caption: 'Healthy-Focus · Información · Escritorio' },
+            { src: healthyFocusMobileInfo, caption: 'Healthy-Focus · Información · Móvil' },
         ],
     },
 ];
