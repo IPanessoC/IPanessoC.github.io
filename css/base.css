@@ -2,13 +2,8 @@
 :root {
     --bg-main: var(--canvas-background);
     --bg-alt: #09090E;
-    --text-main: #F3F4F6;
     --text-muted: #9CA3AF;
-    
-    --accent-primary: #A855F7;   /* Púrpura eléctrico */
-    --accent-secondary: #EC4899; /* Rosa neón */
-    
-    --font-sans: system-ui, -apple-system, sans-serif;
+
     --spacing-sm: 0.5rem;
     --spacing-md: 1rem;
     --spacing-lg: 2rem;
@@ -57,36 +52,6 @@ body {
 h1, h2, h3 { line-height: 1.2; margin-bottom: var(--spacing-md); }
 h1 span { color: var(--accent-primary); text-shadow: 0 0 20px rgba(168, 85, 247, 0.4); }
 p { color: var(--text-muted); margin-bottom: var(--spacing-md); }
-
-/* Navegación */
-.header {
-    position: fixed;
-    top: 0; width: 100%;
-    background: rgba(3, 3, 5, 0.85);
-    backdrop-filter: blur(12px);
-    z-index: 100;
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-}
-
-.nav-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: var(--spacing-md) var(--spacing-lg);
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-/* Contenedor que agrupa el toggle y la hamburguesa */
-.nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 1rem; /* Espacio entre el toggle y la hamburguesa */
-    margin-left: auto; /* Empuja el bloque a la derecha */
-}
-
-.logo { font-size: 1.5rem; font-weight: bold; color: var(--text-main); text-decoration: none; }
-.logo span { color: var(--accent-secondary); text-shadow: 0 0 15px rgba(236, 72, 153, 0.4); }
 
 .nav-links { display: flex; gap: var(--spacing-md); list-style: none; }
 .nav-links a { color: var(--text-main); text-decoration: none; font-weight: 500; transition: color 0.3s; }

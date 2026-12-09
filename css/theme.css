@@ -5,29 +5,7 @@ body.light-theme {
     /* Nueva Paleta Orgánica/Tech */
     --bg-main: var(--canvas-background);
     --bg-alt: #EFF4D9;  /* Amarillo verdoso muy sutil */
-    --text-main: #142E16; /* Verde Oscuro para contraste */
     --text-muted: #4B6349; /* Verde Musgo */
-    
-    /* Acentos Verde Eléctrico/Lima */
-    --accent-primary: #EAB308; /* ForestGreen */
-    --accent-secondary: #52B72E; /* LimeGreen */
-    --accent-dark-yellow: #C27803;
-}
-
-/* Botón Toggle */
-.theme-btn {
-    background: transparent;
-    border: 1px solid var(--accent-primary);
-    color: var(--accent-primary);
-    width: 40px; height: 40px;
-    border-radius: 50%;
-    display: flex; justify-content: center; align-items: center;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-.theme-btn:hover {
-    background: var(--accent-primary);
-    color: #fff;
 }
 
 .light-theme .btn-primary {
@@ -43,12 +21,6 @@ body.light-theme {
   Como tenías muchos colores fijos (rgba) para el modo oscuro, 
   necesitamos actualizarlos cuando .light-theme esté activo.
 */
-.light-theme .header {
-    background: rgba(250, 252, 243, 0.85);
-    border-bottom: 1px solid rgba(82, 183, 46, 0.15);
-}
-
-.light-theme .logo span,
 .light-theme .terminal-tagline .prompt {
     color: var(--accent-dark-yellow);
 }
@@ -56,10 +28,6 @@ body.light-theme {
 .light-theme h1 span {
     color: var(--accent-secondary); /* Este es tu verde (#52B72E) */
     text-shadow: 0 0 20px rgba(82, 183, 46, 0.3);
-}
-
-.light-theme .logo span {
-    text-shadow: 0 0 12px rgba(194, 120, 3, 0.25);
 }
 
 .light-theme .section {

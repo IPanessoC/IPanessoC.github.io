@@ -21,7 +21,7 @@ Diseñé y desarrollé este sitio para mostrar qué construyo y cómo tomo decis
 ### Desarrollo y decisiones técnicas
 
 - **Galerías a partir de datos.** Centralicé las descripciones, los enlaces y las capturas de cada proyecto en un módulo JavaScript. Las fichas y las galerías siguen la misma estructura. [Datos y galerías](js/projects.js)
-- **Edición y vista previa.** Separé los ajustes de plantilla y estilo de los textos introducidos. En móvil, un selector visible al desplazarse permite pasar del formulario a la vista previa. La revisión final precede al envío mediante Formspree. [Editor y envío](js/cuestionario.js)
+- **Edición y vista previa.** Organicé el contenido y el estilo en paneles independientes que se pueden minimizar para ampliar la vista previa. En pantallas compactas se abre un panel a la vez. La revisión final precede al envío mediante Formspree. [Editor y envío](js/cuestionario.js)
 - **Componentes compartidos y publicación.** Reutilicé los módulos de tema, idioma y fondo Canvas. Usé CSS modular, Tailwind CSS para el cuestionario y GSAP para las animaciones de interfaz. Vite compila las dos páginas y GitHub Actions las publica en GitHub Pages. [Fondo animado](js/background.js) · [Configuración de Vite](vite.config.js) · [Flujo de publicación](.github/workflows/deploy.yml)
 
 ### Autoría
@@ -45,7 +45,7 @@ I designed and built this site to show what I make and how I approach implementa
 ### Development and engineering decisions
 
 - **Data-driven galleries.** I centralized project descriptions, links, and screenshots in a JavaScript module. Project cards and galleries follow the same structure. [Project data and galleries](js/projects.js)
-- **Editing and preview.** I separated template and style settings from the text people enter. On mobile, a switch stays visible while scrolling so people can move between the form and the preview. Requests go through a review step before submission via Formspree. [Editor and submission](js/cuestionario.js)
+- **Editing and preview.** I organized content and styling into separate panels that can be collapsed to give the preview more space. Compact screens show one open panel at a time. Requests go through a review step before submission via Formspree. [Editor and submission](js/cuestionario.js)
 - **Shared components and publishing.** I reused the theme, language, and Canvas background modules. I used modular CSS, Tailwind CSS for the questionnaire, and GSAP for interface animations. Vite builds both pages, and GitHub Actions publishes them to GitHub Pages. [Animated background](js/background.js) · [Vite configuration](vite.config.js) · [Publishing workflow](.github/workflows/deploy.yml)
 
 ### Author

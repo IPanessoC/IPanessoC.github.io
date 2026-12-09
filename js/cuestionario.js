@@ -266,26 +266,66 @@ addItem.addEventListener('click', () => {
     itemFields.lastElementChild.querySelector('input').focus();
 });
 
-const viewButtons = [...document.querySelectorAll('button[data-view]')];
-viewButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-        const nextView = button.dataset.view;
-        if (workspace.dataset.view === nextView) return;
+const editorButtons = [...workspace.querySelectorAll('.editor-toggle')];
+const compactEditor = window.matchMedia('(width < 1100px)');
+let lastOpenedEditor;
 
-        const shouldReturnToTop = button.getClientRects().length > 0 && workspace.getBoundingClientRect().top < 0;
-        workspace.dataset.view = nextView;
-        viewButtons.forEach((view) => view.setAttribute('aria-pressed', String(view === button)));
-        if (shouldReturnToTop) workspace.scrollIntoView({ block: 'start' });
+function setEditorExpanded(button, expanded) {
+    const panel = byId(button.getAttribute('aria-controls'));
+    const restoreFocus = !expanded && panel.contains(document.activeElement);
+    button.setAttribute('aria-expanded', String(expanded));
+    panel.hidden = !expanded;
+    if (restoreFocus) button.focus({ preventScroll: true });
+}
+
+function closeOtherEditor(button) {
+    const other = editorButtons.find((toggle) => toggle !== button);
+    setEditorExpanded(other, false);
+}
+
+function revealOpenEditors() {
+    const viewportHeight = document.documentElement.clientHeight;
+    const editorBelowViewport = editorButtons.some((button) => {
+        const panel = byId(button.getAttribute('aria-controls'));
+        return !panel.hidden && panel.getBoundingClientRect().bottom > viewportHeight;
     });
-});
-const editorButtons = [...document.querySelectorAll('button[data-panel]')];
+    if (editorBelowViewport) {
+        workspace.scrollIntoView({ block: 'start' });
+    }
+}
+
+function openEditor(button) {
+    if (compactEditor.matches) closeOtherEditor(button);
+    setEditorExpanded(button, true);
+    lastOpenedEditor = button;
+    requestAnimationFrame(revealOpenEditors);
+}
+
 editorButtons.forEach((button) => {
     button.addEventListener('click', () => {
-        editorButtons.forEach((tab) => {
-            tab.setAttribute('aria-pressed', String(tab === button));
-            byId(tab.getAttribute('aria-controls')).hidden = tab !== button;
-        });
+        if (button.getAttribute('aria-expanded') === 'true') setEditorExpanded(button, false);
+        else openEditor(button);
     });
+});
+
+compactEditor.addEventListener('change', ({ matches }) => {
+    const openButtons = editorButtons.filter((button) => button.getAttribute('aria-expanded') === 'true');
+    if (!openButtons.length) return;
+
+    const focusedEditor = document.activeElement?.closest('.editor-panel')?.querySelector('.editor-toggle');
+    const keepOpen = openButtons.length === 1 ? openButtons[0] : focusedEditor ?? lastOpenedEditor;
+    if (matches) closeOtherEditor(keepOpen);
+    requestAnimationFrame(revealOpenEditors);
+});
+
+workspace.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
+
+    const button = event.target.closest('.editor-panel')?.querySelector('.editor-toggle[aria-expanded="true"]');
+    if (!button) return;
+
+    event.preventDefault();
+    setEditorExpanded(button, false);
 });
 
 function relativeLuminance(hex) {
@@ -455,9 +495,9 @@ phone.addEventListener('input', () => phone.setCustomValidity(''));
 byId('review-request').addEventListener('click', () => {
     updateImage();
     if (imageInput.value.trim() && !imageUrl) {
-        viewButtons[0].click();
-        editorButtons[0].click();
+        openEditor(byId('content-toggle'));
         imageInput.closest('details').open = true;
+        workspace.scrollIntoView({ block: 'start' });
         imageInput.focus();
         return;
     }
