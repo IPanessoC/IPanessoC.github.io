@@ -1,105 +1,21 @@
-# Portafolio de Inti Panesso
+# Portafolio profesional de Inti Panesso Chávez
 
-Sitio personal y portafolio profesional de Inti Panesso Chávez, enfocado en ciberseguridad, desarrollo web y soluciones con inteligencia artificial.
+Diseñé y desarrollé este sitio para mostrar mi trabajo en desarrollo web y ciberseguridad. Cada proyecto presenta qué construí, una decisión de implementación y capturas en móvil y escritorio. El sitio también incluye un cuestionario interactivo que ayuda a definir el alcance de un proyecto web antes de solicitarlo.
 
-**Sitio publicado:** [ipanessoc.github.io](https://ipanessoc.github.io/)
+[Ver el portafolio](https://ipanessoc.github.io/) · [Probar el cuestionario](https://ipanessoc.github.io/cuestionario.html) · [Consultar mi CV](https://ipanessoc.github.io/assets/CV/CV_Inti_Panesso.pdf)
 
-## Contenido
+## Mi trabajo en el proyecto
 
-- **Portafolio** (`index.html`): presentación, servicios, certificaciones, hoja de vida y canales de contacto.
-- **Cuestionario web** (`cuestionario.html`): formulario de requerimientos con una vista previa personalizable de estilos.
-- **Diseño adaptable** para dispositivos móviles y escritorio, con temas claro y oscuro e interfaz en español e inglés.
+- **Presentación de proyectos.** Diseñé un carrusel de fichas y galerías para explorar las interfaces de EchoT, Healthy-Focus, Encrypted Locker y CyberNotes. Organicé los datos y las capturas en un módulo que alimenta la sección de proyectos. [Ver proyectos](https://ipanessoc.github.io/#projects) · [Ver código](js/projects.js)
+- **Cuestionario interactivo.** Construí un editor con tres puntos de partida para crear una página de servicios, un portafolio o una landing de producto. La vista previa refleja los textos y el estilo en tiempo real. En móvil, el selector permanece visible durante la edición y permite alternar entre el formulario y la vista previa. La persona puede revisar su solicitud antes de enviarla. [Ver código](js/cuestionario.js)
+- **Experiencia compartida.** Integré temas claro y oscuro, una interfaz en español e inglés y un fondo animado en las dos páginas. Las preferencias de tema e idioma se guardan en el navegador y las animaciones respetan la preferencia de movimiento reducido. [Ver fondo animado](js/background.js) · [Ver traducciones](js/i18n.js)
 
-## Tecnologías
+## Implementación
 
-- HTML semántico, CSS y JavaScript nativo.
-- [Vite](https://vite.dev/) como servidor de desarrollo y empaquetador.
-- [Tailwind CSS v4](https://tailwindcss.com/) procesado durante el build: solo se generan las utilidades que el cuestionario utiliza.
-- [GSAP](https://gsap.com/) instalado como dependencia para animaciones compiladas por Vite.
+El sitio usa HTML semántico, CSS modular y JavaScript. El cuestionario incorpora Tailwind CSS, las animaciones de interfaz usan GSAP y el fondo se dibuja con Canvas. Vite compila ambas páginas y GitHub Actions publica el resultado en GitHub Pages. Formspree recibe las solicitudes del cuestionario. [Configuración de Vite](vite.config.js) · [Flujo de publicación](.github/workflows/deploy.yml)
 
-Recursos externos utilizados por las páginas:
+## Autor
 
-- [Google Fonts](https://fonts.google.com/) para la interfaz del cuestionario.
-- [Formspree](https://formspree.io/) para recibir las respuestas del formulario.
+**Inti Panesso Chávez** · Desarrollador web con enfoque en seguridad · Pasto, Colombia
 
-## Estructura
-
-```text
-.
-├── index.html
-├── cuestionario.html
-├── googleca4ee28c05cbd6a7.html
-├── script.js
-├── package.json
-├── package-lock.json
-├── vite.config.js
-├── css/
-│   ├── main.css
-│   ├── base.css
-│   ├── theme.css
-│   ├── terminal.css
-│   ├── certificates.css
-│   ├── about.css
-│   ├── projects.css
-│   ├── carousel.css
-│   ├── contact.css
-│   ├── navigation.css
-│   ├── interactions.css
-│   ├── responsive.css
-│   └── cuestionario.css
-├── js/
-│   ├── animations/
-│   │   ├── index.js
-│   │   ├── config.js
-│   │   ├── context.js
-│   │   ├── hero.js
-│   │   ├── carousel.js
-│   │   └── navigation.js
-│   ├── cuestionario.js
-│   ├── i18n.js
-│   ├── projects.js
-│   └── theme.js
-├── .github/
-│   └── workflows/
-│       └── deploy.yml
-├── assets/
-│   ├── projects/
-│   │   ├── project-desktop-placeholder.svg
-│   │   └── project-mobile-placeholder.svg
-│   ├── CV/
-│   ├── certificadosEditados/
-│   ├── fotoProfesional1.jpg
-│   ├── fotoProfesional2.jpg
-│   └── logo-svg.svg
-└── README.md
-```
-
-Los estilos del portafolio están organizados en módulos dentro de `css/` y se cargan desde `css/main.css`; `script.js` es su punto de entrada. La lógica vive en `js/`, y las animaciones GSAP se organizan por componente en `js/animations/`, con contextos reutilizables, limpieza al cambiar de breakpoint y respeto por `prefers-reduced-motion`. Los proyectos y sus imágenes se editan en `js/projects.js`; las imágenes SVG incluidas son marcadores temporales para reemplazar por capturas reales. El cuestionario usa Tailwind desde `css/cuestionario.css` y su lógica está en `js/cuestionario.js`. Ambas páginas comparten los módulos `js/theme.js` e `js/i18n.js`; el idioma elegido se conserva en `localStorage`. Vite compila las dos páginas y conserva el archivo de verificación de Google en el directorio de salida.
-
-## Ejecución local
-
-Requiere Node.js 22.12 o superior. Instala las dependencias y arranca el servidor de desarrollo:
-
-```bash
-npm ci
-npm run dev
-```
-
-Vite muestra la dirección local en la terminal. Para comprobar la versión de producción:
-
-```bash
-npm run build
-npm run preview
-```
-
-Los archivos listos para publicar se generan en `dist/`.
-
-## Formulario de requerimientos
-
-El envío del cuestionario se realiza mediante Formspree. La lógica y el endpoint configurado se encuentran en `js/cuestionario.js`; para cambiar el destino, actualiza allí la constante `ENDPOINT_FORMSPREE` con el endpoint de tu formulario.
-
-## Publicación en GitHub Pages
-
-El workflow `.github/workflows/deploy.yml` compila y publica automáticamente el sitio en GitHub Pages al actualizar la rama `main`, o al iniciarlo manualmente desde GitHub Actions. En **Settings → Pages → Build and deployment**, selecciona **GitHub Actions** como origen.
-
-La configuración de Vite utiliza `base: '/'`, apropiado para el sitio de usuario `IPanessoC.github.io`. Los recursos referenciados por las páginas se incorporan al build; no publiques la carpeta fuente como artefacto.
+[Perfil de GitHub](https://github.com/IPanessoC) · [Contacto](https://ipanessoc.github.io/#contact)
