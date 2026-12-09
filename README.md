@@ -34,7 +34,7 @@ Diseñé y desarrollé este sitio para mostrar qué construyo y cómo tomo decis
 
 I designed and built this site to show what I make and how I approach implementation decisions. The portfolio presents my web development and cybersecurity work. The questionnaire helps prospective clients try out content and styles for their next website before submitting a request.
 
-[View the portfolio](https://ipanessoc.github.io/) · [Try the questionnaire](https://ipanessoc.github.io/cuestionario.html) · [View my CV in Spanish](https://ipanessoc.github.io/assets/CV/CV_Inti_Panesso.pdf)
+[View the portfolio](https://ipanessoc.github.io/) · [Try the questionnaire](https://ipanessoc.github.io/cuestionario.html) · [View my CV in English](https://ipanessoc.github.io/assets/CV/CV_Inti_Panesso_EN.pdf)
 
 ### The product
 
