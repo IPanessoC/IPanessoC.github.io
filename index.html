@@ -29,10 +29,10 @@
                     <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
                 </button>
                 <ul class="nav-links" id="site-navigation">
+                    <li><a href="#projects">Proyectos</a></li>
                     <li><a href="#services">Servicios</a></li>
                     <li><a href="#about">Sobre Mí</a></li>
                     <li><a href="#certificates">Certificados</a></li>
-                    <li><a href="#projects">Proyectos</a></li>
                     <li><a href="#contact">Contacto</a></li>
                 </ul>
                 <!-- Botón Hamburguesa -->
@@ -64,10 +64,46 @@
                     Ayudo a personas a entender su seguridad digital mientras construyo experiencias web modernas y optimizadas.
                 </p>
                 <div class="cta-group">
-                    <a href="#services" class="btn btn-primary">Ver Servicios</a>
+                    <a href="#projects" class="btn btn-primary">Ver proyectos</a>
                     <a href="#contact" class="btn btn-secondary">Contactar</a>
                 </div>
             </div>
+        </section>
+
+        <section id="projects" class="section projects-section">
+            <div class="container">
+                <h2 class="section-title">Proyectos</h2>
+                <p class="projects-intro">Conoce lo que desarrollé y prueba cada proyecto.</p>
+            </div>
+            <div class="carousel-wrapper">
+                <button class="carousel-btn prev-btn" type="button" aria-label="Proyecto anterior">
+                    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <div class="carousel-viewport" tabindex="0" role="region" aria-label="Carrusel de proyectos">
+                    <div class="carousel-track" id="projects-track"></div>
+                </div>
+                <div class="swipe-tutorial-overlay" aria-hidden="true">
+                    <div class="tutorial-content">
+                        <div class="tutorial-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                                <path d="M9 16h6"></path>
+                                <path d="M2 12h2m16 0h2"></path>
+                            </svg>
+                        </div>
+                        <p>Desliza para explorar</p>
+                    </div>
+                </div>
+                <button class="carousel-btn next-btn" type="button" aria-label="Proyecto siguiente">
+                    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+            <div class="carousel-dots" role="group" aria-label="Indicadores de diapositiva"></div>
         </section>
 
         <!-- CARRUSEL DE SERVICIOS OPTIMIZADO -->
@@ -190,7 +226,7 @@
                             <img src="assets/fotoProfesional2.jpg" alt="Retrato profesional de Inti Panesso" class="profile-image">
                         </div>
                         <!-- Botón de descarga de CV con diseño -->
-                        <a href="assets/CV/CV_Inti_Panesso.pdf" download="CV_Inti_Panesso.pdf" class="btn-cv-float" aria-label="Descarga mi CV">
+                        <a href="/assets/CV/CV_Inti_Panesso.pdf" download="CV_Inti_Panesso.pdf" class="btn-cv-float" aria-label="Descarga mi CV">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                                 <polyline points="7 10 12 15 17 10"></polyline>
@@ -223,7 +259,7 @@
                             <div class="carousel-slide">
                                 <article class="service-card-content cert-card">
                                     <a href="https://coursera.org/share/a89c77ea6b2059156a24b8277c5ef725" target="_blank" rel="noopener noreferrer" class="cert-image-wrapper">
-                                        <img src="assets/certificadosEditados/Ciberseguridad de Google.png" alt="Certificado Ciberseguridad de Google" class="cert-img">
+                                        <img src="assets/certificadosEditados/Ciberseguridad de Google.jpg" alt="Certificado Ciberseguridad de Google" loading="lazy" decoding="async" width="1080" height="835" class="cert-img">
                                         
                                         <!-- Capa superpuesta (Overlay) -->
                                         <div class="cert-overlay">
@@ -241,7 +277,7 @@
                             <div class="carousel-slide">
                                 <article class="service-card-content cert-card">
                                     <a href="https://coursera.org/share/e797d21c385540ccc65fad537aad1af3" target="_blank" rel="noopener noreferrer" class="cert-image-wrapper">
-                                        <img src="assets/certificadosEditados/Google AI Essentials.png" alt="Certificado Google AI Essentials" class="cert-img">
+                                        <img src="assets/certificadosEditados/Google AI Essentials.jpg" alt="Certificado Google AI Essentials" loading="lazy" decoding="async" width="1080" height="835" class="cert-img">
                                         
                                         <!-- Capa superpuesta (Overlay) -->
                                         <div class="cert-overlay">
@@ -259,7 +295,7 @@
                             <div class="carousel-slide">
                                 <article class="service-card-content cert-card">
                                     <a href="https://coursera.org/share/20d06b09e0f05317a1068eca9f57a782" target="_blank" rel="noopener noreferrer" class="cert-image-wrapper">
-                                        <img src="assets/certificadosEditados/Google Prompting Essentials.png" alt="Certificado Google Prompting Essential" class="cert-img">
+                                        <img src="assets/certificadosEditados/Google Prompting Essentials.jpg" alt="Certificado Google Prompting Essential" loading="lazy" decoding="async" width="1080" height="835" class="cert-img">
                                         
                                         <!-- Capa superpuesta (Overlay) -->
                                         <div class="cert-overlay">
@@ -277,7 +313,7 @@
                             <div class="carousel-slide">
                                 <article class="service-card-content cert-card">
                                     <a href="https://platzi.com/p/Inti_Panesso/ruta/30052-ruta/diploma/detalle/" target="_blank" rel="noopener noreferrer" class="cert-image-wrapper">
-                                        <img src="assets/certificadosEditados/fundamentos-programacion-software.png" alt="Certificado ruta fundamentos programacion de software" class="cert-img">
+                                        <img src="assets/certificadosEditados/fundamentos-programacion-software.jpg" alt="Certificado ruta fundamentos programacion de software" loading="lazy" decoding="async" width="1080" height="835" class="cert-img">
                                         
                                         <!-- Capa superpuesta (Overlay) -->
                                         <div class="cert-overlay">
@@ -295,7 +331,7 @@
                             <div class="carousel-slide">
                                 <article class="service-card-content cert-card">
                                     <a href="https://platzi.com/p/Inti_Panesso/curso/12323-course/diploma/detalle/" target="_blank" rel="noopener noreferrer" class="cert-image-wrapper">
-                                        <img src="assets/certificadosEditados/Prompt Engineering.png" alt="Certificado Prompt Engineering" class="cert-img">
+                                        <img src="assets/certificadosEditados/Prompt Engineering.jpg" alt="Certificado Prompt Engineering" loading="lazy" decoding="async" width="1080" height="835" class="cert-img">
                                         
                                         <!-- Capa superpuesta (Overlay) -->
                                         <div class="cert-overlay">
@@ -336,14 +372,6 @@
             </div>
         </section>
 
-        <section id="projects" class="section projects-section">
-            <div class="container">
-                <h2 class="section-title">Proyectos</h2>
-                <p class="projects-intro">Explora mis proyectos de desarrollo web y abre cada uno para ver más detalles.</p>
-                <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
-            </div>
-        </section>
-
         <section id="contact" class="section">
             <div class="container text-center">
                 <h2 class="section-title">Contacto</h2>
@@ -351,11 +379,11 @@
                 <p>Contáctame para consultas sobre seguridad o proyectos de desarrollo web.
                 <br>
                 Estoy a un mensaje de distancia para ayudarte.</p>
+                <div class="contact-actions">
+                    <a href="mailto:intipanessochavez@gmail.com" class="btn btn-primary">Escríbeme por correo</a>
+                    <a href="cuestionario.html" class="btn btn-secondary">Solicitar desarrollo web</a>
+                </div>
                 <div class="social-bubbles mt-2">
-                    <!-- Gmail -->
-                    <a href="mailto:intipanessochavez@gmail.com" class="social-bubble gmail" aria-label="Contáctame por correo" data-tooltip="intipanessochavez@gmail.com">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                    </a>
                     
                     <!-- LinkedIn (NUEVO) -->
                     <a href="https://www.linkedin.com/in/inti-panesso-chávez-2b2260362" target="_blank" rel="noopener noreferrer" class="social-bubble linkedin" aria-label="Conecta conmigo en LinkedIn" data-tooltip="Inti Panesso Chávez">
@@ -367,17 +395,13 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
                     </a>
                     
-                    <!-- Instagram -->
-                    <a href="https://instagram.com/tu-usuario" target="_blank" rel="noopener noreferrer" class="social-bubble instagram" aria-label="Sígueme en Instagram" data-tooltip="@IG">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-                    </a>
-                    
-                    <!-- WhatsApp (CORREGIDO) -->
-                    <a href="https://wa.me/573332356966" target="_blank" rel="noopener noreferrer" class="social-bubble whatsapp" aria-label="Escríbeme por WhatsApp" data-tooltip="+57 333 2356966">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/IPanessoC" target="_blank" rel="noopener noreferrer" class="social-bubble whatsapp">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M17.498 14.382c-.301-.15-1.767-.867-2.04-.966-.273-.101-.473-.15-.673.15-.197.295-.771.964-.944 1.162-.175.195-.349.21-.646.06-.297-.15-1.265-.476-2.411-1.502-.888-.79-1.486-1.77-1.66-2.07-.174-.3-.019-.465.13-.615.136-.135.301-.345.451-.523.146-.181.194-.301.297-.502.098-.203.048-.379-.029-.523-.071-.15-.67-1.616-.92-2.207-.241-.579-.487-.501-.671-.51l-.573-.01c-.198 0-.52.074-.792.369-.272.295-1.04 1.01-1.04 2.459s1.065 2.856 1.217 3.048c.146.2 2.074 3.167 5.021 4.437 2.946 1.27 2.946.846 3.47.785.518-.057 1.666-.68 1.9-1.34.23-.655.23-1.217.16-1.34-.069-.115-.271-.184-.572-.335z"></path>
                             <path d="M12.001 22.004c-1.644 0-3.25-.443-4.664-1.275L2 22l1.298-5.183A9.957 9.957 0 0 1 2 12c0-5.514 4.486-10 10-10s10 4.486 10 10-4.485 10-9.999 10z"></path>
                         </svg>
+                        <span>WhatsApp @IPanessoC</span>
                     </a>
                 </div>
             </div>
