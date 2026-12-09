@@ -1,5 +1,7 @@
 # Portafolio profesional de Inti Panesso Chávez
 
+![IPanessoC](./assets/title.svg)
+
 [Español](#español) · [English](#english)
 
 ## Español

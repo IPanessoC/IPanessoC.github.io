@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="120" viewBox="0 0 900 120" role="img" aria-labelledby="banner-title">
+  <title id="banner-title">IPanessoC</title>
+  <defs>
+    <linearGradient id="background" x2="100%" y2="100%" gradientUnits="objectBoundingBox">
+      <stop stop-color="#12101C" />
+      <stop offset="1" stop-color="#251638" />
+    </linearGradient>
+    <linearGradient id="accent">
+      <stop stop-color="#A855F7" />
+      <stop offset="1" stop-color="#EC4899" />
+    </linearGradient>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="899" height="119" rx="18" fill="url(#background)" stroke="#62497B" />
+
+  <g fill="none" stroke="#D8B4FE" stroke-opacity="0.4" stroke-linejoin="round">
+    <path d="M32 89 77 42 127 67 174 31M77 42 127 25 174 31 203 82 127 67 77 99 32 89M127 25v42l47 32 29-17" />
+    <path d="M687 90 725 43 781 26 834 48 871 23M687 90 755 95 802 75 851 99 868 70 834 48 802 75 725 43 755 95M781 26l21 49 66-5" />
+  </g>
+
+  <g fill="#D8B4FE">
+    <circle cx="32" cy="89" r="2" /><circle cx="77" cy="42" r="3" />
+    <circle cx="77" cy="99" r="1.8" /><circle cx="127" cy="25" r="2.2" />
+    <circle cx="127" cy="67" r="3.2" /><circle cx="174" cy="31" r="2" />
+    <circle cx="174" cy="99" r="1.8" /><circle cx="203" cy="82" r="2.4" />
+    <circle cx="687" cy="90" r="2.3" /><circle cx="725" cy="43" r="2.7" />
+    <circle cx="755" cy="95" r="1.8" /><circle cx="781" cy="26" r="2.4" />
+    <circle cx="802" cy="75" r="3.2" /><circle cx="834" cy="48" r="2.5" />
+    <circle cx="851" cy="99" r="1.8" /><circle cx="868" cy="70" r="2" />
+    <circle cx="871" cy="23" r="1.8" />
+  </g>
+
+  <text x="450" y="70" text-anchor="middle" font-family="system-ui, sans-serif" font-size="48" font-weight="700" fill="#F7F3FF">IPanessoC</text>
+  <rect x="400" y="87" width="100" height="3" rx="1.5" fill="url(#accent)" />
+</svg>
