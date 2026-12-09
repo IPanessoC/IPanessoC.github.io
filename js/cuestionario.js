@@ -269,8 +269,13 @@ addItem.addEventListener('click', () => {
 const viewButtons = [...document.querySelectorAll('button[data-view]')];
 viewButtons.forEach((button) => {
     button.addEventListener('click', () => {
-        workspace.dataset.view = button.dataset.view;
+        const nextView = button.dataset.view;
+        if (workspace.dataset.view === nextView) return;
+
+        const shouldReturnToTop = button.getClientRects().length > 0 && workspace.getBoundingClientRect().top < 0;
+        workspace.dataset.view = nextView;
         viewButtons.forEach((view) => view.setAttribute('aria-pressed', String(view === button)));
+        if (shouldReturnToTop) workspace.scrollIntoView({ block: 'start' });
     });
 });
 const editorButtons = [...document.querySelectorAll('button[data-panel]')];
