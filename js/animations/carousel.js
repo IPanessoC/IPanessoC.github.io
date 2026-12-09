@@ -53,6 +53,9 @@ export function initCarousel(module, { autoPlay = true } = {}) {
 
             const currentCard = slides[currentIndex];
             const nextCard = slides[targetIndex];
+            if (currentCard.contains(document.activeElement)) viewport?.focus({ preventScroll: true });
+            currentCard.inert = true;
+            nextCard.inert = false;
             updateDots(targetIndex);
 
             context.add(() => {
@@ -65,6 +68,7 @@ export function initCarousel(module, { autoPlay = true } = {}) {
                         rotationY: 0,
                         z: 0,
                     });
+                    gsap.set(track, { height: nextCard.offsetHeight });
                     currentIndex = targetIndex;
                     isAnimating = false;
                     return;
@@ -124,6 +128,7 @@ export function initCarousel(module, { autoPlay = true } = {}) {
             });
 
             slides.forEach((slide, index) => {
+                slide.inert = index !== 0;
                 gsap.set(slide, { clearProps: 'transform,rotationY,z' });
                 gsap.set(slide, {
                     position: 'absolute',
@@ -289,6 +294,7 @@ export function initCarousel(module, { autoPlay = true } = {}) {
             clearTimeout(resizeTimeout);
             clearTimeout(wheelTimeout);
             track.classList.remove('is-ready');
+            slides.forEach((slide) => { slide.inert = false; });
         };
     });
 }

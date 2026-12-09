@@ -3,7 +3,7 @@
    ========================================= */
 body.light-theme {
     /* Nueva Paleta Orgánica/Tech */
-    --bg-main: #FAFCF3; /* Amarillo Claro (Cream) */
+    --bg-main: var(--canvas-background);
     --bg-alt: #EFF4D9;  /* Amarillo verdoso muy sutil */
     --text-main: #142E16; /* Verde Oscuro para contraste */
     --text-muted: #4B6349; /* Verde Musgo */

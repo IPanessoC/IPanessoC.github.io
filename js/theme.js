@@ -17,10 +17,7 @@ function applyThemeUI(isLight) {
         themeBtn.setAttribute('aria-pressed', String(isLight));
         themeBtn.setAttribute('aria-label', t(isLight ? 'Cambiar al tema oscuro' : 'Cambiar al tema claro'));
     }
-}
-
-function updateCanvas() {
-    if (typeof window.initCanvas === 'function') window.initCanvas();
+    window.dispatchEvent(new Event('themechange'));
 }
 
 applyThemeUI(isLightMode);
@@ -29,7 +26,6 @@ systemPrefersLight.addEventListener('change', (event) => {
     if (!localStorage.getItem('theme')) {
         isLightMode = event.matches;
         applyThemeUI(isLightMode);
-        updateCanvas();
     }
 });
 
@@ -37,5 +33,4 @@ themeBtn?.addEventListener('click', () => {
     isLightMode = !isLightMode;
     localStorage.setItem('theme', isLightMode ? 'light' : 'dark');
     applyThemeUI(isLightMode);
-    updateCanvas();
 });

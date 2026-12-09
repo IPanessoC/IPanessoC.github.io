@@ -1,3 +1,11 @@
+.contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .75rem;
+    margin: 1.5rem 0;
+}
+
 /* =========================================
    BURBUJAS SOCIALES DE CONTACTO
    ========================================= */
@@ -39,11 +47,6 @@
 }
 
 /* Colores específicos que reemplazan el borde y generan brillo */
-.social-bubble.gmail:hover {
-    border-color: #EA4335;
-    color: #EA4335;
-    box-shadow: 0 10px 25px rgba(234, 67, 53, 0.4), inset 0 0 10px rgba(234, 67, 53, 0.2);
-}
 
 .social-bubble.linkedin:hover {
     border-color: #0A66C2;
@@ -57,11 +60,6 @@
     box-shadow: 0 10px 25px rgba(255, 255, 255, 0.4), inset 0 0 10px rgba(255, 255, 255, 0.2);
 }
 
-.social-bubble.instagram:hover {
-    border-color: #E1306C;
-    color: #E1306C;
-    box-shadow: 0 10px 25px rgba(225, 48, 108, 0.4), inset 0 0 10px rgba(225, 48, 108, 0.2);
-}
 
 .social-bubble.whatsapp:hover {
     border-color: #25D366;
@@ -144,13 +142,6 @@
    ========================================= */
 /* El borde y el resplandor del tooltip coinciden con la marca */
 
-.social-bubble.gmail:hover::before { 
-    border-color: #EA4335; 
-    box-shadow: 0 0 15px rgba(234, 67, 53, 0.2); 
-}
-.social-bubble.gmail:hover::after { 
-    border-top-color: #EA4335; 
-}
 
 .social-bubble.linkedin:hover::before { 
     border-color: #0A66C2; 
@@ -168,13 +159,6 @@
     border-top-color: #ffffff; 
 }
 
-.social-bubble.instagram:hover::before { 
-    border-color: #E1306C; 
-    box-shadow: 0 0 15px rgba(225, 48, 108, 0.2); 
-}
-.social-bubble.instagram:hover::after { 
-    border-top-color: #E1306C; 
-}
 
 .social-bubble.whatsapp:hover::before { 
     border-color: #25D366; 

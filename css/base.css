@@ -1,6 +1,6 @@
 /* Variables de CSS - Tema Oscuro Profundo (Cyberpunk Morado/Rosado) */
 :root {
-    --bg-main: #030305;
+    --bg-main: var(--canvas-background);
     --bg-alt: #09090E;
     --text-main: #F3F4F6;
     --text-muted: #9CA3AF;
@@ -51,18 +51,6 @@ body {
 
 .skip-link:focus {
     transform: translateY(0);
-}
-
-/* Canvas de Fondo Global Fijo */
-#cyber-canvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: -1; 
-    pointer-events: none; 
-    background: var(--bg-main);
 }
 
 /* Tipografía y Textos */

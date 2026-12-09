@@ -1,260 +1,549 @@
 import '../css/cuestionario.css';
 import { t } from './i18n.js';
-import './theme.js';
+import { initBackground } from './background.js';
 
-document.addEventListener("DOMContentLoaded", () => {
-    // ==========================================
-    // LÓGICA CUESTIONARIO WEB (Estilos visuales y Formulario)
-    // ==========================================
-    const container = document.getElementById('styleCards');
-    if (container) {
-        const styles = [
-            { name: "Minimalista Elegante", description: "Limpio, con mucho espacio y tipografía refinada.", fontClass: "font-inter", shapeClasses: "rounded-sm", colors: { primary: ["#ffffff", "#f8fafc", "#f1f5f9"], secondary: ["#0f172a", "#334155", "#64748b"] } },
-            { name: "Brutalista Moderno", description: "Contraste fuerte, bordes duros y sombras sólidas.", fontClass: "font-space", shapeClasses: "rounded-none border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]", colors: { primary: ["#ffffff", "#e5e5e5", "#d4d4d4"], secondary: ["#000000", "#ef4444", "#3b82f6"] } },
-            { name: "Elegante Clásico", description: "Tradicional, tipografía serif y tonos sobrios.", fontClass: "font-playfair", shapeClasses: "rounded-md shadow-md", colors: { primary: ["#faf9f6", "#f3f0e9", "#e8e2d5"], secondary: ["#1a1a1a", "#4a4a4a", "#8b7355"] } },
-            { name: "Tecnológico / IT", description: "Colores fríos y oscuros, look de código y precisión.", fontClass: "font-roboto", shapeClasses: "rounded-none rounded-tl-2xl rounded-br-2xl shadow-lg", colors: { primary: ["#0f172a", "#1e293b", "#334155"], secondary: ["#38bdf8", "#818cf8", "#e0e7ff"] } },
-            { name: "Amigable / Startup", description: "Redondeado, accesible y con colores cálidos.", fontClass: "font-poppins", shapeClasses: "rounded-2xl shadow-sm", colors: { primary: ["#ffffff", "#fef2f2", "#fee2e2"], secondary: ["#ef4444", "#b91c1c", "#7f1d1d"] } },
-            { name: "Editorial / Revista", description: "Sofisticado, centrado en texto e imágenes amplias.", fontClass: "font-lora", shapeClasses: "rounded-sm", colors: { primary: ["#fdfbf7", "#f4f0e6", "#e9e3d5"], secondary: ["#2c1810", "#4a2c2a", "#8c5a4f"] } },
-            { name: "Monocromático Oscuro", description: "Variaciones de negros y grises profundos.", fontClass: "font-inter", shapeClasses: "rounded-lg border border-gray-700", colors: { primary: ["#09090b", "#18181b", "#27272a"], secondary: ["#fafafa", "#e4e4e7", "#a1a1aa"] } },
-            { name: "Juguetón Pop", description: "Vibrante, formas muy redondeadas y divertido.", fontClass: "font-poppins", shapeClasses: "rounded-[2rem] shadow-xl", colors: { primary: ["#fdf4ff", "#fae8ff", "#f5d0fe"], secondary: ["#c026d3", "#db2777", "#9333ea"] } },
-            { name: "Corporativo Moderno", description: "Azules de confianza, limpio y muy profesional.", fontClass: "font-space", shapeClasses: "rounded-md shadow-sm border border-gray-200", colors: { primary: ["#ffffff", "#f3f4f6", "#e5e7eb"], secondary: ["#1d4ed8", "#1e40af", "#1f2937"] } },
-            { name: "Vintage Nostálgico", description: "Tonos sepia y cálidos, look retro encantador.", fontClass: "font-lora", shapeClasses: "rounded-xl border-2 border-dashed", colors: { primary: ["#fef3c7", "#fde68a", "#fcd34d"], secondary: ["#78350f", "#92400e", "#b45309"] } },
-            { name: "Cyberpunk", description: "Alto contraste, neón sobre negro absoluto.", fontClass: "font-roboto", shapeClasses: "rounded-none border-l-4 border-r-4 shadow-[0_0_15px_rgba(0,255,255,0.5)]", colors: { primary: ["#000000", "#111111", "#222222"], secondary: ["#00ff00", "#ff00ff", "#00ffff"] } },
-            { name: "Lujo Moderno", description: "Negros y dorados, exuda exclusividad.", fontClass: "font-playfair", shapeClasses: "rounded-none border border-yellow-600", colors: { primary: ["#111827", "#1f2937", "#374151"], secondary: ["#fbbf24", "#f59e0b", "#d97706"] } },
-            { name: "Natural Orgánico", description: "Verdes suaves, evoca naturaleza y bienestar.", fontClass: "font-inter", shapeClasses: "rounded-[30%_70%_70%_30%/30%_30%_70%_70%]", colors: { primary: ["#f0fdf4", "#dcfce7", "#bbf7d0"], secondary: ["#14532d", "#166534", "#15803d"] } },
-            { name: "Neumorfismo Suave", description: "Efectos de plastilina y sombras suaves integradas.", fontClass: "font-poppins", shapeClasses: "rounded-3xl shadow-lg border border-white border-opacity-40", colors: { primary: ["#f1f5f9", "#e2e8f0", "#cbd5e1"], secondary: ["#475569", "#334155", "#0f172a"] } },
-            { name: "Geométrico Estricto", description: "Líneas rectas, preciso, balance de grises.", fontClass: "font-space", shapeClasses: "rounded-none", colors: { primary: ["#ffffff", "#f4f4f5", "#e4e4e7"], secondary: ["#27272a", "#3f3f46", "#52525b"] } },
-            { name: "Art Deco", description: "Azul oscuro, oro y acentos amarillos.", fontClass: "font-playfair", shapeClasses: "rounded-t-full rounded-b-md border-2", colors: { primary: ["#0f172a", "#1e293b", "#334155"], secondary: ["#d4af37", "#aa8c2c", "#fef08a"] } },
-            { name: "Bauhaus", description: "Colores primarios fuertes, diseño utilitario.", fontClass: "font-inter", shapeClasses: "rounded-full", colors: { primary: ["#f8fafc", "#f1f5f9", "#e2e8f0"], secondary: ["#dc2626", "#2563eb", "#eab308"] } },
-            { name: "Tropical Vibrante", description: "Celestes y naranjas, energía y movimiento.", fontClass: "font-poppins", shapeClasses: "rounded-tl-[2rem] rounded-br-[2rem] shadow-md", colors: { primary: ["#ecfeff", "#cffafe", "#a5f3fc"], secondary: ["#0891b2", "#0d9488", "#ea580c"] } },
-            { name: "Gótico / Dark", description: "Oscuro, toques rojizos y estética lúgubre.", fontClass: "font-lora", shapeClasses: "rounded-t-[3rem] border-b-4", colors: { primary: ["#000000", "#0a0a0a", "#171717"], secondary: ["#a3a3a3", "#d4d4d8", "#7f1d1d"] } },
-            { name: "Espacial Sci-Fi", description: "Azul profundo espacial y morados eléctricos.", fontClass: "font-roboto", shapeClasses: "rounded-3xl border border-purple-500", colors: { primary: ["#020617", "#0f172a", "#1e293b"], secondary: ["#c084fc", "#a855f7", "#38bdf8"] } }
-        ];
+initBackground();
 
-        styles.forEach((style, index) => {
-            const card = document.createElement('div');
-            card.className = "bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl p-5 hover:shadow-xl hover:border-brand-200 dark:hover:border-brand-500 transition-all duration-300 flex flex-col h-full";
-            
-            card.innerHTML = `
-                <h3 class="font-bold text-lg text-gray-900 dark:text-white mb-1">${t(style.name)}</h3>
-                <p class="text-xs text-gray-500 dark:text-slate-400 mb-4 h-8 overflow-hidden">${t(style.description)}</p>
-                
-                <div class="mb-4 bg-gray-50 dark:bg-slate-900/60 p-2 rounded-lg border border-gray-100 dark:border-slate-700/60">
-                    <div class="flex justify-between items-center mb-2">
-                        <span class="text-[10px] font-bold text-gray-400 dark:text-slate-400 uppercase tracking-wider">${t('Principales')}</span>
-                        <div class="flex gap-1">
-                            ${style.colors.primary.map(c => `<div class="w-6 h-6 rounded border border-gray-200 dark:border-slate-600 shadow-sm" style="background-color: ${c};" title="${c}"></div>`).join('')}
-                        </div>
-                    </div>
-                    <div class="flex justify-between items-center">
-                        <span class="text-[10px] font-bold text-gray-400 dark:text-slate-400 uppercase tracking-wider">${t('Secundarios')}</span>
-                        <div class="flex gap-1">
-                            ${style.colors.secondary.map(c => `<div class="w-6 h-6 rounded border border-gray-200 dark:border-slate-600 shadow-sm" style="background-color: ${c};" title="${c}"></div>`).join('')}
-                        </div>
-                    </div>
-                </div>
+const ENDPOINT_FORMSPREE = 'https://formspree.io/f/xvkgzkao';
+const MAX_ITEMS = 6;
 
-                <div class="mb-5 p-3 flex flex-col items-center justify-center relative overflow-hidden transition-all duration-300 shadow-inner" style="min-height: 100px; background-color: ${style.colors.primary[0]}; border: 1px solid ${style.colors.primary[2]}; border-radius: 8px;">
-                    <div class="${style.fontClass} w-full text-center transition-all" style="color: ${style.colors.secondary[0]};">
-                        <span class="text-sm font-bold mb-1">${t('Tipografía')}</span>
-                        <div class="flex justify-center gap-2 mt-2">
-                            <div class="${style.shapeClasses} w-14 h-5 flex items-center justify-center text-[9px] font-bold transition-all" style="background-color: ${style.colors.secondary[0]}; color: ${style.colors.primary[0]}; border: 1px solid ${style.colors.secondary[0]};">${t('Botón')}</div>
-                            <div class="${style.shapeClasses} w-14 h-5 flex items-center justify-center text-[9px] font-bold transition-all opacity-80" style="background-color: ${style.colors.primary[1]}; color: ${style.colors.secondary[0]}; border: 1px solid ${style.colors.secondary[1]};">${t('Forma')}</div>
-                        </div>
-                    </div>
-                </div>
+const styles = [
+    { name: "Minimalista Elegante", fontClass: "font-inter", shape: [".3rem", "1px", "none"], colors: { primary: ["#ffffff", "#f8fafc", "#f1f5f9"], secondary: ["#0f172a", "#334155", "#64748b"] } },
+    { name: "Brutalista Moderno", fontClass: "font-space", shape: ["0", "3px", "5px 5px 0"], colors: { primary: ["#ffffff", "#e5e5e5", "#d4d4d4"], secondary: ["#000000", "#ef4444", "#3b82f6"] } },
+    { name: "Elegante Clásico", fontClass: "font-playfair", shape: [".45rem", "1px", "0 4px 13px"], colors: { primary: ["#faf9f6", "#f3f0e9", "#e8e2d5"], secondary: ["#1a1a1a", "#4a4a4a", "#8b7355"] } },
+    { name: "Tecnológico / IT", fontClass: "font-roboto", shape: ["0 1rem", "1px", "0 5px 15px"], colors: { primary: ["#0f172a", "#1e293b", "#334155"], secondary: ["#38bdf8", "#818cf8", "#e0e7ff"] } },
+    { name: "Amigable / Startup", fontClass: "font-poppins", shape: ["1rem", "1px", "0 3px 8px"], colors: { primary: ["#ffffff", "#fef2f2", "#fee2e2"], secondary: ["#ef4444", "#b91c1c", "#7f1d1d"] } },
+    { name: "Editorial / Revista", fontClass: "font-lora", shape: [".2rem", "1px", "none"], colors: { primary: ["#fdfbf7", "#f4f0e6", "#e9e3d5"], secondary: ["#2c1810", "#4a2c2a", "#8c5a4f"] } },
+    { name: "Monocromático Oscuro", fontClass: "font-inter", shape: [".6rem", "1px", "none"], colors: { primary: ["#09090b", "#18181b", "#27272a"], secondary: ["#fafafa", "#e4e4e7", "#a1a1aa"] } },
+    { name: "Juguetón Pop", fontClass: "font-poppins", shape: ["1.5rem", "1px", "0 6px 15px"], colors: { primary: ["#fdf4ff", "#fae8ff", "#f5d0fe"], secondary: ["#c026d3", "#db2777", "#9333ea"] } },
+    { name: "Corporativo Moderno", fontClass: "font-space", shape: [".45rem", "1px", "0 3px 10px"], colors: { primary: ["#ffffff", "#f3f4f6", "#e5e7eb"], secondary: ["#1d4ed8", "#1e40af", "#1f2937"] } },
+    { name: "Vintage Nostálgico", fontClass: "font-lora", shape: [".7rem", "2px", "none"], colors: { primary: ["#fef3c7", "#fde68a", "#fcd34d"], secondary: ["#78350f", "#92400e", "#b45309"] } },
+    { name: "Cyberpunk", fontClass: "font-roboto", shape: ["0", "3px", "0 4px 16px"], colors: { primary: ["#000000", "#111111", "#222222"], secondary: ["#00ff00", "#ff00ff", "#00ffff"] } },
+    { name: "Lujo Moderno", fontClass: "font-playfair", shape: ["0", "1px", "none"], colors: { primary: ["#111827", "#1f2937", "#374151"], secondary: ["#fbbf24", "#f59e0b", "#d97706"] } },
+    { name: "Natural Orgánico", fontClass: "font-inter", shape: ["35% 58% 48% 32%", "1px", "none"], colors: { primary: ["#f0fdf4", "#dcfce7", "#bbf7d0"], secondary: ["#14532d", "#166534", "#15803d"] } },
+    { name: "Neumorfismo Suave", fontClass: "font-poppins", shape: ["1.4rem", "1px", "0 6px 18px"], colors: { primary: ["#f1f5f9", "#e2e8f0", "#cbd5e1"], secondary: ["#475569", "#334155", "#0f172a"] } },
+    { name: "Geométrico Estricto", fontClass: "font-space", shape: ["0", "1px", "none"], colors: { primary: ["#ffffff", "#f4f4f5", "#e4e4e7"], secondary: ["#27272a", "#3f3f46", "#52525b"] } },
+    { name: "Art Deco", fontClass: "font-playfair", shape: ["2rem 2rem .5rem .5rem", "2px", "none"], colors: { primary: ["#0f172a", "#1e293b", "#334155"], secondary: ["#d4af37", "#aa8c2c", "#fef08a"] } },
+    { name: "Bauhaus", fontClass: "font-inter", shape: ["999px", "1px", "none"], colors: { primary: ["#f8fafc", "#f1f5f9", "#e2e8f0"], secondary: ["#dc2626", "#2563eb", "#eab308"] } },
+    { name: "Tropical Vibrante", fontClass: "font-poppins", shape: ["1.25rem .4rem", "1px", "none"], colors: { primary: ["#ecfeff", "#cffafe", "#a5f3fc"], secondary: ["#0891b2", "#0d9488", "#ea580c"] } },
+    { name: "Gótico / Dark", fontClass: "font-lora", shape: ["2rem 2rem 0 0", "2px", "none"], colors: { primary: ["#000000", "#0a0a0a", "#171717"], secondary: ["#a3a3a3", "#d4d4d8", "#7f1d1d"] } },
+    { name: "Espacial Sci-Fi", fontClass: "font-roboto", shape: ["1.22rem", "1px", "0 5px 20px"], colors: { primary: ["#020617", "#0f172a", "#1e293b"], secondary: ["#c084fc", "#a855f7", "#38bdf8"] } }
+];
 
-                <div class="space-y-2 pt-3 border-t border-gray-100 dark:border-slate-700/60 mt-auto">
-                    <label class="flex items-center space-x-2 cursor-pointer group">
-                        <input type="radio" name="selected_typography" value="${style.name}" class="form-radio text-brand-600 focus:ring-brand-500 h-4 w-4" ${index === 0 ? 'checked' : ''}>
-                        <span class="text-xs font-medium text-gray-600 dark:text-slate-300 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">${t('Usar tipografía')}</span>
-                    </label>
-                    <label class="flex items-center space-x-2 cursor-pointer group">
-                        <input type="radio" name="selected_colors" value="${style.name}" data-palette="Principales: ${style.colors.primary.join(' ')}; secundarios: ${style.colors.secondary.join(' ')}" class="form-radio text-brand-600 focus:ring-brand-500 h-4 w-4" ${index === 0 ? 'checked' : ''}>
-                        <span class="text-xs font-medium text-gray-600 dark:text-slate-300 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">${t('Usar colores')}</span>
-                    </label>
-                    <label class="flex items-center space-x-2 cursor-pointer group">
-                        <input type="radio" name="selected_shapes" value="${style.name}" class="form-radio text-brand-600 focus:ring-brand-500 h-4 w-4" ${index === 0 ? 'checked' : ''}>
-                        <span class="text-xs font-medium text-gray-600 dark:text-slate-300 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">${t('Usar formas')}</span>
-                    </label>
-                </div>
-            `;
-            container.appendChild(card);
+const templates = {
+    services: {
+        name: 'Página de servicios',
+        brand: 'Estudio Norte',
+        kicker: 'Servicios a tu medida',
+        headline: 'Dale forma a tu próximo proyecto',
+        description: 'Acompañamos a personas y equipos con soluciones pensadas para sus necesidades.',
+        action: 'Solicitar una consulta',
+        section: 'Servicios',
+        toggle: 'Mostrar servicios',
+        field: 'Nombre del servicio',
+        add: 'Agregar servicio',
+        examples: ['Asesoría inicial', 'Acompañamiento personalizado'],
+    },
+    portfolio: {
+        name: 'Portafolio',
+        brand: 'Estudio Luna',
+        kicker: 'Trabajo seleccionado',
+        headline: 'Fotografía para recordar',
+        description: 'Retratos y reportajes con una mirada cercana, desde los pequeños detalles hasta las historias completas.',
+        action: 'Consultar disponibilidad',
+        section: 'Proyectos',
+        toggle: 'Mostrar proyectos',
+        field: 'Nombre del proyecto',
+        add: 'Agregar proyecto',
+        examples: ['Retratos', 'Historias de bodas'],
+    },
+    product: {
+        name: 'Landing de producto',
+        brand: 'Bruma',
+        kicker: 'Hecho para el día a día',
+        headline: 'Un café que va contigo',
+        description: 'Conoce una botella térmica pensada para llevar tu bebida favorita a donde vayas.',
+        action: 'Conocer el producto',
+        section: 'Beneficios',
+        toggle: 'Mostrar beneficios',
+        field: 'Beneficio del producto',
+        add: 'Agregar beneficio',
+        examples: ['Conserva la temperatura', 'Fácil de llevar'],
+    },
+};
+
+const featuredStyles = ['Minimalista Elegante', 'Editorial / Revista', 'Tecnológico / IT', 'Natural Orgánico'];
+const styleByName = new Map(styles.map((style) => [style.name, style]));
+const blankItem = () => ({ title: '', description: '' });
+const drafts = Object.fromEntries(Object.keys(templates).map((key) => [
+    key, { includeItems: true, items: [blankItem()] },
+]));
+
+const byId = (id) => document.getElementById(id);
+const workspace = byId('workspace');
+const commonFields = Object.fromEntries(
+    ['brand', 'headline', 'description', 'action'].map((key) => [key, byId(key)]),
+);
+const includeItems = byId('include-items');
+const itemFields = byId('item-fields');
+const addItem = byId('add-item');
+const imageInput = byId('image-url');
+const preview = byId('site-preview');
+const previewImage = byId('site-image');
+const previewItems = byId('site-items');
+const preset = byId('style-preset');
+const colors = byId('style-colors');
+const font = byId('style-font');
+const shape = byId('style-shape');
+const swatches = byId('style-swatches');
+const features = byId('feature-options');
+const dialog = byId('review-dialog');
+const form = byId('webForm');
+const submitButton = byId('submit-request');
+const successMessage = byId('request-success');
+const requestError = byId('request-error');
+
+let templateKey = document.querySelector('input[name="template"]:checked').value;
+let imageUrl = '';
+let imageError = '';
+let isSending = false;
+
+function setPreviewText(element, value, example) {
+    element.translate = !value;
+    const text = value || t(example);
+    if (element.textContent !== text) element.textContent = text;
+}
+
+function getImageUrl(value) {
+    try {
+        const url = new URL(value);
+        if (url.protocol === 'https:' && !url.username && !url.password) return url.href;
+    } catch {
+        return '';
+    }
+    return '';
+}
+
+function showImageError(message) {
+    imageError = message;
+    const feedback = byId('image-error');
+    feedback.textContent = t(message);
+    feedback.hidden = !message;
+    if (message) imageInput.setAttribute('aria-invalid', 'true');
+    else imageInput.removeAttribute('aria-invalid');
+}
+
+function updateImage() {
+    const value = imageInput.value.trim();
+    const url = value ? getImageUrl(value) : '';
+    if (url === imageUrl && !imageError && (!value || url)) return;
+    imageUrl = url;
+    previewImage.hidden = true;
+    showImageError(value && !url ? 'Usa un enlace público que empiece con https://.' : '');
+    if (url) previewImage.src = url;
+    else previewImage.removeAttribute('src');
+}
+
+previewImage.addEventListener('load', () => {
+    if (!imageUrl) return;
+    previewImage.hidden = false;
+    showImageError('');
+});
+previewImage.addEventListener('error', () => {
+    if (!imageUrl) return;
+    previewImage.hidden = true;
+    showImageError('La imagen no se pudo cargar. Comprueba que el enlace sea público.');
+});
+imageInput.addEventListener('change', updateImage);
+
+function renderPreview() {
+    const template = templates[templateKey];
+    const draft = drafts[templateKey];
+    preview.dataset.template = templateKey;
+    byId('preview-template-name').textContent = t(template.name);
+    byId('site-kicker').textContent = t(template.kicker);
+
+    Object.entries(commonFields).forEach(([key, field]) => {
+        setPreviewText(byId('site-' + key), field.value.trim(), template[key]);
+    });
+    setPreviewText(byId('site-footer-brand'), commonFields.brand.value.trim(), template.brand);
+
+    byId('site-nav-section').textContent = t(template.section);
+    byId('site-nav-section').hidden = !draft.includeItems;
+    byId('site-items-section').hidden = !draft.includeItems;
+    byId('site-items-heading').textContent = t(template.section);
+
+    const filledItems = draft.items.filter((item) => item.title.trim() || item.description.trim());
+    const items = filledItems.length ? filledItems : template.examples.map((title) => ({ title, description: '' }));
+    previewItems.replaceChildren(...items.map((item) => {
+        const card = document.createElement('div');
+        card.className = 'site-item';
+        const title = document.createElement('strong');
+        setPreviewText(title, filledItems.length ? item.title.trim() : '', filledItems.length ? template.section : item.title);
+        card.append(title);
+        if (item.description.trim()) {
+            const description = document.createElement('p');
+            setPreviewText(description, item.description.trim(), '');
+            card.append(description);
+        }
+        return card;
+    }));
+}
+
+function makeItemField(item, key, labelText, maxLength) {
+    const label = document.createElement('label');
+    label.className = 'field';
+    const caption = document.createElement('span');
+    caption.textContent = t(labelText);
+    const input = document.createElement(key === 'description' ? 'textarea' : 'input');
+    input.value = item[key];
+    input.maxLength = maxLength;
+    if (input instanceof HTMLTextAreaElement) input.rows = 2;
+    input.addEventListener('input', () => {
+        item[key] = input.value;
+        renderPreview();
+    });
+    label.append(caption, input);
+    return label;
+}
+
+function renderItemFields() {
+    const template = templates[templateKey];
+    const draft = drafts[templateKey];
+    const { items } = draft;
+    byId('items-toggle-label').textContent = t(template.toggle);
+    byId('items-editor').hidden = !draft.includeItems;
+    includeItems.checked = draft.includeItems;
+    addItem.textContent = t(template.add);
+    addItem.hidden = items.length >= MAX_ITEMS;
+
+    itemFields.replaceChildren(...items.map((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'item-row';
+        row.append(
+            makeItemField(item, 'title', template.field, 100),
+            makeItemField(item, 'description', 'Descripción (opcional)', 240),
+        );
+        if (items.length > 1) {
+            const removeButton = document.createElement('button');
+            removeButton.type = 'button';
+            removeButton.className = 'text-button';
+            removeButton.textContent = t('Quitar');
+            removeButton.setAttribute('aria-label', t('Quitar elemento') + ' ' + (index + 1));
+            removeButton.addEventListener('click', () => {
+                items.splice(index, 1);
+                renderItemFields();
+                renderPreview();
+                const target = itemFields.children[Math.min(index, items.length - 1)];
+                target.querySelector('input').focus();
+            });
+            row.append(removeButton);
+        }
+        return row;
+    }));
+}
+
+Object.values(commonFields).forEach((field) => field.addEventListener('input', renderPreview));
+
+document.querySelectorAll('input[name="template"]').forEach((input) => {
+    input.addEventListener('change', () => {
+        templateKey = input.value;
+        renderItemFields();
+        renderPreview();
+    });
+});
+includeItems.addEventListener('change', () => {
+    drafts[templateKey].includeItems = includeItems.checked;
+    byId('items-editor').hidden = !includeItems.checked;
+    renderPreview();
+});
+addItem.addEventListener('click', () => {
+    const { items } = drafts[templateKey];
+    if (items.length >= MAX_ITEMS) return;
+    items.push(blankItem());
+    renderItemFields();
+    renderPreview();
+    itemFields.lastElementChild.querySelector('input').focus();
+});
+
+const viewButtons = [...document.querySelectorAll('button[data-view]')];
+viewButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+        workspace.dataset.view = button.dataset.view;
+        viewButtons.forEach((view) => view.setAttribute('aria-pressed', String(view === button)));
+    });
+});
+const editorButtons = [...document.querySelectorAll('button[data-panel]')];
+editorButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+        editorButtons.forEach((tab) => {
+            tab.setAttribute('aria-pressed', String(tab === button));
+            byId(tab.getAttribute('aria-controls')).hidden = tab !== button;
         });
+    });
+});
 
-        window.updatePreview = function() {
-            const fontName = document.querySelector('input[name="selected_typography"]:checked')?.value;
-            const colorName = document.querySelector('input[name="selected_colors"]:checked')?.value;
-            const shapeName = document.querySelector('input[name="selected_shapes"]:checked')?.value;
+function relativeLuminance(hex) {
+    const channels = hex.slice(1).match(/.{2}/g).map((value) => {
+        const channel = parseInt(value, 16) / 255;
+        return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4;
+    });
+    return channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722;
+}
 
-            if(!fontName || !colorName || !shapeName) return;
+function colorContrast(first, second) {
+    const a = relativeLuminance(first) + .05;
+    const b = relativeLuminance(second) + .05;
+    return Math.max(a, b) / Math.min(a, b);
+}
 
-            const fontStyle = styles.find(s => s.name === fontName);
-            const colorStyle = styles.find(s => s.name === colorName);
-            const shapeStyle = styles.find(s => s.name === shapeName);
+function applyStyle() {
+    const { primary, secondary } = styleByName.get(colors.value).colors;
+    const [radius, border, shadow] = styleByName.get(shape.value).shape;
+    const [background, surface] = primary;
+    const textCandidates = [...secondary, '#181123', '#ffffff'];
+    const isReadable = (color) => [background, surface].every((bg) => colorContrast(bg, color) >= 4.5);
+    const ink = textCandidates.find(isReadable) ?? '#181123';
+    const muted = textCandidates.slice(1).find(isReadable) ?? ink;
+    const variables = {
+        'site-bg': background,
+        'site-surface': surface,
+        'site-text': ink,
+        'site-muted': muted,
+        'site-accent': secondary[1],
+        'site-action': ink,
+        'site-action-text': background,
+        'site-font': 'var(--' + styleByName.get(font.value).fontClass + ')',
+        'site-radius': radius,
+        'site-border': border,
+        'site-shadow': shadow === 'none' ? shadow : shadow + ' color-mix(in srgb, var(--site-text) 20%, transparent)',
+    };
+    Object.entries(variables).forEach(([key, value]) => preview.style.setProperty('--' + key, value));
 
-            const p0 = colorStyle.colors.primary[0];
-            const p1 = colorStyle.colors.primary[1];
-            const p2 = colorStyle.colors.primary[2];
-            const s0 = colorStyle.colors.secondary[0];
-            const s1 = colorStyle.colors.secondary[1];
-            const s2 = colorStyle.colors.secondary[2];
+    preset.value = [font.value, shape.value].every((name) => name === colors.value) ? colors.value : 'custom';
+    swatches.querySelectorAll('button').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.style === preset.value));
+    });
+}
 
-            const previewContainer = document.getElementById('previewContainer');
-            previewContainer.className = `p-8 md:p-14 relative w-full h-full min-h-[400px] flex flex-col justify-center ${fontStyle.fontClass}`;
-            previewContainer.style.backgroundColor = p0;
-            previewContainer.style.color = s0;
+function selectPreset(name) {
+    colors.value = name;
+    font.value = name;
+    shape.value = name;
+    applyStyle();
+}
 
-            document.getElementById('prevHeaderBorder').style.borderColor = s2;
-            document.getElementById('prevNav').style.color = s1;
+[preset, colors, font, shape].forEach((select) => {
+    styles.forEach(({ name }) => select.add(new Option(t(name), name)));
+});
+preset.add(new Option(t('Personalizado'), 'custom'));
+preset.options[preset.options.length - 1].disabled = true;
+preset.addEventListener('change', () => selectPreset(preset.value));
+[colors, font, shape].forEach((select) => select.addEventListener('change', applyStyle));
 
-            const badge = document.getElementById('prevBadge');
-            badge.className = `inline-block px-4 py-1.5 text-xs font-bold tracking-widest uppercase shadow-sm ${shapeStyle.shapeClasses}`;
-            badge.style.backgroundColor = p2;
-            badge.style.color = s0;
-            badge.style.border = `1px solid ${s2}`;
+featuredStyles.forEach((name) => {
+    const { colors: paletteColors } = styleByName.get(name);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'style-swatch';
+    button.dataset.style = name;
+    const colorSamples = document.createElement('span');
+    colorSamples.className = 'swatch-colors';
+    colorSamples.setAttribute('aria-hidden', 'true');
+    [paletteColors.primary[0], ...paletteColors.secondary.slice(0, 2)].forEach((color) => {
+        const sample = document.createElement('i');
+        sample.style.backgroundColor = color;
+        colorSamples.append(sample);
+    });
+    const label = document.createElement('span');
+    label.textContent = t(name);
+    button.append(colorSamples, label);
+    button.addEventListener('click', () => selectPreset(name));
+    swatches.append(button);
+});
+selectPreset(styles[0].name);
 
-            const btnPri = document.getElementById('prevButtonPrimary');
-            btnPri.className = `px-8 py-3.5 font-bold transition-transform hover:-translate-y-1 shadow-lg ${shapeStyle.shapeClasses}`;
-            btnPri.style.backgroundColor = s0;
-            btnPri.style.color = p0;
-            if(shapeStyle.name.includes("Brutalista")) {
-                btnPri.style.border = `2px solid ${s0}`;
-            } else {
-                btnPri.style.border = 'none';
-            }
+function getBrief() {
+    const template = templates[templateKey];
+    const draft = drafts[templateKey];
+    const copy = Object.fromEntries(
+        Object.entries(commonFields).map(([key, field]) => [key, field.value.trim()]),
+    );
+    const items = draft.includeItems
+        ? draft.items.map(({ title, description }) => ({
+            title: title.trim(), description: description.trim(),
+        })).filter((item) => item.title || item.description)
+        : [];
 
-            const btnSec = document.getElementById('prevButtonSecondary');
-            btnSec.className = `px-8 py-3.5 font-bold transition-transform hover:-translate-y-1 border-2 ${shapeStyle.shapeClasses}`;
-            btnSec.style.backgroundColor = 'transparent';
-            btnSec.style.borderColor = s0;
-            btnSec.style.color = s0;
+    return {
+        template,
+        copy,
+        items,
+        includeItems: draft.includeItems,
+        features: [...features.querySelectorAll('input:checked')].map((input) => input.value),
+        style: {
+            preset: preset.value,
+            colors: colors.value,
+            font: font.value,
+            shape: shape.value,
+        },
+        image: getImageUrl(imageInput.value.trim()),
+    };
+}
 
-            const imgPlaceholder = document.getElementById('prevImagePlaceholder');
-            imgPlaceholder.className = `w-full h-64 md:h-80 flex items-center justify-center relative overflow-hidden shadow-2xl ${shapeStyle.shapeClasses}`;
-            imgPlaceholder.style.backgroundColor = p1;
-            imgPlaceholder.style.border = `1px solid ${p2}`;
+function formatItems(items) {
+    return items.map(({ title, description }) => [title, description].filter(Boolean).join(' — ')).join('\n');
+}
 
-            document.getElementById('prevImageText').style.color = s0;
+function renderSummary() {
+    const brief = getBrief();
+    const rows = [
+        ['Tipo de página', t(brief.template.name)],
+        ['Marca', brief.copy.brand],
+        ['Título principal', brief.copy.headline],
+        ['Descripción breve', brief.copy.description],
+        ['Texto del botón', brief.copy.action],
+        ['Estilo de la página', t(brief.style.preset === 'custom' ? 'Personalizado' : brief.style.preset)],
+        ...(brief.style.preset === 'custom' ? [
+            ['Paleta de colores', t(brief.style.colors)],
+            ['Tipografía', t(brief.style.font)],
+            ['Bordes y formas', t(brief.style.shape)],
+        ] : []),
+        [brief.template.section, brief.includeItems ? formatItems(brief.items) || t('Por definir') : ''],
+        ['Imagen opcional', brief.image],
+        ['Funciones del sitio', brief.features.map(t).join(', ')],
+    ];
+    byId('request-summary').replaceChildren(...rows.filter(([, value]) => value).map(([label, value]) => {
+        const row = document.createElement('div');
+        const term = document.createElement('dt');
+        term.textContent = t(label);
+        const detail = document.createElement('dd');
+        setPreviewText(detail, value, '');
+        row.append(term, detail);
+        return row;
+    }));
+}
 
-            const shape1 = document.getElementById('prevShape1');
-            shape1.className = `absolute w-40 h-40 top-[-20px] left-[-20px] opacity-70 ${shapeStyle.shapeClasses}`;
-            shape1.style.backgroundColor = s1;
+const email = form.elements.email;
+const phone = form.elements.tel;
 
-            const shape2 = document.getElementById('prevShape2');
-            shape2.className = `absolute w-32 h-32 bottom-10 right-10 opacity-90 ${shapeStyle.shapeClasses}`;
-            shape2.style.backgroundColor = s2;
-            
-            const shape3 = document.getElementById('prevShape3');
-            shape3.className = `absolute w-16 h-16 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-50 ${shapeStyle.shapeClasses}`;
-            shape3.style.backgroundColor = s0;
-        };
+function usesWhatsApp() {
+    return form.elements['contact-method'].value === 'whatsapp';
+}
 
-        container.addEventListener('change', (event) => {
-            if (event.target instanceof HTMLInputElement && event.target.name.startsWith('selected_')) {
-                window.updatePreview();
-            }
-        });
-        window.updatePreview();
+function updateContact() {
+    const whatsapp = usesWhatsApp();
+    byId('email-field').hidden = whatsapp;
+    email.disabled = whatsapp;
+    email.required = !whatsapp;
+    byId('whatsapp-field').hidden = !whatsapp;
+    phone.disabled = !whatsapp;
+    phone.required = whatsapp;
+    phone.setCustomValidity('');
+}
+
+form.querySelectorAll('input[name="contact-method"]').forEach((input) => {
+    input.addEventListener('change', updateContact);
+});
+phone.addEventListener('input', () => phone.setCustomValidity(''));
+
+byId('review-request').addEventListener('click', () => {
+    updateImage();
+    if (imageInput.value.trim() && !imageUrl) {
+        viewButtons[0].click();
+        editorButtons[0].click();
+        imageInput.closest('details').open = true;
+        imageInput.focus();
+        return;
     }
 
-    // ==========================================
-    // ENVÍO DE FORMULARIO FORMSPREE
-    // ==========================================
-    const webForm = document.getElementById('webForm');
-    
-    if (webForm) {
-        webForm.addEventListener('submit', async function(e) {
-            e.preventDefault();
+    successMessage.hidden = true;
+    requestError.hidden = true;
+    renderSummary();
+    dialog.showModal();
+});
+[byId('close-review'), byId('back-to-editor')].forEach((button) => {
+    button.addEventListener('click', () => {
+        if (!isSending) dialog.close();
+    });
+});
+dialog.addEventListener('cancel', (event) => {
+    if (isSending) event.preventDefault();
+});
 
-            const submitBtn = document.getElementById('submitBtn');
-            const btnText = document.getElementById('btnText');
-            const btnSpinner = document.getElementById('btnSpinner');
+form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (isSending) return;
 
-            submitBtn.disabled = true;
-            btnText.classList.add('opacity-0');
-            btnSpinner.classList.remove('hidden');
+    const whatsapp = usesWhatsApp();
+    const number = phone.value.trim();
+    if (whatsapp && !/^\+?\d{7,15}$/.test(number.replace(/[\s().-]/g, ''))) {
+        phone.setCustomValidity(t('Escribe un número de WhatsApp válido.'));
+        phone.reportValidity();
+        return;
+    }
 
-            const nombre = document.getElementById('nombre').value || 'No especificado';
-            const profesion = document.getElementById('profesion').value || 'No especificada';
-            const celular = document.getElementById('celular').value || 'No especificado';
-            const correo = document.getElementById('e-mail').value || 'No especificado';
-            const descripcion = document.getElementById('descripcion').value || 'No especificada';
-            
-            const objetivos = Array.from(document.querySelectorAll('input[name="objetivos"]:checked')).map(el => el.value);
-            const funciones = Array.from(document.querySelectorAll('input[name="funciones"]:checked')).map(el => el.value);
-            
-            const dispositivos = document.querySelector('input[name="dispositivos"]:checked')?.value || 'No especificado';
-            const contenido = document.querySelector('input[name="contenido"]:checked')?.value || 'No especificado';
-            const dominio = document.querySelector('input[name="dominio"]:checked')?.value || 'No especificado';
-            const tiempo = document.getElementById('tiempo').value || 'No especificado';
-            
-            const mantNode = document.querySelector('input[name="mantenimiento"]:checked');
-            let mantenimiento = 'No especificado';
-            if(mantNode) {
-                mantenimiento = mantNode.value === 'casi_estatica' ? 
-                    'Página casi estática (sin mantenimiento recurrente)' : 
-                    'Actualización periódica (requiere mantenimiento)';
-            }
+    const brief = getBrief();
+    const palette = styleByName.get(brief.style.colors).colors;
+    const payload = {
+        Tipo_de_pagina: brief.template.name,
+        Nombre_Marca: brief.copy.brand,
+        Titulo: brief.copy.headline,
+        Descripcion_Actividad: brief.copy.description,
+        Texto_del_boton: brief.copy.action,
+        Seccion_principal: brief.includeItems ? brief.template.section : '',
+        Contenido_de_la_seccion: formatItems(brief.items),
+        URL_de_imagen: brief.image,
+        Funciones_Deseadas: brief.features.join(', '),
+        Estilo_general: brief.style.preset === 'custom' ? 'Personalizado' : brief.style.preset,
+        Estilo_Tipografia: brief.style.font,
+        Estilo_Colores: brief.style.colors,
+        Colores_Hexadecimales: [...palette.primary, ...palette.secondary].join(', '),
+        Estilo_Formas: brief.style.shape,
+        Medio_de_contacto: whatsapp ? 'WhatsApp' : 'Correo electrónico',
+        ...(whatsapp ? { Telefono: number } : { email: email.value.trim() }),
+        Tiempo_Estimado: form.elements.deadline.value.trim(),
+        Comentarios: form.elements.comments.value.trim(),
+    };
 
-            const fontName = document.querySelector('input[name="selected_typography"]:checked')?.value || 'No especificado';
-            const selectedColor = document.querySelector('input[name="selected_colors"]:checked');
-            const colorName = selectedColor?.value || 'No especificado';
-            const shapeName = document.querySelector('input[name="selected_shapes"]:checked')?.value || 'No especificado';
-            const coloresHex = selectedColor?.dataset.palette || 'No especificados';
-
-            const sentimientos = document.getElementById('sentimientos').value || 'Ninguno especificado';
-            const no_quiero = document.getElementById('no_quiero').value || 'Ninguno especificado';
-
-            const payload = {
-                Nombre_Marca: nombre,
-                Profesion_Sector: profesion,
-                Telefono: celular,
-                Correo_Electronico: correo,
-                Descripcion_Actividad: descripcion,
-                Objetivos: objetivos.length > 0 ? objetivos.join(', ') : 'Ninguno',
-                Funciones_Deseadas: funciones.length > 0 ? funciones.join(', ') : 'Ninguna',
-                Dispositivos_Principales: dispositivos,
-                Estado_Contenido: contenido,
-                Dominio_Hosting: dominio,
-                Tiempo_Estimado: tiempo,
-                Mantenimiento_Futuro: mantenimiento,
-                Estilo_Tipografia: fontName,
-                Estilo_Colores: colorName,
-                Colores_Hexadecimales: coloresHex,
-                Estilo_Formas: shapeName,
-                Sentimientos_Deseados: sentimientos,
-                Elementos_No_Deseados: no_quiero
-            };
-
-            // AQUI PON TU ENDPOINT DE FORMSPREE
-            const ENDPOINT_FORMSPREE = 'https://formspree.io/f/xvkgzkao';
-
-            try {
-                const response = await fetch(ENDPOINT_FORMSPREE, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify(payload)
-                });
-
-                if (response.ok) {
-                    alert(t('¡Tus requerimientos han sido enviados con éxito! Nos pondremos en contacto pronto.'));
-                    document.getElementById('webForm').reset();
-                    if(typeof window.updatePreview === 'function') window.updatePreview(); 
-                } else {
-                    alert(t('Hubo un problema al enviar el formulario. Por favor intenta nuevamente.'));
-                }
-            } catch (error) {
-                console.error('Error durante el envío:', error);
-                alert(t('Ocurrió un error de red. Verifica tu conexión a internet e inténtalo de nuevo.'));
-            } finally {
-                btnSpinner.classList.add('hidden');
-                btnText.classList.remove('opacity-0');
-                submitBtn.disabled = false;
-            }
+    isSending = true;
+    submitButton.disabled = true;
+    submitButton.textContent = t('Enviando…');
+    requestError.hidden = true;
+    try {
+        const response = await fetch(ENDPOINT_FORMSPREE, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(payload),
         });
+        if (!response.ok) throw new Error('Form submission failed');
+
+        form.reset();
+        updateContact();
+        dialog.close();
+        successMessage.hidden = false;
+        successMessage.focus();
+    } catch {
+        requestError.textContent = t('No pude enviar la solicitud. Puedes intentarlo de nuevo.');
+        requestError.hidden = false;
+    } finally {
+        isSending = false;
+        submitButton.disabled = false;
+        submitButton.textContent = t('Enviar solicitud');
     }
 });
+
+window.addEventListener('languagechange', () => {
+    [preset, colors, font, shape].forEach((select) => {
+        [...select.options].forEach((option) => {
+            option.textContent = t(option.value === 'custom' ? 'Personalizado' : option.value);
+        });
+    });
+    renderItemFields();
+    renderPreview();
+    showImageError(imageError);
+});
+
+renderItemFields();
+renderPreview();
+updateContact();
