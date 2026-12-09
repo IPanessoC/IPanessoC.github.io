@@ -1,323 +1,246 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Cuestionario para definir los objetivos, funciones y estilo visual de tu próximo sitio web.">
-    <title>Cuestionario de requerimientos web | IPanessoC</title>
+    <meta name="description" content="Personaliza una vista previa de tu próxima web y envía tu solicitud de desarrollo.">
+    <title>Diseña tu próxima web | IPanessoC</title>
     <link rel="icon" href="assets/logo-svg.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&amp;family=Lora:ital,wght@0,400;0,600;1,400&amp;family=Playfair+Display:wght@400;700;900&amp;family=Poppins:wght@300;400;600;800&amp;family=Roboto+Mono:wght@400;600&amp;family=Space+Grotesk:wght@300;500;700&amp;display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Lora:wght@400;600;700&amp;family=Playfair+Display:wght@400;700;900&amp;family=Poppins:wght@400;600;800&amp;family=Roboto+Mono:wght@400;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet">
 </head>
-<body class="bg-slate-50 dark:bg-slate-950 text-gray-800 dark:text-slate-100 antialiased selection:bg-brand-200 selection:text-brand-900 transition-colors duration-300">
+<body>
+    <canvas id="cyber-canvas" aria-hidden="true"></canvas>
     <a class="skip-link" href="#main-content">Saltar al contenido</a>
 
-    <header class="bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-slate-800 sticky top-0 z-50 shadow-sm transition-colors duration-300">
-        <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="flex items-center gap-3">
-                <div class="bg-brand-100 dark:bg-brand-950 p-2 rounded-lg text-brand-700 dark:text-brand-300">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-                </div>
-                <div>
-                    <a href="index.html" class="text-xl font-extrabold text-gray-900 dark:text-white tracking-tight"><strong class="text-purple-800 dark:text-purple-400">I</strong>Panesso<strong class="text-purple-800 dark:text-purple-400">C</strong>🌐</a>
-                    <p class="text-xs text-gray-500 dark:text-slate-400 font-medium">Cuestionario para profesionales</p>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-3">
-                <button type="button" data-language-toggle aria-label="Cambiar a inglés" title="Cambiar a inglés" class="px-3 py-2.5 rounded-xl border border-gray-200 dark:border-slate-700 text-sm font-bold text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition-all">
-                    <span aria-hidden="true">EN</span>
-                </button>
-                <!-- Botón de Conmutación Modo Oscuro / Claro -->
+    <header class="brief-header">
+        <div class="brief-wrap header-inner">
+            <a class="brief-logo" href="index.html" aria-label="Volver al portafolio"><span>I</span>Panesso<span>C</span></a>
+            <div class="header-actions">
+                <button class="icon-button" type="button" data-language-toggle aria-label="Cambiar a inglés" title="Cambiar a inglés">EN</button>
                 <button id="theme-toggle" type="button" aria-label="Cambiar al tema claro" aria-pressed="false" class="p-2.5 rounded-xl border border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition-all">
                     <svg class="sun-icon w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
                     <svg class="moon-icon w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-                </button>
-
-                <!-- Botón del header adaptado para enviar el formulario -->
-                <button type="submit" form="webForm" class="hidden md:flex bg-brand-700 hover:bg-brand-800 text-white px-5 py-2.5 rounded-lg font-medium shadow-md transition-all hover:shadow-lg items-center gap-2 transform hover:-translate-y-0.5">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
-                    Enviar Datos
                 </button>
             </div>
         </div>
     </header>
 
-    <main class="max-w-5xl mx-auto px-6 py-12 space-y-12" id="main-content">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 text-gray-900 dark:text-white tracking-tight">¡Construyamos tu espacio digital! 🚀</h1>
-            <p class="text-lg text-gray-600 dark:text-slate-300">Completa este breve formulario. No necesitas conocimientos técnicos, solo cuéntanos sobre tu negocio y elige lo que más te guste visualmente.</p>
+    <main id="main-content" class="brief-wrap">
+        <div class="brief-intro">
+            <h1>Diseña tu próxima web</h1>
+            <p>Elige un punto de partida, prueba tu estilo y ve tus textos en la página mientras los escribes.</p>
         </div>
 
-        <form id="webForm" class="space-y-10">
-            
-            <!-- Sección 1 -->
-            <section class="bg-white dark:bg-slate-900 p-8 md:p-10 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-800 hover:shadow-md transition-all">
-                <h2 class="text-2xl font-bold text-gray-800 dark:text-slate-100 mb-8 flex items-center gap-3">
-                    <span class="bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-inner">1</span> 
-                    👤 Sobre ti y tu servicio
-                </h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                        <label for="nombre" class="block text-sm font-semibold text-gray-700 dark:text-slate-300 mb-2">Tu Nombre o el de tu Marca</label>
-                        <input type="text" id="nombre" name="nombre" required class="w-full px-4 py-3.5 rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all shadow-sm" placeholder="Ej. Juan Pérez / Estudio Creativo">
-                    </div>
-                    <div>
-                        <label for="profesion" class="block text-sm font-semibold text-gray-700 dark:text-slate-300 mb-2">Profesión o Sector</label>
-                        <input type="text" id="profesion" name="profesion" required class="w-full px-4 py-3.5 rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all shadow-sm" placeholder="Ej. Psicología, Abogacía, Fotografía...">
-                    </div>
-                    <div>
-                        <label for="celular" class="block text-sm font-semibold text-gray-700 dark:text-slate-300 mb-2">Número de Celular</label>
-                        <input type="tel" id="celular" name="celular" required class="w-full px-4 py-3.5 rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all shadow-sm" placeholder="Ej. +57 555-1234">
-                    </div>
-                    <div>
-                        <label for="e-mail" class="block text-sm font-semibold text-gray-700 dark:text-slate-300 mb-2">Correo Electrónico</label>
-                        <input type="email" id="e-mail" name="email" required class="w-full px-4 py-3.5 rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all shadow-sm" placeholder="Ej. juan@ejemplo.com">
-                    </div>
-                    <div class="md:col-span-2">
-                        <label for="descripcion" class="block text-sm font-semibold text-gray-700 dark:text-slate-300 mb-2">¿Qué haces exactamente? (En una frase)</label>
-                        <input type="text" id="descripcion" name="descripcion" required class="w-full px-4 py-3.5 rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all shadow-sm" placeholder="Ej. Ayudo a emprendedores a organizar sus finanzas.">
-                    </div>
-                </div>
-            </section>
-
-            <!-- Sección 2 -->
-            <section class="bg-white dark:bg-slate-900 p-8 md:p-10 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-800 hover:shadow-md transition-all">
-                <h2 class="text-2xl font-bold text-gray-800 dark:text-slate-100 mb-2 flex items-center gap-3">
-                    <span class="bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-inner">2</span> 
-                    🎯 ¿Para qué quieres la página?
-                </h2>
-                <p class="text-gray-500 dark:text-slate-400 mb-8 pl-14">Selecciona todos los objetivos que apliquen para tu web.</p>
-                
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="group">
-                        <input id="objective-clients" type="checkbox" name="objetivos" value="Atraer clientes" class="peer sr-only objective-card-input">
-                        <label for="objective-clients" class="objective-card h-full p-5 rounded-xl border-2 border-gray-200 dark:border-slate-700 group-hover:bg-gray-50 dark:group-hover:bg-slate-800/50 transition-all flex flex-col items-center text-center cursor-pointer">
-                            <span class="text-3xl mb-3 block" aria-hidden="true">🧲</span>
-                            <span class="font-bold text-gray-800 dark:text-slate-100 mb-2">Atraer clientes</span>
-                            <span class="text-xs text-gray-500 dark:text-slate-400">Que me encuentren en Google y me contacten.</span>
-                        </label>
-                    </div>
-                    <div class="group">
-                        <input id="objective-portfolio" type="checkbox" name="objetivos" value="Mostrar portafolio" class="peer sr-only objective-card-input">
-                        <label for="objective-portfolio" class="objective-card h-full p-5 rounded-xl border-2 border-gray-200 dark:border-slate-700 group-hover:bg-gray-50 dark:group-hover:bg-slate-800/50 transition-all flex flex-col items-center text-center cursor-pointer">
-                            <span class="text-3xl mb-3 block" aria-hidden="true">🎨</span>
-                            <span class="font-bold text-gray-800 dark:text-slate-100 mb-2">Mostrar mi trabajo</span>
-                            <span class="text-xs text-gray-500 dark:text-slate-400">Un portafolio o galería para exhibir lo que hago.</span>
-                        </label>
-                    </div>
-                    <div class="group">
-                        <input id="objective-sales" type="checkbox" name="objetivos" value="Vender servicios" class="peer sr-only objective-card-input">
-                        <label for="objective-sales" class="objective-card h-full p-5 rounded-xl border-2 border-gray-200 dark:border-slate-700 group-hover:bg-gray-50 dark:group-hover:bg-slate-800/50 transition-all flex flex-col items-center text-center cursor-pointer">
-                            <span class="text-3xl mb-3 block" aria-hidden="true">🛍️</span>
-                            <span class="font-bold text-gray-800 dark:text-slate-100 mb-2">Vender online</span>
-                            <span class="text-xs text-gray-500 dark:text-slate-400">Cobrar por sesiones, asesorías o productos.</span>
-                        </label>
-                    </div>
-                    <div class="group">
-                        <input id="objective-information" type="checkbox" name="objetivos" value="Informar" class="peer sr-only objective-card-input">
-                        <label for="objective-information" class="objective-card h-full p-5 rounded-xl border-2 border-gray-200 dark:border-slate-700 group-hover:bg-gray-50 dark:group-hover:bg-slate-800/50 transition-all flex flex-col items-center text-center cursor-pointer">
-                            <span class="text-3xl mb-3 block" aria-hidden="true">ℹ️</span>
-                            <span class="font-bold text-gray-800 dark:text-slate-100 mb-2">Brindar información</span>
-                            <span class="text-xs text-gray-500 dark:text-slate-400">Responder dudas, horarios y ubicación.</span>
-                        </label>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Sección 3 -->
-            <section class="bg-white dark:bg-slate-900 p-8 md:p-10 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-800 hover:shadow-md transition-all">
-                <h2 class="text-2xl font-bold text-gray-800 dark:text-slate-100 mb-2 flex items-center gap-3">
-                    <span class="bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-inner">3</span> 
-                    ✨ ¿Qué te gustaría que tuviera?
-                </h2>
-                <p class="text-gray-500 dark:text-slate-400 mb-8 pl-14">Selecciona las herramientas o secciones que consideres necesarias.</p>
-                
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <label class="flex items-start space-x-3 p-4 border border-gray-200 dark:border-slate-700 rounded-xl cursor-pointer hover:bg-brand-50 dark:hover:bg-brand-950/30 hover:border-brand-300 dark:hover:border-brand-700 transition-all">
-                        <input type="checkbox" name="funciones" value="Formulario de contacto" class="form-checkbox h-5 w-5 mt-0.5 text-brand-600 rounded">
-                        <span class="text-gray-700 dark:text-slate-200 font-medium">📝 Formulario de contacto</span>
-                    </label>
-                    <label class="flex items-start space-x-3 p-4 border border-gray-200 dark:border-slate-700 rounded-xl cursor-pointer hover:bg-brand-50 dark:hover:bg-brand-950/30 hover:border-brand-300 dark:hover:border-brand-700 transition-all">
-                        <input type="checkbox" name="funciones" value="Sección de Blog/Noticias" class="form-checkbox h-5 w-5 mt-0.5 text-brand-600 rounded">
-                        <span class="text-gray-700 dark:text-slate-200 font-medium">📰 Sección de Blog/Noticias</span>
-                    </label>
-                    <label class="flex items-start space-x-3 p-4 border border-gray-200 dark:border-slate-700 rounded-xl cursor-pointer hover:bg-green-50 dark:hover:bg-emerald-950/30 hover:border-green-300 dark:hover:border-emerald-700 transition-all">
-                        <input type="checkbox" name="funciones" value="Botón de WhatsApp" class="form-checkbox h-5 w-5 mt-0.5 text-brand-600 rounded">
-                        <span class="text-gray-700 dark:text-slate-200 font-medium">💬 Botón de WhatsApp</span>
-                    </label>
-                    <label class="flex items-start space-x-3 p-4 border border-gray-200 dark:border-slate-700 rounded-xl cursor-pointer hover:bg-brand-50 dark:hover:bg-brand-950/30 hover:border-brand-300 dark:hover:border-brand-700 transition-all">
-                        <input type="checkbox" name="funciones" value="Agendar citas online" class="form-checkbox h-5 w-5 mt-0.5 text-brand-600 rounded">
-                        <span class="text-gray-700 dark:text-slate-200 font-medium">📅 Agendar citas online</span>
-                    </label>
-                    <label class="flex items-start space-x-3 p-4 border border-gray-200 dark:border-slate-700 rounded-xl cursor-pointer hover:bg-brand-50 dark:hover:bg-brand-950/30 hover:border-brand-300 dark:hover:border-brand-700 transition-all">
-                        <input type="checkbox" name="funciones" value="Galería de Fotos/Servicios/Casos" class="form-checkbox h-5 w-5 mt-0.5 text-brand-600 rounded">
-                        <span class="text-gray-700 dark:text-slate-200 font-medium">🖼️ Galería de Fotos / Casos</span>
-                    </label>
-                    <label class="flex items-start space-x-3 p-4 border border-gray-200 dark:border-slate-700 rounded-xl cursor-pointer hover:bg-brand-50 dark:hover:bg-brand-950/30 hover:border-brand-300 dark:hover:border-brand-700 transition-all">
-                        <input type="checkbox" name="funciones" value="Testimonios/Reseñas" class="form-checkbox h-5 w-5 mt-0.5 text-brand-600 rounded">
-                        <span class="text-gray-700 dark:text-slate-200 font-medium">⭐ Testimonios y Reseñas</span>
-                    </label>
-                    <label class="flex items-start space-x-3 p-4 border border-gray-200 dark:border-slate-700 rounded-xl cursor-pointer hover:bg-brand-50 dark:hover:bg-brand-950/30 hover:border-brand-300 dark:hover:border-brand-700 transition-all">
-                        <input type="checkbox" name="funciones" value="Preguntas frecuentes" class="form-checkbox h-5 w-5 mt-0.5 text-brand-600 rounded">
-                        <span class="text-gray-700 dark:text-slate-200 font-medium">❓ Preguntas frecuentes</span>
-                    </label>
-                    <label class="flex items-start space-x-3 p-4 border border-gray-200 dark:border-slate-700 rounded-xl cursor-pointer hover:bg-brand-50 dark:hover:bg-brand-950/30 hover:border-brand-300 dark:hover:border-brand-700 transition-all">
-                        <input type="checkbox" name="funciones" value="Suscripción correos (Newsletter)" class="form-checkbox h-5 w-5 mt-0.5 text-brand-600 rounded">
-                        <span class="text-gray-700 dark:text-slate-200 font-medium">✉️ Suscripción / Promociones</span>
-                    </label>
-                </div>
-            </section>
-
-            <!-- Sección 4 -->
-            <section class="bg-gray-50 dark:bg-slate-900/60 p-8 md:p-10 rounded-2xl shadow-inner border border-gray-200 dark:border-slate-800">
-                <h2 class="text-2xl font-bold text-gray-800 dark:text-slate-100 mb-8 flex items-center gap-3">
-                    <span class="bg-gray-200 dark:bg-slate-800 text-gray-700 dark:text-slate-300 w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-sm">4</span> 
-                    ⚙️ Aspectos Prácticos
-                </h2>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="bg-white dark:bg-slate-800/90 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700/60 hover:border-brand-200 dark:hover:border-brand-500/50 transition-colors">
-                        <h3 id="devices-heading" class="font-bold text-gray-800 dark:text-slate-100 mb-4">📱 ¿Desde dónde crees que te visitarán más?</h3>
-                        <div class="space-y-3" role="group" aria-labelledby="devices-heading">
-                            <label class="flex items-center space-x-3 cursor-pointer"><input type="radio" name="dispositivos" value="Móvil" class="form-radio h-5 w-5 text-brand-600"><span class="text-gray-700 dark:text-slate-300">Principalmente celular (Móvil)</span></label>
-                            <label class="flex items-center space-x-3 cursor-pointer"><input type="radio" name="dispositivos" value="Computadora" class="form-radio h-5 w-5 text-brand-600"><span class="text-gray-700 dark:text-slate-300">Principalmente Computadora</span></label>
-                            <label class="flex items-center space-x-3 cursor-pointer"><input type="radio" name="dispositivos" value="Ambos" class="form-radio h-5 w-5 text-brand-600" checked><span class="text-gray-700 dark:text-slate-300">Ambos por igual</span></label>
-                        </div>
-                    </div>
-
-                    <div class="bg-white dark:bg-slate-800/90 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700/60 hover:border-brand-200 dark:hover:border-brand-500/50 transition-colors">
-                        <h3 id="content-heading" class="font-bold text-gray-800 dark:text-slate-100 mb-4">📸 ¿Tienes los textos y fotos listos?</h3>
-                        <div class="space-y-3" role="group" aria-labelledby="content-heading">
-                            <label class="flex items-center space-x-3 cursor-pointer"><input type="radio" name="contenido" value="Sí" class="form-radio h-5 w-5 text-brand-600"><span class="text-gray-700 dark:text-slate-300">Sí, lo tengo todo</span></label>
-                            <label class="flex items-center space-x-3 cursor-pointer"><input type="radio" name="contenido" value="En proceso" class="form-radio h-5 w-5 text-brand-600"><span class="text-gray-700 dark:text-slate-300">Tengo algunas cosas, sigo en ello</span></label>
-                            <label class="flex items-center space-x-3 cursor-pointer"><input type="radio" name="contenido" value="No" class="form-radio h-5 w-5 text-brand-600" checked><span class="text-gray-700 dark:text-slate-300">No, necesito ayuda con eso</span></label>
-                        </div>
-                    </div>
-
-                    <div class="bg-white dark:bg-slate-800/90 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700/60 hover:border-brand-200 dark:hover:border-brand-500/50 transition-colors">
-                        <h3 id="domain-heading" class="font-bold text-gray-800 dark:text-slate-100 mb-4">🌐 ¿Dominio y Hosting (Tu www...)?</h3>
-                        <div class="space-y-3" role="group" aria-labelledby="domain-heading">
-                            <label class="flex items-center space-x-3 cursor-pointer"><input type="radio" name="dominio" value="Ya los tengo" class="form-radio h-5 w-5 text-brand-600"><span class="text-gray-700 dark:text-slate-300">Ya los tengo comprados</span></label>
-                            <label class="flex items-center space-x-3 cursor-pointer"><input type="radio" name="dominio" value="Necesito ayuda" class="form-radio h-5 w-5 text-brand-600" checked><span class="text-gray-700 dark:text-slate-300">Necesito asesoría para comprarlos</span></label>
-                            <label class="flex items-center space-x-3 cursor-pointer"><input type="radio" name="dominio" value="No sé qué es" class="form-radio h-5 w-5 text-brand-600"><span class="text-gray-700 dark:text-slate-300">No sé qué es esto</span></label>
-                        </div>
-                    </div>
-
-                    <div class="bg-white dark:bg-slate-800/90 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700/60 hover:border-brand-200 dark:hover:border-brand-500/50 transition-colors">
-                        <label for="tiempo" class="block font-bold text-gray-800 dark:text-slate-100 mb-4">⏳ ¿Para cuándo necesitas la web lista?</label>
-                        <div>
-                            <input type="text" id="tiempo" name="tiempo" class="w-full px-4 py-3.5 rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all shadow-sm" placeholder="Ej: Lo antes posible, En 1 mes aprox...">
-                        </div>
-                    </div>
-                    
-                    <div class="bg-white dark:bg-slate-800/90 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700/60 md:col-span-2 hover:border-brand-200 dark:hover:border-brand-500/50 transition-colors">
-                        <h3 id="maintenance-heading" class="font-bold text-gray-800 dark:text-slate-100 mb-4">🛠️ En el futuro, sobre el mantenimiento de tu web...</h3>
-                        <div class="space-y-3" role="group" aria-labelledby="maintenance-heading">
-                            <label class="flex items-center space-x-3 cursor-pointer p-4 hover:bg-brand-50 dark:hover:bg-brand-950/30 rounded-xl transition-colors border border-transparent hover:border-brand-200 dark:hover:border-brand-700">
-                                <input type="radio" name="mantenimiento" value="casi_estatica" class="form-radio h-5 w-5 text-brand-600 focus:ring-brand-500" checked>
-                                <span class="text-gray-700 dark:text-slate-300 font-medium">Mi página será casi estática (solo crearla y dejarla así, sin mantenimiento recurrente)</span>
-                            </label>
-                            <label class="flex items-center space-x-3 cursor-pointer p-4 hover:bg-brand-50 dark:hover:bg-brand-950/30 rounded-xl transition-colors border border-transparent hover:border-brand-200 dark:hover:border-brand-700">
-                                <input type="radio" name="mantenimiento" value="actualizacion_periodica" class="form-radio h-5 w-5 text-brand-600 focus:ring-brand-500">
-                                <span class="text-gray-700 dark:text-slate-300 font-medium">Quiero que mi página se actualice periódicamente (textos, promos, artículos, requerirá mantenimiento)</span>
-                            </label>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Sección 5 -->
-            <section class="bg-white dark:bg-slate-900 p-8 md:p-10 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-800 overflow-hidden hover:shadow-md transition-all">
-                <h2 class="text-2xl font-bold text-gray-800 dark:text-slate-100 mb-2 flex items-center gap-3">
-                    <span class="bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-inner">5</span> 
-                    🎨 Estilo Visual y Mezclador
-                </h2>
-                <p class="text-gray-500 dark:text-slate-400 mb-8 pl-14">Experimenta combinando tipografías, paletas de colores y formas. La vista previa se actualizará en tiempo real.</p>
-
-                <!-- Contenedor Vista Previa -->
-                <div class="mb-12 rounded-2xl overflow-hidden border-4 border-gray-200 dark:border-slate-700 shadow-xl bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+CjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgZmlsbD0iI2ZmZiI+PC9yZWN0Pgo8cmVjdCB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIGZpbGw9IiNmYWZhZmEiPjwvcmVjdD4KPHJlY3QgeD0iMTAiIHk9IjEwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIGZpbGw9IiNmYWZhZmEiPjwvcmVjdD4KPC9zdmc+')] relative">
-                    <div class="absolute top-0 left-0 bg-gray-900 text-white text-xs font-bold px-4 py-1.5 rounded-br-xl z-20 shadow-md">VISTA PREVIA DE TU DISEÑO</div>
-                    
-                    <div id="previewContainer" class="p-8 md:p-14 relative w-full h-full min-h-[400px] flex flex-col justify-center">
-                        <div class="max-w-4xl mx-auto w-full relative z-10">
-                            <!-- Fake Header -->
-                            <div class="flex justify-between items-center mb-10 border-b border-opacity-20 pb-4" id="prevHeaderBorder">
-                                <div id="prevLogo" class="text-2xl font-black tracking-tight">TuMarca.</div>
-                                <div class="hidden md:flex gap-8 text-sm font-semibold uppercase tracking-wider" id="prevNav">
-                                    <span>Servicios</span>
-                                    <span>Nosotros</span>
-                                    <span>Contacto</span>
-                                </div>
-                            </div>
-                            
-                            <!-- Hero Section -->
-                            <div class="flex flex-col md:flex-row gap-10 items-center">
-                                <div class="flex-1 space-y-6 text-center md:text-left z-10">
-                                    <span id="prevBadge" class="inline-block px-4 py-1 text-xs font-bold tracking-widest uppercase shadow-sm">Nuevo Diseño</span>
-                                    <h3 id="prevHeading" class="text-5xl md:text-6xl font-extrabold leading-tight">Crea tu web <br> a tu medida</h3>
-                                    <p id="prevParagraph" class="text-lg opacity-90 leading-relaxed font-medium">Esta es una vista previa dinámica. Combina tipografías, colores y formas para encontrar el estilo perfecto para tu negocio.</p>
-                                    <div class="pt-4 flex gap-4 justify-center md:justify-start">
-                                        <button type="button" id="prevButtonPrimary" class="px-8 py-3.5 font-bold transition-transform hover:-translate-y-1 shadow-lg">Comenzar</button>
-                                        <button type="button" id="prevButtonSecondary" class="px-8 py-3.5 font-bold transition-transform hover:-translate-y-1 border-2 backdrop-blur-sm">Conocer más</button>
-                                    </div>
-                                </div>
-                                <div class="flex-1 w-full relative z-0">
-                                    <div id="prevImagePlaceholder" class="w-full h-64 md:h-80 flex items-center justify-center relative overflow-hidden shadow-2xl">
-                                        <!-- Abstract Shapes -->
-                                        <div id="prevShape1" class="absolute w-40 h-40 top-[-20px] left-[-20px] opacity-70"></div>
-                                        <div id="prevShape2" class="absolute w-32 h-32 bottom-10 right-10 opacity-90"></div>
-                                        <div id="prevShape3" class="absolute w-16 h-16 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-50"></div>
-                                        <span id="prevImageText" class="relative z-10 font-bold text-lg uppercase tracking-widest opacity-80 backdrop-blur-sm bg-white/30 px-6 py-2 rounded">Área Visual</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tarjetas de Estilo (Inyectadas por JS) -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="styleCards">
-                </div>
-            </section>
-
-            <!-- Sección 6 -->
-            <section class="bg-white dark:bg-slate-900 p-8 md:p-10 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-800 hover:shadow-md transition-all">
-                <h2 class="text-2xl font-bold text-gray-800 dark:text-slate-100 mb-8 flex items-center gap-3">
-                    <span class="bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-inner">6</span> 
-                    💭 Unos últimos detalles
-                </h2>
-                <div class="space-y-8">
-                    <div>
-                        <label for="sentimientos" class="block text-sm font-semibold text-gray-700 dark:text-slate-300 mb-3">¿Cómo quieres que se sientan tus clientes al entrar a tu web?</label>
-                        <textarea id="sentimientos" name="sentimientos" rows="3" class="w-full px-5 py-4 rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all resize-none shadow-sm" placeholder="Ej. Quiero que sientan confianza, profesionalismo y cercanía..."></textarea>
-                    </div>
-                    <div>
-                        <label for="no_quiero" class="block text-sm font-semibold text-gray-700 dark:text-slate-300 mb-3">¿Hay algo que definitivamente NO quieras en tu página o que no te guste?</label>
-                        <textarea id="no_quiero" name="no_quiero" rows="3" class="w-full px-5 py-4 rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-100 placeholder:text-gray-400 dark:placeholder:text-slate-500 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all resize-none shadow-sm" placeholder="Ej. No me gustan los colores chillones, ni las animaciones exageradas..."></textarea>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Botón de Envío Modificado con estado de carga -->
-            <div class="flex justify-center pb-10 pt-4">
-                <button type="submit" id="submitBtn" class="group relative w-full md:w-auto bg-brand-700 hover:bg-brand-800 text-white px-10 py-4 rounded-xl font-bold shadow-lg hover:shadow-xl transition-all text-lg flex items-center justify-center transform hover:-translate-y-1 overflow-hidden disabled:opacity-70 disabled:cursor-not-allowed">
-                    <span id="btnText" class="flex items-center gap-3 transition-opacity duration-300">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
-                        Enviar Requerimientos
+        <fieldset class="template-picker" aria-labelledby="template-heading">
+            <legend id="template-heading">¿Qué quieres crear?</legend>
+            <div class="template-options">
+                <label class="template-option">
+                    <input type="radio" name="template" value="services" checked>
+                    <span class="template-mark mark-services" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span>
+                        <strong>Página de servicios</strong>
+                        <small>Presenta lo que haces y recibe consultas.</small>
                     </span>
-                    <!-- Spinner Oculto por defecto -->
-                    <svg id="btnSpinner" class="hidden absolute w-7 h-7 animate-spin text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
-                </button>
+                </label>
+                <label class="template-option">
+                    <input type="radio" name="template" value="portfolio">
+                    <span class="template-mark mark-portfolio" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span>
+                        <strong>Portafolio</strong>
+                        <small>Muestra tus proyectos y experiencia.</small>
+                    </span>
+                </label>
+                <label class="template-option">
+                    <input type="radio" name="template" value="product">
+                    <span class="template-mark mark-product" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span>
+                        <strong>Landing de producto</strong>
+                        <small>Destaca un producto y sus beneficios.</small>
+                    </span>
+                </label>
             </div>
-        </form>
+        </fieldset>
+
+        <div class="workspace" id="workspace" data-view="editor">
+            <div class="mobile-switch" role="group" aria-label="Vista del editor">
+                <button type="button" data-view="editor" aria-controls="editor-panel" aria-pressed="true">Editar</button>
+                <button type="button" data-view="preview" aria-controls="preview-panel" aria-pressed="false">Vista previa</button>
+            </div>
+
+            <section class="editor-panel panel" id="editor-panel" aria-label="Editor de la página">
+                <div class="editor-switch" role="group" aria-label="Opciones de edición">
+                    <button type="button" data-panel="content" aria-controls="content-panel" aria-pressed="true">Contenido</button>
+                    <button type="button" data-panel="style" aria-controls="style-panel" aria-pressed="false">Estilo</button>
+                </div>
+
+                <div class="editor-body" id="content-panel">
+                    <label class="field">
+                        <span>Tu nombre o marca</span>
+                        <input id="brand" type="text" maxlength="70" placeholder="Ej. Estudio Luna">
+                    </label>
+                    <label class="field">
+                        <span>Título principal</span>
+                        <input id="headline" type="text" maxlength="100" placeholder="Ej. Fotografía de bodas en Pasto">
+                    </label>
+                    <label class="field">
+                        <span>Descripción breve</span>
+                        <textarea id="description" rows="3" maxlength="280" placeholder="Cuéntanos en una frase qué encontrará la gente en tu web."></textarea>
+                    </label>
+                    <label class="field">
+                        <span>Texto del botón</span>
+                        <input id="action" type="text" maxlength="42" placeholder="Ej. Consultar disponibilidad">
+                    </label>
+
+                    <div class="editor-section">
+                        <label class="check-field">
+                            <input id="include-items" type="checkbox" aria-controls="items-editor" checked>
+                            <span id="items-toggle-label">Mostrar servicios</span>
+                        </label>
+                        <div id="items-editor">
+                            <div id="item-fields" class="item-fields"></div>
+                            <button class="text-button" type="button" id="add-item">Agregar servicio</button>
+                        </div>
+                    </div>
+
+                    <details class="editor-section">
+                        <summary>Imagen opcional</summary>
+                        <label class="field">
+                            <span>Enlace público de la imagen</span>
+                            <input id="image-url" type="text" inputmode="url" maxlength="1000" placeholder="https://…" aria-describedby="image-help image-error">
+                        </label>
+                        <p class="field-hint" id="image-help">Pega un enlace directo para verla en la portada.</p>
+                        <p class="field-error" id="image-error" role="status" hidden></p>
+                    </details>
+
+                    <details class="editor-section" id="scope-details">
+                        <summary>Funciones del sitio</summary>
+                        <div class="feature-options" id="feature-options">
+                            <label class="check-field"><input type="checkbox" value="Formulario de contacto"><span>Formulario de contacto</span></label>
+                            <label class="check-field"><input type="checkbox" value="Botón de WhatsApp"><span>Botón de WhatsApp</span></label>
+                            <label class="check-field"><input type="checkbox" value="Agendar citas online"><span>Agendar citas online</span></label>
+                            <label class="check-field"><input type="checkbox" value="Galería"><span>Galería</span></label>
+                            <label class="check-field"><input type="checkbox" value="Testimonios/Reseñas"><span>Testimonios/Reseñas</span></label>
+                            <label class="check-field"><input type="checkbox" value="Preguntas frecuentes"><span>Preguntas frecuentes</span></label>
+                            <label class="check-field"><input type="checkbox" value="Sección de Blog/Noticias"><span>Sección de Blog/Noticias</span></label>
+                            <label class="check-field"><input type="checkbox" value="Suscripción correos (Newsletter)"><span>Suscripción correos (Newsletter)</span></label>
+                        </div>
+                    </details>
+                </div>
+
+                <div class="editor-body" id="style-panel" hidden>
+                    <label class="field">
+                        <span>Estilo de la página</span>
+                        <select id="style-preset"></select>
+                    </label>
+                    <div id="style-swatches" class="style-swatches" role="group" aria-label="Estilos sugeridos"></div>
+                    <details class="editor-section">
+                        <summary>Ajustar colores, tipografía y bordes</summary>
+                        <label class="field">
+                            <span>Paleta de colores</span>
+                            <select id="style-colors"></select>
+                        </label>
+                        <label class="field">
+                            <span>Tipografía</span>
+                            <select id="style-font"></select>
+                        </label>
+                        <label class="field">
+                            <span>Bordes y formas</span>
+                            <select id="style-shape"></select>
+                        </label>
+                    </details>
+                </div>
+            </section>
+
+            <div class="preview-column">
+                <section class="preview-panel panel" id="preview-panel" aria-label="Vista previa">
+                    <div class="preview-frame">
+                        <div class="preview-frame-label">
+                            <span class="preview-indicator" aria-hidden="true"></span>
+                            <span>Vista previa</span>
+                            <span id="preview-template-name">Página de servicios</span>
+                        </div>
+                        <article class="site-preview" id="site-preview" data-template="services" aria-label="Ejemplo de tu página">
+                            <div class="site-header">
+                                <strong id="site-brand"></strong>
+                                <span class="site-navigation"><span id="site-nav-section"></span><span>Contacto</span></span>
+                            </div>
+                            <div class="site-hero">
+                                <div class="site-copy">
+                                    <p class="site-kicker" id="site-kicker"></p>
+                                    <h2 id="site-headline"></h2>
+                                    <p id="site-description"></p>
+                                    <span class="site-action" id="site-action"></span>
+                                </div>
+                                <div class="site-art" id="site-art" aria-hidden="true">
+                                    <span class="art-window"><i></i><i></i><i></i></span>
+                                    <span class="art-orbit"></span>
+                                    <img id="site-image" alt="" decoding="async" referrerpolicy="no-referrer" hidden>
+                                </div>
+                            </div>
+                            <section class="site-section" id="site-items-section" aria-labelledby="site-items-heading">
+                                <h3 id="site-items-heading"></h3>
+                                <div class="site-items" id="site-items"></div>
+                            </section>
+                            <div class="site-footer">
+                                <strong id="site-footer-brand"></strong>
+                                <span>Contacto</span>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </div>
+
+            <div class="request-bar">
+                <button type="button" class="primary-button" id="review-request">Solicitar desarrollo <span aria-hidden="true">→</span></button>
+                <p id="request-success" class="request-success" role="status" tabindex="-1" hidden>Recibí tu solicitud. Te contactaré por el medio que elegiste.</p>
+            </div>
+        </div>
     </main>
 
+    <dialog class="review-dialog" id="review-dialog" aria-labelledby="review-heading">
+        <div class="review-content">
+            <div class="review-header">
+                <h2 id="review-heading">Revisa tu solicitud</h2>
+                <button class="icon-button" type="button" id="close-review" aria-label="Cerrar" autofocus>×</button>
+            </div>
+            <dl class="request-summary" id="request-summary"></dl>
+
+            <form id="webForm">
+                <fieldset>
+                    <legend>¿Cómo prefieres que te contacte?</legend>
+                    <div class="contact-options">
+                        <label class="check-field"><input type="radio" name="contact-method" value="email" checked><span>Correo electrónico</span></label>
+                        <label class="check-field"><input type="radio" name="contact-method" value="whatsapp"><span>WhatsApp</span></label>
+                    </div>
+                </fieldset>
+                <label class="field" id="email-field">
+                    <span>Tu correo electrónico</span>
+                    <input name="email" type="email" autocomplete="email" maxlength="254" required>
+                </label>
+                <label class="field" id="whatsapp-field" hidden>
+                    <span>Tu número de WhatsApp</span>
+                    <input name="tel" type="tel" autocomplete="tel" maxlength="30" placeholder="Ej. +57 300 123 4567" disabled>
+                </label>
+                <label class="field">
+                    <span>Plazo ideal (opcional)</span>
+                    <input name="deadline" type="text" maxlength="120" placeholder="Ej. Dentro de un mes">
+                </label>
+                <label class="field">
+                    <span>Comentarios (opcional)</span>
+                    <textarea name="comments" rows="3" maxlength="1000" placeholder="Cuéntame si necesitas ayuda con dominio, textos u otros detalles."></textarea>
+                </label>
+                <p class="field-error" id="request-error" role="alert" hidden></p>
+                <div class="review-actions">
+                    <button class="text-button" id="back-to-editor" type="button">Seguir editando</button>
+                    <button class="primary-button" id="submit-request" type="submit">Enviar solicitud</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <noscript>Activa JavaScript para editar la página y enviar tu solicitud.</noscript>
     <script type="module" src="/js/cuestionario.js"></script>
 </body>
 </html>
