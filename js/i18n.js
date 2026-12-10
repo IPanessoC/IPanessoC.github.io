@@ -130,31 +130,35 @@ const translations = {
     'Servicio siguiente': 'Next service',
     'Carrusel de servicios': 'Services carousel',
     'Indicadores de diapositiva': 'Slide indicators',
-    '01 // SEGURIDAD': '01 // SECURITY',
-    'Asesoría en Ciberseguridad': 'Cybersecurity Consulting',
-    'Auditorías personales y corporativas básicas, concientización sobre phishing, y protección de identidad digital para usuarios y empleados.':
-        'Basic personal and corporate audits, phishing awareness, and digital identity protection for users and employees.',
-    'Saber más →': 'Learn more →',
-    '02 // DESARROLLO': '02 // DEVELOPMENT',
-    'Desarrollo Web Front-End': 'Front-End Web Development',
-    'Creación de sitios web modernos, responsivos y seguros utilizando las mejores prácticas de HTML, CSS y arquitecturas escalables.':
-        'Modern, responsive, and secure websites built using HTML and CSS best practices and scalable architectures.',
-    'Solicitar →': 'Request →',
-    '03 // AUDITORÍA': '03 // AUDIT',
-    'Análisis de Vulnerabilidades': 'Vulnerability Assessment',
-    'Evaluación de aplicaciones web para detectar fallos de seguridad comunes antes de que puedan ser explotados por atacantes.':
-        'Web application assessments to identify common security weaknesses before attackers can exploit them.',
-    '04 // INTELIGENCIA ARTIFICIAL': '04 // ARTIFICIAL INTELLIGENCE',
-    'Optimización con Inteligencia Artificial': 'AI-Powered Optimization',
-    'Servicio de asistencia y consultoría (Prompter) para integrar herramientas de IA en tus flujos de trabajo diarios. Creación de prompts efectivos y automatización de tareas para multiplicar tu productividad.':
-        'Guidance and consulting (prompt engineering) to integrate AI tools into your daily workflows. Create effective prompts and automate tasks to boost your productivity.',
-    'Sobre Mí': 'About Me',
-    'Soy un apasionado de la tecnología con formación en análisis en ciberseguridad y actualmente me encuentro estudiando un tecnólogo en análisis y desarrollo de software.':
-        'I am passionate about technology, trained in cybersecurity analysis, and currently studying software analysis and development.',
-    'La mayoría de los usuarios navegan en internet sin saber lo expuesta que está su información personal, en respuesta a esto mi objetivo es evaluar tus vulnerabilidades y enseñarte cómo proteger tus datos en internet.':
-        'Most people browse the internet unaware of how exposed their personal information is. My goal is to assess your vulnerabilities and teach you how to protect your data online.',
-    'Además de diagnosticar tus riesgos mediante auditorías personalizadas; también te acompaño con formación para que adoptes mejores prácticas de ciberseguridad en tu día a día de forma sencilla y práctica.':
-        'Along with identifying risks through tailored audits, I provide practical training to help you adopt better cybersecurity practices in your everyday life.',
+    'Diseño y desarrollo web': 'Web Design and Development',
+    'Construyo páginas de servicios, portafolios y landing pages para lanzar productos. Diseño cada sitio para que se vea bien en móvil y escritorio y ayude a tus visitantes a encontrar lo que necesitan.':
+        'I build service websites, portfolios, and landing pages for product launches. Each site is designed for mobile and desktop so visitors can easily find what they need.',
+    'Diseñar mi web →': 'Design my website →',
+    'Funciones web y bases de datos': 'Website Features and Databases',
+    'Agrego formularios, búsquedas y filtros para que puedas recibir, organizar y consultar información. Para proyectos pequeños que requieren guardar datos, trabajo con Node.js y bases como SQLite o MySQL.':
+        'I add forms, search, and filters so you can collect, organize, and find information. For small projects that need to store data, I work with Node.js and databases such as SQLite or MySQL.',
+    'Consultar una integración →': 'Discuss an integration →',
+    'Revisión de seguridad digital': 'Digital Security Review',
+    'Reviso contigo qué información queda expuesta en internet y cómo gestionas los accesos a tus cuentas o tu web. Te ayudo a priorizar qué corregir primero y cómo reducir la exposición.':
+        'I review what information is publicly exposed online and how you manage access to your accounts or website. Together, we identify what to fix first and how to reduce exposure.',
+    'Pedir una revisión →': 'Request a review →',
+    'IA aplicada a flujos de trabajo': 'AI for Everyday Workflows',
+    'Te ayudo a usar IA para tareas que repites, como redactar correos, resumir documentos u organizar notas. Creamos instrucciones para una tarea concreta y te muestro cómo volver a usarlas y revisar los resultados.':
+        'I help you use AI for recurring tasks such as drafting emails, summarizing documents, or organizing notes. We create instructions for one specific task, and I show you how to reuse them and review the results.',
+    'Consultar sobre IA →': 'Discuss an AI workflow →',
+    'Soy Inti Panesso Chávez, desarrollador web en Pasto, Colombia. Empecé en frontend, construyendo interfaces. Ahora estoy ampliando mi formación en backend y trabajo en el desarrollo y la administración de bases de datos con MySQL. Estoy finalizando la etapa lectiva del Tecnólogo en Análisis y Desarrollo de Software en el SENA. Mi formación en ciberseguridad influye en cómo diseño los accesos y trato la información de las personas que usan mis aplicaciones.':
+        'I’m Inti Panesso Chávez, a web developer based in Pasto, Colombia. I started out building frontend interfaces. I’m now learning backend development and gaining hands-on experience building and managing MySQL databases. I’m completing the classroom phase of SENA’s Software Analysis and Development program. My cybersecurity training shapes how I design access controls and handle user information.',
+    'Mis proyectos muestran distintas formas de aplicar ese trabajo. En':
+        'My projects show different sides of that work. In',
+    'reuní avisos oficiales de ciberseguridad en un archivo bilingüe con búsqueda y filtros. En':
+        'I brought official cybersecurity advisories together in a bilingual archive with search and filters. In',
+    'convertí la práctica de mecanografía en misiones a bordo de una estación espacial. Y con':
+        'I turned typing practice into missions aboard a space station. With',
+    'desarrollé una bóveda portátil para guardar contraseñas y notas, con cifrado en el navegador.':
+        'I built a portable vault for passwords and notes that uses browser-side encryption.',
+    'Si tienes una idea para una página de servicios, un portafolio o el lanzamiento de un producto, podemos empezar por lo que tus visitantes necesitan encontrar o hacer. En el cuestionario puedes probar tus textos y explorar un estilo antes de contarme qué quieres construir.':
+        'If you’re planning a services website, a portfolio, or a product launch, we can start with what your visitors need to find or do. The interactive questionnaire lets you try out your copy and explore a style before you tell me what you’d like to build.',
+    'Probar el cuestionario': 'Try the questionnaire',
     'Retrato profesional de Inti Panesso': 'Professional portrait of Inti Panesso',
     'Descarga mi CV': 'Download my résumé',
     'Descargar CV': 'Download résumé',
@@ -174,11 +178,9 @@ const translations = {
     'Fundamentos de ingeniería de software': 'Software Engineering Fundamentals',
     'Emitido por: Platzi • 2025': 'Issued by: Platzi • 2025',
     'Emitido por: Platzi • 2026': 'Issued by: Platzi • 2026',
-    '¿Listo para asegurar tus datos y llevar tu plataforma al siguiente nivel?':
-        'Ready to secure your data and take your platform to the next level?',
-    'Contáctame para consultas sobre seguridad o proyectos de desarrollo web.':
-        'Contact me with questions about security or web development projects.',
-    'Estoy a un mensaje de distancia para ayudarte.': 'I am just one message away.',
+    'Cuéntame qué quieres resolver': 'Tell me what you want to solve',
+    'Dime qué necesitas para tu sitio, qué te preocupa de tu seguridad digital o qué tarea quieres simplificar con IA.':
+        'Tell me what you need for your website, what concerns you about your digital security, or which task you would like to simplify with AI.',
     'Contáctame por correo': 'Contact me by email',
     'Conecta conmigo en LinkedIn': 'Connect with me on LinkedIn',
     'Visita mi perfil de GitHub': 'Visit my GitHub profile',
