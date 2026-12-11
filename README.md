@@ -10,7 +10,7 @@
 
 Diseñé y desarrollé este sitio para mostrar qué construyo y cómo tomo decisiones de implementación. El portafolio presenta mis proyectos de desarrollo web y ciberseguridad. El cuestionario ayuda a una persona a probar el contenido y el estilo de su próxima web antes de solicitarla.
 
-[Ver el portafolio](https://ipanessoc.github.io/) · [Probar el cuestionario](https://ipanessoc.github.io/cuestionario.html) · [Consultar mi CV](https://ipanessoc.github.io/assets/CV/CV_Inti_Panesso.pdf)
+[Ver el portafolio](https://ipanessoc.github.io/) · [Probar el cuestionario](https://ipanessoc.github.io/cuestionario.html) · [Consultar mi CV](https://ipanessoc.github.io/assets/CV/CV_Inti_Panesso_ES.pdf)
 
 ### El producto
 

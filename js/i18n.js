@@ -185,7 +185,7 @@ const translations = {
     'Conecta conmigo en LinkedIn': 'Connect with me on LinkedIn',
     'Visita mi perfil de GitHub': 'Visit my GitHub profile',
     'Sígueme en Instagram': 'Follow me on Instagram',
-    'Escríbeme por WhatsApp': 'Message me on WhatsApp',
+    '@IPanesso en WhatsApp': '@IPanesso on WhatsApp',
     '© 2026 Inti Panesso Chávez. Todos los derechos reservados.':
         '© 2026 Inti Panesso Chávez. All rights reserved.',
     'Minimalista Elegante': 'Elegant Minimalist',

@@ -4,9 +4,7 @@
 
 .image-placeholder {
     width: 100%;
-    /* Mantenemos una altura mínima para que no colapse antes de cargar la imagen */
-    min-height: 300px; 
-    /* Si quieres que la imagen ocupe exactamente la altura del texto de al lado en desktop, puedes usar height: 100% */
+    aspect-ratio: 1;
     
     border-radius: var(--border-radius); /* Mantiene la coherencia de tu UI */
     
