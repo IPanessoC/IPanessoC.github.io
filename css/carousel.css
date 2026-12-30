@@ -48,18 +48,39 @@
     will-change: transform, opacity;
 }
 
-/* El segundo píxel se dibuja hacia dentro para mantener el tamaño de las tarjetas. */
-:is(.project-card:not(.project-card-coming-soon), .service-card-content, .cert-card):hover {
-    outline: 1px solid var(--card-hover-color, rgba(236, 72, 153, 0.6));
-    outline-offset: -2px;
+/* El borde y su halo se revelan juntos sin cambiar el tamaño de la tarjeta. */
+:is(.project-card:not(.project-card-coming-soon), .service-card-content, .cert-card) {
+    position: relative;
+    --card-radius: 0%;
+    --card-hover-color: var(--accent-secondary);
 }
 
-.project-card {
+.project-card:not(.project-card-coming-soon) {
     --card-hover-color: var(--accent-primary);
 }
 
-.light-theme .project-card {
+.light-theme .project-card:not(.project-card-coming-soon) {
     --card-hover-color: var(--accent-secondary);
+}
+
+:is(.project-card:not(.project-card-coming-soon), .service-card-content, .cert-card)::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: 1;
+    pointer-events: none;
+    border: 2px solid var(--card-hover-color);
+    border-radius: inherit;
+    box-shadow: 0 0 12px color-mix(in srgb, var(--card-hover-color) 65%, transparent),
+                0 0 34px color-mix(in srgb, var(--card-hover-color) 38%, transparent),
+                inset 0 0 18px color-mix(in srgb, var(--card-hover-color) 15%, transparent);
+    clip-path: circle(var(--card-radius) at var(--fill-x, 50%) var(--fill-y, 50%));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :is(.project-card:not(.project-card-coming-soon), .service-card-content, .cert-card):hover::after {
+        clip-path: none;
+    }
 }
 
 .service-card-content {
@@ -82,8 +103,6 @@
 
 .service-card-content:hover {
     transform: translateY(-4px);
-    border-color: rgba(236, 72, 153, 0.6);
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8), 0 0 25px rgba(168, 85, 247, 0.25);
 }
 
 .card-icon {
@@ -179,6 +198,14 @@
 
 .dot:hover {
     background: rgba(168, 85, 247, 0.5);
+}
+
+.light-theme .dot:not(.active) {
+    background-color: #677960;
+}
+
+.light-theme .dot:not(.active):hover {
+    background-color: #34741d;
 }
 
 .dot.active {

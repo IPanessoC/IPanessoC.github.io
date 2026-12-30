@@ -1,5 +1,6 @@
 /* --- ESTILOS DEL MENÚ HAMBURGUESA (MULTI-DISPOSITIVO) --- */
 .mobile-menu-toggle {
+    --underline-scale: 0;
     display: flex; /* Cambiado: Ahora siempre es visible */
     flex-direction: column;
     justify-content: space-between;
@@ -29,6 +30,7 @@
 }
 
 .mobile-menu-toggle .bar {
+    position: relative;
     width: 100%;
     height: 3px; /* Barras más gruesas en PC */
     background-color: var(--accent-primary, #A855F7);
@@ -36,8 +38,24 @@
     transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease;
 }
 
-.mobile-menu-toggle:is(:hover, :focus-visible) .bar {
-    background-color: var(--accent-secondary);
+.mobile-menu-toggle .bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--accent-secondary);
+    transform-origin: var(--underline-origin, left) center;
+    transform: scaleX(var(--underline-scale));
+}
+
+.mobile-menu-toggle:focus-visible .bar::after {
+    transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mobile-menu-toggle:hover .bar::after {
+        transform: scaleX(1);
+    }
 }
 
 /* Animación de la "X" al abrir */

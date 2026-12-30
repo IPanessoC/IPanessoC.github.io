@@ -26,8 +26,6 @@
 
 .cert-card:hover {
     transform: translateY(-4px);
-    border-color: rgba(236, 72, 153, 0.6);
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8), 0 0 25px rgba(168, 85, 247, 0.25);
 }
 
 /* El contenedor del certificado */

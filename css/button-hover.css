@@ -64,6 +64,10 @@ body.light-theme :is(.btn-primary, .primary-button, .project-card-visit)[data-ho
     color: var(--text-main);
 }
 
+body .template-option[data-hover-fill] {
+    --fill-color: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
 body .btn-secondary[data-hover-fill] {
     --fill-color: color-mix(in srgb, var(--accent-secondary) 45%, transparent);
 }
