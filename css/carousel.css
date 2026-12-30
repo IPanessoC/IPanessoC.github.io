@@ -18,11 +18,19 @@
 .carousel-viewport {
     width: 100%;
     max-width: 720px;
-    overflow: visible;
+    overflow: hidden;
     border-radius: var(--border-radius);
     outline: none;
     perspective: 1200px;
     perspective-origin: center center;
+}
+
+/* Mantiene el recorte de las diapositivas y deja espacio para el halo. */
+@supports (overflow-clip-margin: 44px) {
+    .carousel-viewport:not(.is-sliding):has(.project-card, .service-card-content, .cert-card) {
+        overflow: clip;
+        overflow-clip-margin: 44px;
+    }
 }
 
 .carousel-viewport:focus-visible {
@@ -51,7 +59,7 @@
 /* El borde y su halo se revelan juntos sin cambiar el tamaño de la tarjeta. */
 :is(.project-card:not(.project-card-coming-soon), .service-card-content, .cert-card) {
     position: relative;
-    --card-radius: 0%;
+    --card-sweep: 0deg;
     --card-hover-color: var(--accent-secondary);
 }
 
@@ -74,12 +82,20 @@
     box-shadow: 0 0 12px color-mix(in srgb, var(--card-hover-color) 65%, transparent),
                 0 0 34px color-mix(in srgb, var(--card-hover-color) 38%, transparent),
                 inset 0 0 18px color-mix(in srgb, var(--card-hover-color) 15%, transparent);
-    clip-path: circle(var(--card-radius) at var(--fill-x, 50%) var(--fill-y, 50%));
+    /* La máscara incluye el resplandor que sobresale de la tarjeta. */
+    mask-image: conic-gradient(
+        from calc(var(--card-origin, 0deg) - var(--card-sweep)),
+        black 0deg calc(2 * var(--card-sweep)), transparent 0deg
+    );
+    mask-size: calc(100% + 112px) calc(100% + 112px);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-clip: no-clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
     :is(.project-card:not(.project-card-coming-soon), .service-card-content, .cert-card):hover::after {
-        clip-path: none;
+        mask-image: none;
     }
 }
 
@@ -201,11 +217,16 @@
 }
 
 .light-theme .dot:not(.active) {
-    background-color: #677960;
+    background-color: #253e32;
 }
 
 .light-theme .dot:not(.active):hover {
-    background-color: #34741d;
+    background-color: #276416;
+}
+
+.light-theme .dot.active {
+    background-color: #925400;
+    box-shadow: 0 0 8px rgb(146 84 0 / 32%);
 }
 
 .dot.active {

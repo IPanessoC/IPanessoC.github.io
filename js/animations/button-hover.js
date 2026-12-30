@@ -15,7 +15,7 @@ export function initButtonHover() {
             active.get(button)?.kill();
             active.delete(button);
             button.removeAttribute('data-hover-fill');
-            for (const prop of ['--fill-x', '--fill-y', '--fill-radius', '--card-radius', '--underline-origin', '--underline-scale']) {
+            for (const prop of ['--fill-x', '--fill-y', '--fill-radius', '--card-origin', '--card-sweep', '--underline-origin', '--underline-scale']) {
                 button.style.removeProperty(prop);
             }
         }
@@ -32,6 +32,24 @@ export function initButtonHover() {
             const x = gsap.utils.clamp(0, 100, (event.clientX - rect.left) / rect.width * 100);
             active.get(button)?.kill();
             const onComplete = entering ? undefined : () => reset(button);
+            if (button.matches(cards)) {
+                // El ángulo CSS parte de arriba y avanza en sentido horario.
+                const dx = event.clientX - rect.left - rect.width / 2;
+                const dy = event.clientY - rect.top - rect.height / 2;
+                const sweep = parseFloat(button.style.getPropertyValue('--card-sweep')) || 0;
+                // Una inversión a mitad de recorrido conserva el origen para evitar saltos.
+                if (sweep === 0 || sweep === 180) {
+                    button.style.setProperty('--card-origin', Math.atan2(dx, -dy) + 'rad');
+                }
+                active.set(button, gsap.to(button, {
+                    '--card-sweep': entering ? '180deg' : '0deg',
+                    duration: entering ? 0.78 : 0.48,
+                    ease: 'sine.inOut',
+                    onComplete,
+                }));
+                return;
+            }
+
             if (button.matches(lineActions)) {
                 button.style.setProperty('--underline-origin', x < 50 ? 'left' : 'right');
                 active.set(button, gsap.to(button, {
@@ -46,13 +64,10 @@ export function initButtonHover() {
             const y = gsap.utils.clamp(0, 100, (event.clientY - rect.top) / rect.height * 100);
             button.style.setProperty('--fill-x', x + '%');
             button.style.setProperty('--fill-y', y + '%');
-            const isCard = button.matches(cards);
-            if (!isCard) button.setAttribute('data-hover-fill', '');
-            // Un círculo CSS al 100% usa la diagonal normalizada. Amplía hasta cubrir el halo.
-            const radius = isCard ? '165%' : '100%';
+            button.setAttribute('data-hover-fill', '');
             active.set(button, gsap.to(button, {
-                [isCard ? '--card-radius' : '--fill-radius']: entering ? radius : '0%',
-                duration: isCard ? (entering ? 0.58 : 0.4) : (entering ? 0.42 : 0.28),
+                '--fill-radius': entering ? '100%' : '0%',
+                duration: entering ? 0.42 : 0.28,
                 ease: entering ? 'power2.inOut' : 'power2.in',
                 onComplete,
             }));

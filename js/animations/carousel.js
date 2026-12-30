@@ -74,10 +74,12 @@ export function initCarousel(module, { autoPlay = true } = {}) {
                     return;
                 }
 
+                viewport?.classList.add('is-sliding');
                 gsap.set([currentCard, nextCard], { zIndex: 1 });
                 gsap.set(nextCard, { zIndex: 2 });
                 gsap.timeline({
                     onComplete: () => {
+                        viewport?.classList.remove('is-sliding');
                         gsap.set(currentCard, { pointerEvents: 'none' });
                         gsap.set(nextCard, { pointerEvents: 'auto' });
                         currentIndex = targetIndex;
@@ -121,7 +123,6 @@ export function initCarousel(module, { autoPlay = true } = {}) {
         }
 
         context.add(() => {
-            if (viewport) gsap.set(viewport, { overflow: 'hidden', perspective: 1200 });
             gsap.set(track, {
                 height: slides[0].offsetHeight || 440,
                 position: 'relative',
@@ -294,6 +295,7 @@ export function initCarousel(module, { autoPlay = true } = {}) {
             clearTimeout(resizeTimeout);
             clearTimeout(wheelTimeout);
             track.classList.remove('is-ready');
+            viewport?.classList.remove('is-sliding');
             slides.forEach((slide) => { slide.inert = false; });
         };
     });
