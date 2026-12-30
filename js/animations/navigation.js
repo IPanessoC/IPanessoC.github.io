@@ -3,6 +3,31 @@ import { t } from '../i18n.js';
 import { MOTION } from './config.js';
 import { createResponsiveContext } from './context.js';
 
+function initUnderline(anchor, signal) {
+    let tween;
+    const animate = (event) => {
+        if (event.pointerType === 'touch') return;
+        const entering = event.type === 'pointerenter';
+        const { left, width } = anchor.getBoundingClientRect();
+        const origin = event.clientX < left + width / 2 ? 'left' : 'right';
+        anchor.style.setProperty('--underline-origin', origin);
+        tween?.kill();
+        tween = gsap.to(anchor, {
+            '--underline-scale': entering ? 1 : 0,
+            duration: entering ? 0.24 : 0.18,
+            ease: entering ? 'power2.out' : 'power2.in',
+        });
+    };
+
+    anchor.addEventListener('pointerenter', animate, { signal });
+    anchor.addEventListener('pointerleave', animate, { signal });
+    signal.addEventListener('abort', () => {
+        tween?.kill();
+        anchor.style.removeProperty('--underline-scale');
+        anchor.style.removeProperty('--underline-origin');
+    });
+}
+
 export function initNavigationAnimation() {
     const menuToggle = document.querySelector('.mobile-menu-toggle');
     const navLinks = document.querySelector('.nav-links');
@@ -69,6 +94,8 @@ export function initNavigationAnimation() {
             menuToggle.setAttribute('aria-label', t(isMenuOpen ? 'Cerrar menú' : 'Abrir menú'));
         }, { signal: listeners.signal });
         anchors.forEach((anchor) => {
+            if (!reduceMotion) initUnderline(anchor, listeners.signal);
+
             anchor.addEventListener('click', (event) => {
                 if (!isMenuOpen) return;
                 const targetId = anchor.getAttribute('href');
