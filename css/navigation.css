@@ -36,7 +36,19 @@
     border: none;
     cursor: pointer;
     z-index: 999; /* Por encima del overlay del menú */
-    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    translate: 0;
+    transition: translate 0.35s ease, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.mobile-menu-toggle.is-active {
+    /* Compensa el margen de la cabecera centrada al abrir el panel. */
+    translate: calc(max(0px, (100vw - var(--nav-max-width)) / 2) + 0.5rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mobile-menu-toggle {
+        transition: none;
+    }
 }
 
 .mobile-menu-toggle:hover {

@@ -31,10 +31,11 @@ body.light-theme {
 }
 
 .nav-container {
+    --nav-max-width: 1200px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    max-width: 1200px;
+    max-width: var(--nav-max-width);
     margin-inline: auto;
     padding: 1rem 2rem;
 }

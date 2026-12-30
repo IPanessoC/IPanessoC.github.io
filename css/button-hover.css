@@ -1,0 +1,21 @@
+/* El fondo respeta el radio del botón sin recortar iconos ni tooltips. */
+body [data-hover-fill] {
+    --fill-radius: 0%;
+    --fill-color: color-mix(in srgb, var(--accent-primary) 26%, transparent);
+    background-image: radial-gradient(
+        circle farthest-corner at var(--fill-x) var(--fill-y),
+        var(--fill-color) var(--fill-radius), transparent calc(var(--fill-radius) + 1%)
+    ) !important;
+}
+
+body :is(.btn-primary, .primary-button, .project-card-visit, .theme-btn, .carousel-btn, .btn-cv-float)[data-hover-fill] {
+    --fill-color: rgb(255 255 255 / 25%);
+}
+
+body .btn-secondary[data-hover-fill] {
+    --fill-color: color-mix(in srgb, var(--accent-secondary) 28%, transparent);
+}
+
+body .whatsapp-float[data-hover-fill] {
+    --fill-color: color-mix(in srgb, var(--whatsapp-green) 22%, transparent);
+}
