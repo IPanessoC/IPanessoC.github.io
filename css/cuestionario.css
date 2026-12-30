@@ -259,7 +259,7 @@ button:disabled { cursor: wait; opacity: .65; }
 .item-row .field { margin-bottom: .5rem; }
 .item-row .field:last-child { margin: 0; }
 .feature-options { display: grid; gap: .6rem; }
-.text-button { padding: .35rem 0; color: var(--accent-text); font-size: .84rem; font-weight: 750; text-decoration: underline; text-underline-offset: .18em; }
+.text-button { --underline-bottom: .25rem; padding: .35rem 0; color: var(--accent-text); font-size: .84rem; font-weight: 750; }
 .text-button:hover { color: var(--ink); }
 .style-swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
 .style-swatch {

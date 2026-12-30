@@ -1,3 +1,30 @@
+:is(.nav-links a, .card-link, .project-card-action, .text-button) {
+    --underline-scale: 0;
+    position: relative;
+    display: inline-block;
+}
+
+:is(.nav-links a, .card-link, .project-card-action, .text-button)::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 var(--underline-bottom, -0.12em);
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(var(--underline-scale));
+    transform-origin: var(--underline-origin, left) center;
+    pointer-events: none;
+}
+
+:is(.nav-links a, .card-link, .project-card-action, .text-button):focus-visible::after {
+    transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :is(.nav-links a, .card-link, .project-card-action, .text-button):hover::after {
+        transform: scaleX(1);
+    }
+}
+
 body :is(.btn-secondary, .theme-btn, .social-bubble, .btn-cv-float, .carousel-btn,
          .project-card-visit, .project-modal-close, .icon-button, .style-swatch) {
     border-width: 2px;

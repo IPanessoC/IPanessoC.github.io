@@ -1,7 +1,8 @@
 import { gsap } from 'gsap';
 import '../../css/button-hover.css';
 
-const buttons = 'button, [role="button"], .btn, .btn-cv-float, .card-link, .project-card-visit, .social-bubble';
+const textActions = '.nav-links a, .card-link, .project-card-action, .text-button';
+const buttons = `${textActions}, button:not(.mobile-menu-toggle), [role="button"], .btn, .btn-cv-float, .theme-btn, .project-card-visit, .social-bubble`;
 
 export function initButtonHover() {
     const media = gsap.matchMedia();
@@ -13,7 +14,7 @@ export function initButtonHover() {
             active.get(button)?.kill();
             active.delete(button);
             button.removeAttribute('data-hover-fill');
-            for (const prop of ['--fill-x', '--fill-y', '--fill-radius']) {
+            for (const prop of ['--fill-x', '--fill-y', '--fill-radius', '--underline-origin', '--underline-scale']) {
                 button.style.removeProperty(prop);
             }
         }
@@ -28,16 +29,28 @@ export function initButtonHover() {
             const rect = button.getBoundingClientRect();
             if (!rect.width || !rect.height) return reset(button);
             const x = gsap.utils.clamp(0, 100, (event.clientX - rect.left) / rect.width * 100);
+            active.get(button)?.kill();
+            const onComplete = entering ? undefined : () => reset(button);
+            if (button.matches(textActions)) {
+                button.style.setProperty('--underline-origin', x < 50 ? 'left' : 'right');
+                active.set(button, gsap.to(button, {
+                    '--underline-scale': entering ? 1 : 0,
+                    duration: entering ? 0.24 : 0.18,
+                    ease: entering ? 'power2.out' : 'power2.in',
+                    onComplete,
+                }));
+                return;
+            }
+
             const y = gsap.utils.clamp(0, 100, (event.clientY - rect.top) / rect.height * 100);
             button.style.setProperty('--fill-x', x + '%');
             button.style.setProperty('--fill-y', y + '%');
             button.setAttribute('data-hover-fill', '');
-            active.get(button)?.kill();
             active.set(button, gsap.to(button, {
                 '--fill-radius': entering ? '100%' : '0%',
                 duration: entering ? 0.42 : 0.28,
                 ease: entering ? 'power2.inOut' : 'power2.in',
-                onComplete: entering ? undefined : () => reset(button),
+                onComplete,
             }));
         }
 

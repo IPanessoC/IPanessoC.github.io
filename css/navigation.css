@@ -1,30 +1,3 @@
-.nav-links a {
-    --underline-scale: 0;
-    position: relative;
-    display: inline-block;
-}
-
-.nav-links a::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 -0.12em;
-    height: 2px;
-    background: var(--accent-primary);
-    transform: scaleX(var(--underline-scale));
-    transform-origin: var(--underline-origin, left) center;
-    pointer-events: none;
-}
-
-.nav-links a:focus-visible::after {
-    transform: scaleX(1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .nav-links a:hover::after {
-        transform: scaleX(1);
-    }
-}
-
 /* --- ESTILOS DEL MENÚ HAMBURGUESA (MULTI-DISPOSITIVO) --- */
 .mobile-menu-toggle {
     display: flex; /* Cambiado: Ahora siempre es visible */
@@ -61,6 +34,10 @@
     background-color: var(--accent-primary, #A855F7);
     border-radius: 4px;
     transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease;
+}
+
+.mobile-menu-toggle:is(:hover, :focus-visible) .bar {
+    background-color: var(--accent-secondary);
 }
 
 /* Animación de la "X" al abrir */

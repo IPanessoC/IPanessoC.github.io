@@ -48,6 +48,20 @@
     will-change: transform, opacity;
 }
 
+/* El segundo píxel se dibuja hacia dentro para mantener el tamaño de las tarjetas. */
+:is(.project-card:not(.project-card-coming-soon), .service-card-content, .cert-card):hover {
+    outline: 1px solid var(--card-hover-color, rgba(236, 72, 153, 0.6));
+    outline-offset: -2px;
+}
+
+.project-card {
+    --card-hover-color: var(--accent-primary);
+}
+
+.light-theme .project-card {
+    --card-hover-color: var(--accent-secondary);
+}
+
 .service-card-content {
     background: linear-gradient(145deg, rgba(15, 15, 24, 0.9), rgba(8, 8, 14, 0.95));
     border: 1px solid rgba(168, 85, 247, 0.25);
