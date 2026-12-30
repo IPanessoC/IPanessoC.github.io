@@ -67,14 +67,24 @@ export function initNavigationAnimation() {
         menuToggle.addEventListener('click', toggleMenu, { signal: listeners.signal });
 
         if (conditions.isDesktop) {
+            const dismissMenu = () => {
+                toggleMenu();
+                menuToggle.focus({ preventScroll: true });
+            };
+
+            document.addEventListener('keydown', (event) => {
+                if (!isMenuOpen || event.key !== 'Escape' || event.defaultPrevented) return;
+                event.preventDefault();
+                dismissMenu();
+            }, { signal: listeners.signal });
+
             document.addEventListener('click', (event) => {
                 if (!isMenuOpen || navLinks.contains(event.target) || menuToggle.contains(event.target)) return;
 
                 // El primer clic exterior cierra el panel sin activar el contenido de fondo.
                 event.preventDefault();
                 event.stopPropagation();
-                toggleMenu();
-                menuToggle.focus({ preventScroll: true });
+                dismissMenu();
             }, { capture: true, signal: listeners.signal });
         }
 
