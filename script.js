@@ -1,4 +1,5 @@
 import './css/main.css';
+import { initButtonHover } from './js/animations/button-hover.js';
 import { initPortfolioAnimations } from './js/animations/index.js';
 import { getLanguage, t } from './js/i18n.js';
 import { initProjects } from './js/projects.js';
@@ -6,6 +7,7 @@ import { initBackground } from './js/background.js';
 
 document.addEventListener("DOMContentLoaded", () => {
     initBackground();
+    initButtonHover();
 
     const cvLink = document.getElementById('cv-download');
     if (cvLink) {

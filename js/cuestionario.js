@@ -1,8 +1,10 @@
 import '../css/cuestionario.css';
+import { initButtonHover } from './animations/button-hover.js';
 import { t } from './i18n.js';
 import { initBackground } from './background.js';
 
 initBackground();
+initButtonHover();
 
 const ENDPOINT_FORMSPREE = 'https://formspree.io/f/xvkgzkao';
 const MAX_ITEMS = 6;

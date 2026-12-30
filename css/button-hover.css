@@ -1,21 +1,46 @@
+body :is(.btn-secondary, .theme-btn, .social-bubble, .btn-cv-float, .carousel-btn,
+         .project-card-visit, .project-modal-close, .icon-button, .style-swatch) {
+    border-width: 2px;
+}
+
 /* El fondo respeta el radio del botón sin recortar iconos ni tooltips. */
 body [data-hover-fill] {
     --fill-radius: 0%;
-    --fill-color: color-mix(in srgb, var(--accent-primary) 26%, transparent);
+    --fill-color: color-mix(in srgb, var(--accent-primary) 38%, transparent);
     background-image: radial-gradient(
         circle farthest-corner at var(--fill-x) var(--fill-y),
         var(--fill-color) var(--fill-radius), transparent calc(var(--fill-radius) + 1%)
     ) !important;
 }
 
-body :is(.btn-primary, .primary-button, .project-card-visit, .theme-btn, .carousel-btn, .btn-cv-float)[data-hover-fill] {
-    --fill-color: rgb(255 255 255 / 25%);
+/* Evita que el fondo sólido del hover original oculte la expansión. */
+body :is(.theme-btn, .carousel-btn, .btn-cv-float, .project-modal-close)[data-hover-fill] {
+    background-color: transparent;
+    --fill-color: var(--accent-primary);
+}
+
+body.light-theme :is(.theme-btn, .carousel-btn, .btn-cv-float, .project-modal-close)[data-hover-fill]:hover {
+    color: var(--text-main);
+}
+
+body :is(.btn-primary, .primary-button, .project-card-visit)[data-hover-fill] {
+    --fill-color: rgb(33 7 68 / 42%);
+}
+
+body .project-card-visit[data-hover-fill] {
+    background-color: var(--accent-primary);
+    color: white;
+}
+
+body.light-theme :is(.btn-primary, .primary-button, .project-card-visit)[data-hover-fill] {
+    --fill-color: rgb(255 255 255 / 42%);
+    color: var(--text-main);
 }
 
 body .btn-secondary[data-hover-fill] {
-    --fill-color: color-mix(in srgb, var(--accent-secondary) 28%, transparent);
+    --fill-color: color-mix(in srgb, var(--accent-secondary) 45%, transparent);
 }
 
 body .whatsapp-float[data-hover-fill] {
-    --fill-color: color-mix(in srgb, var(--whatsapp-green) 22%, transparent);
+    --fill-color: color-mix(in srgb, var(--whatsapp-green) 36%, transparent);
 }
